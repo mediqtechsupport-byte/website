@@ -8500,6 +8500,15 @@ function initIOLScrollStageController() {
   setTimeout(updateScroll, 100);
 
   window.jumpIolStage = function (stageIdx) {
+    if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
+      window.MediqIolInjector3D.unmount();
+    }
+    document.querySelectorAll('.sv-scene[data-view="injector"]').forEach((sc) => {
+      sc.setAttribute('data-view', 'front');
+      sc.querySelectorAll('.sv-box-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      const inj = sc.querySelector('.sv-injector-stage');
+      if (inj) inj.setAttribute('aria-hidden', 'true');
+    });
     const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight;
     const clampedIdx = clamp(stageIdx, 0, STAGE_SCROLL_TARGETS.length - 1);
     const target = maxScroll * STAGE_SCROLL_TARGETS[clampedIdx];
@@ -8556,9 +8565,24 @@ window.setIolBoxView = function (btn, view) {
     lensFloat.style.transform = '';
   }
 
+  const injectorStage = scene.querySelector('.sv-injector-stage');
+  if (injectorStage) {
+    injectorStage.setAttribute('aria-hidden', nextView !== 'injector' ? 'true' : 'false');
+  }
+  if (nextView === 'injector' && injectorStage) {
+    if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.mount === 'function') {
+      const accentVal = getComputedStyle(scene).getPropertyValue('--box-accent').trim() || '#3aa0db';
+      window.MediqIolInjector3D.mount(injectorStage, accentVal);
+    }
+  } else if (currentView === 'injector') {
+    if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
+      window.MediqIolInjector3D.unmount();
+    }
+  }
+
   box.classList.remove('is-interacting');
   if (nextView === 'spin') {
-    if (currentView === 'lens') {
+    if (currentView === 'lens' || currentView === 'injector') {
       box.classList.remove('is-spinning');
       const base = IOL_BOX_VIEW_ANGLES.front;
       box.style.transform = `rotateX(${base.rx}deg) rotateY(${base.ry}deg)`;
@@ -8582,7 +8606,8 @@ window.setIolBoxView = function (btn, view) {
 window.startIolBoxDrag = function (e, stage) {
   const scene = stage.closest('.sv-scene');
   if (!scene) return;
-  if ((scene.getAttribute('data-view') || 'front') === 'lens') return;
+  const curView = scene.getAttribute('data-view') || 'front';
+  if (curView === 'lens' || curView === 'injector') return;
   const box = scene.querySelector('.sv-box3d');
   if (!box) return;
 
@@ -8628,7 +8653,7 @@ window.startIolBoxDrag = function (e, stage) {
 window.handleIolTilt = function (e, scene) {
   if (!scene || scene._isDragging) return;
   const view = scene.getAttribute('data-view') || 'front';
-  if (view === 'spin') return;
+  if (view === 'spin' || view === 'injector') return;
   if (e.target && e.target.closest && e.target.closest('.sv-box-controls')) {
     window.resetIolTilt(scene);
     return;
@@ -8658,7 +8683,7 @@ window.handleIolTilt = function (e, scene) {
 window.resetIolTilt = function (scene) {
   if (!scene || scene._isDragging) return;
   const view = scene.getAttribute('data-view') || 'front';
-  if (view === 'spin') return;
+  if (view === 'spin' || view === 'injector') return;
 
   if (view === 'lens') {
     const lensFloat = scene.querySelector('.sv-lens-float');

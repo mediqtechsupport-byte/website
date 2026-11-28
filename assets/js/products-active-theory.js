@@ -49,7 +49,7 @@
           desc: 'UNIQUE NON-DIFFRACTIVE SPIRAL OPTIC · 6.0 MM BICONVEX ABERRATION-CORRECTING OPTIC · RAYACRYL HYDROPHILIC ACRYLIC · +5.0 TO +30.0 D · FULLY PRELOADED 2.2 MM INCISION.',
           badge: 'NEW · Spiral Optic · Preloaded',
           packshot: 'assets/img/packshots/galaxy_carton.png?v=2',
-          accent: '#3aa0db',
+          accent: '#2c7cb0',
           tags: ['all', 'galaxy'],
           keywords: ['galaxy', 'spiral', 'new', 'full range', 'edof', 'non-diffractive', 'rao605g', 'latest'],
           detailSlide: 1,
@@ -66,7 +66,7 @@
           desc: 'SPIRAL OPTIC WITH ANTI-VAULTING HAPTIC (AVH) ROTATIONAL STABILITY · SE +6.0 TO +30.0 D · CYL +0.75 TO +4.5 D · AMON-APPLE 360° SQUARE EDGE.',
           badge: 'NEW · Toric · Cyl +0.75 to +4.5 D',
           packshot: 'assets/img/packshots/galaxy_toric_carton.png?v=2',
-          accent: '#94a3b8',
+          accent: '#d6dde8',
           tags: ['all', 'galaxy', 'toric'],
           keywords: ['galaxy', 'toric', 'spiral', 'astigmatism', 'new', 'rao615x', 'latest'],
           detailSlide: 1,
@@ -83,7 +83,7 @@
           desc: 'PATENTED POSITIVE SPHERICAL ABERRATION OPTIC DESIGNED WITH PROF. GRAHAM BARrett TO EXTEND DEPTH OF FOCUS WITH MINIMAL DYSPHOTOPSIA.',
           badge: 'Up to 1.5 D Range · Preloaded',
           packshot: 'assets/img/packshots/authentic_emv.png',
-          accent: '#00e5ff',
+          accent: '#d81b76',
           tags: ['all', 'emv'],
           keywords: ['emv', 'monovision', 'enhanced', 'range', 'depth', 'barrett', '200e'],
           detailSlide: 1,
@@ -100,7 +100,7 @@
           desc: 'PATENTED 16-STEP DIFFRACTIVE TRIFOCAL OPTIC DELIVERING 89% LIGHT UTILIZATION TO THE RETINA FOR DISTANCE, INTERMEDIATE, AND NEAR VISION.',
           badge: '89% Light Utilization · 16-Step',
           packshot: 'assets/img/packshots/authentic_trifocal.png',
-          accent: '#a855f7',
+          accent: '#3aa3c0',
           tags: ['all', 'trifocal'],
           keywords: ['trifocal', 'multifocal', 'near', 'intermediate', 'spectacle', '603f'],
           detailSlide: 1,
@@ -117,7 +117,7 @@
           desc: 'PRECISION ASTIGMATISM CORRECTION COMBINED WITH FULL-RANGE TRIFOCAL OPTICS AND PATENTED ANTI-VAULTING HAPTIC (AVH) TECHNOLOGY.',
           badge: '< 1.8° Mean Rotation · AVH',
           packshot: 'assets/img/packshots/authentic_trifocal_toric.png',
-          accent: '#38bdf8',
+          accent: '#2563c8',
           tags: ['all', 'trifocal', 'toric'],
           keywords: ['toric', 'astigmatism', 'trifocal', 'rotation', '613t'],
           detailSlide: 1,
@@ -134,7 +134,7 @@
           desc: 'ABERRATION-NEUTRAL ASPHERIC MONOFOCAL OPTIC DELIVERING SUPERIOR CONTRAST SENSITIVITY AND ZERO GLISTENINGS.',
           badge: '1.65 mm Nozzle · Zero Glistenings',
           packshot: 'assets/img/packshots/authentic_aspheric.png',
-          accent: '#2dd4bf',
+          accent: '#943588',
           tags: ['all', 'monofocal'],
           keywords: ['aspheric', 'monofocal', '600c', 'contrast', 'clear'],
           detailSlide: 1,
@@ -151,7 +151,7 @@
           desc: 'PATENTED POSITIVE SPHERICAL ABERRATION OPTIC WITH ANTI-VAULTING HAPTIC (AVH) ROTATIONAL STABILITY FOR ASTIGMATIC PATIENTS.',
           badge: 'Up to 1.5 D Range · Toric AVH',
           packshot: 'assets/img/packshots/authentic_emv_toric.png',
-          accent: '#eb5a28',
+          accent: '#ee6228',
           tags: ['all', 'emv', 'toric'],
           keywords: ['emv', 'toric', 'monovision', 'astigmatism', 'rao210t', '210t'],
           detailSlide: 1,
@@ -168,7 +168,7 @@
           desc: 'LARGE 6.5 MM UNDULATING ROUND-EDGE SULCUS OPTIC WITH 10° POSTERIOR ANGULATED HAPTICS DESIGNED TO REDUCE UVEAL CONTACT AND PIGMENT DISPERSION.',
           badge: 'Supplementary Sulcus · 6.5 mm Optic',
           packshot: 'assets/img/packshots/authentic_sulcoflex.png',
-          accent: '#a855f7',
+          accent: '#9c2c77',
           tags: ['all', 'sulcoflex', 'monofocal'],
           keywords: ['sulcoflex', 'aspheric', 'supplementary', 'duet', 'sulcus', '653l'],
           detailSlide: 1,
@@ -202,7 +202,7 @@
           desc: 'ULTRA-PURE BIO-FERMENTED 3.0% SODIUM HYALURONATE OVD ENGINEERED FOR ANTERIOR CHAMBER STABILITY AND RAPID POST-IOL ASPIRATION.',
           badge: '3.0% NaHA · 85,000 mPa·s',
           packshot: 'assets/img/packshots/ophteis_cohesive_clean.png',
-          accent: '#f43f5e',
+          accent: '#3aa3c0',
           tags: ['all', 'ovd'],
           keywords: ['ophteis', 'bio 3.0', 'ovd', 'viscoelastic', 'cohesive'],
           detailSlide: 2,
@@ -220,7 +220,7 @@
           desc: 'BALANCED RHEOLOGICAL PROFILE FOR ROUTINE AND COMPLEX PHACOEMULSIFICATION WITH ZERO ANIMAL-DERIVED PROTEINS.',
           badge: '1.8% NaHA · 60,000 mPa·s',
           packshot: 'assets/img/packshots/ophteis_adaptive_clean.png',
-          accent: '#00e5ff',
+          accent: '#967eb8',
           tags: ['all', 'ovd'],
           keywords: ['ophteis', '1.8', 'ovd', 'routine'],
           detailSlide: 2,
@@ -238,7 +238,7 @@
           desc: 'DISPERSIVE 2.0% HPMC FORMULATION THAT ADHERES TO CORNEAL ENDOTHELIAL CELLS TO MINIMIZE ULTRASONIC TURBULENCE TRAUMA.',
           badge: '2.0% HPMC · Endothelial Shield',
           packshot: 'assets/img/packshots/ophteis_dispersive_clean.png',
-          accent: '#10b981',
+          accent: '#eba63e',
           tags: ['all', 'ovd', 'dispersive'],
           keywords: ['max', 'hpmc', 'dispersive', 'endothelial'],
           detailSlide: 2,
@@ -256,7 +256,7 @@
           desc: 'PRESERVATIVE-FREE 0.30% CROSS-LINKED SODIUM HYALURONATE + PEG 400 ENGINEERED FOR POST-SURGICAL TEAR FILM RECOVERY.',
           badge: '0.30% Cross-Linked HA · PF',
           packshot: 'assets/img/packshots/aeon_protect_plus.png',
-          accent: '#a855f7',
+          accent: '#e8c644',
           tags: ['all', 'aeon', 'dryeye'],
           keywords: ['aeon', 'protect plus', 'cross-linked', 'post-op', 'drops'],
           detailSlide: 2,
@@ -274,7 +274,7 @@
           desc: 'ISOTONIC OPHTHALMIC SOLUTION ENRICHED WITH VITAMIN A AND VITAMIN E TO RESTORE MUCIN AND LIPID LAYER INTEGRITY.',
           badge: '0.15% HA + Vit A/E · Biometry',
           packshot: 'assets/img/packshots/aeon_protect.png',
-          accent: '#38bdf8',
+          accent: '#00a986',
           tags: ['all', 'aeon'],
           keywords: ['aeon', 'protect', 'vitamin', 'biometry'],
           detailSlide: 2,
@@ -292,7 +292,7 @@
           desc: 'HIGH-POTENCY REGENERATIVE MATRIX ACCELERATING CORNEAL RE-EPITHELIALIZATION AND NEURO-SENSORY RECOVERY.',
           badge: '0.20% HA + B12 · Regenerative',
           packshot: 'assets/img/packshots/aeon_repair.png',
-          accent: '#fb7185',
+          accent: '#8e67b9',
           tags: ['all', 'aeon', 'dryeye'],
           keywords: ['aeon', 'repair', 'b12', 'epithelial'],
           detailSlide: 2,
@@ -327,7 +327,7 @@
           desc: 'STRATEGIC EXPLORATION OF COMPLEMENTARY MEDICAL DEVICES AND SPECIALTY SURGICAL TECHNOLOGIES FOR PHILIPPINE HEALTHCARE INSTITUTIONS, SUBJECT TO LOCAL REGULATORY STATUS AND SUPPLIER RIGHTS.',
           badge: 'Strategic Possibility · Subject to Authorizations',
           packshot: 'assets/img/packshots/authentic_emv.png',
-          accent: '#00e5ff',
+          accent: '#d81b76',
           tags: ['all', 'devices-dev'],
           keywords: ['devices', 'medical', 'complementary', 'future', 'strategic'],
           detailSlide: 3
@@ -343,7 +343,7 @@
           desc: 'FUTURE PORTFOLIO DEVELOPMENT EXPLORING SPECIALTY AND THERAPEUTIC PHARMACEUTICAL OPPORTUNITIES SUBJECT TO APPLICABLE PHILIPPINE FDA AUTHORIZATIONS AND SUPPLIER AGREEMENTS.',
           badge: 'Strategic Possibility · Not Current Licensed Offering',
           packshot: 'assets/img/packshots/aeon_protect_plus.png',
-          accent: '#a855f7',
+          accent: '#e8c644',
           tags: ['all', 'pharma-dev'],
           keywords: ['pharmaceutical', 'pharma', 'pipeline', 'future', 'authorizations'],
           detailSlide: 3
@@ -359,7 +359,7 @@
           desc: 'EVALUATING COMPLEMENTARY DIAGNOSTIC TECHNOLOGIES AND CLINICAL SCREENING PLATFORMS AS FUTURE PORTFOLIO DEVELOPMENT POSSIBILITIES SUBJECT TO APPLICABLE AUTHORIZATIONS.',
           badge: 'Strategic Possibility · Subject to Authorizations',
           packshot: 'assets/img/packshots/authentic_trifocal_toric.png',
-          accent: '#10b981',
+          accent: '#2563c8',
           tags: ['all', 'diagnostics-dev'],
           keywords: ['diagnostics', 'diagnostic', 'screening', 'future'],
           detailSlide: 3
@@ -375,7 +375,7 @@
           desc: 'STRATEGIC ASSESSMENT OF INSTITUTIONAL HOSPITAL SUPPLIES AND CLINICAL EQUIPMENT OPPORTUNITIES FOR FUTURE COMMERCIALIZATION SUBJECT TO APPLICABLE AUTHORIZATIONS.',
           badge: 'Strategic Possibility · Subject to Authorizations',
           packshot: 'assets/img/packshots/authentic_aspheric.png',
-          accent: '#f59e0b',
+          accent: '#943588',
           tags: ['all', 'equipment-dev'],
           keywords: ['hospital', 'supplies', 'equipment', 'future'],
           detailSlide: 3
@@ -407,7 +407,7 @@
           desc: '18-PAGE CLINICAL BROCHURE COVERING RAYONE EMV, TRIFOCAL, TRIFOCAL TORIC, ASPHERIC, HYDROPHOBIC, AND SULCOFLEX.',
           badge: '18-Page Interactive Brochure',
           packshot: 'assets/img/packshots/authentic_emv.png',
-          accent: '#00e5ff',
+          accent: '#d81b76',
           tags: ['all', 'iol-cat'],
           keywords: ['brochure', 'compendium', 'catalog', 'rayone'],
           detailSlide: 4,
@@ -424,7 +424,7 @@
           desc: 'CLINICAL NOMOGRAMS AND PEER-REVIEWED VISUAL ACUITY RESULTS FOR ENHANCED MONOVISION SURGERY.',
           badge: 'Clinical Study · Defocus Curves',
           packshot: 'assets/img/packshots/authentic_trifocal.png',
-          accent: '#a855f7',
+          accent: '#3aa3c0',
           tags: ['all', 'iol-cat', 'nomogram'],
           keywords: ['monograph', 'emv', 'barrett', 'defocus'],
           detailSlide: 4,
@@ -441,7 +441,7 @@
           desc: 'TECHNICAL COMPARISON OF BIO-FERMENTED SODIUM HYALURONATE AND HPMC DISPERSIVE VISCOELASTICS.',
           badge: 'Rheology & Safety Dossier',
           packshot: 'assets/img/packshots/ophteis_cohesive_clean.png',
-          accent: '#10b981',
+          accent: '#3aa3c0',
           tags: ['all', 'pharma-cat'],
           keywords: ['ophteis', 'rheology', 'ovd', 'dossier'],
           detailSlide: 4,
@@ -458,7 +458,7 @@
           desc: 'CLINICAL DECISION MATRIX FOR AEON PROTECT, AEON PROTECT PLUS, AND AEON REPAIR.',
           badge: 'Peri-Operative Protocol Guide',
           packshot: 'assets/img/packshots/aeon_protect_plus.png',
-          accent: '#f43f5e',
+          accent: '#e8c644',
           tags: ['all', 'pharma-cat', 'nomogram'],
           keywords: ['aeon', 'protocol', 'dry eye', 'guide'],
           detailSlide: 4,
@@ -961,7 +961,7 @@
     'future-hospital-equipment': { value: '04', unit: '', detail: 'wave', preset: 'plum' },
     'cat-rayone-compendium': { value: '18', unit: 'p', detail: 'slider', labels: ['A-Const', 'MTF'], preset: 'magenta' },
     'cat-emv-monograph': { value: '1.5', unit: 'D', detail: 'cross', labels: ['Defocus', 'EMV', 'Study'], preset: 'cerulean' },
-    'cat-ophteis-dossier': { value: '03', unit: '', detail: 'ring', preset: 'cobalt' },
+    'cat-ophteis-dossier': { value: '03', unit: '', detail: 'ring', preset: 'cerulean' },
     'cat-aeon-protocol': { value: '04', unit: '', detail: 'wave', preset: 'gold' }
   };
   const PRESET_ORDER = ['magenta', 'cerulean', 'cobalt', 'plum', 'orange', 'aubergine'];
@@ -1053,7 +1053,7 @@
         }
         const it = card && card.itemRef;
         if (it && !detailMode) {
-          const acc = it.accent || '#00e5ff';
+          const acc = (card && (card.glow || card.accent)) || it.accent || '#2c7cb0';
           host.style.setProperty('--at-stage-accent', acc);
           host.style.setProperty('--at-stage-glow', `${acc}26`);
         }
@@ -1222,6 +1222,15 @@
     activeDetailItem = null;
 
     host.classList.remove('is-detail-mode', 'is-3d-box-mode');
+    if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
+      window.MediqIolInjector3D.unmount();
+    }
+    document.querySelectorAll('.sv-scene[data-view="injector"]').forEach((sc) => {
+      sc.setAttribute('data-view', 'front');
+      sc.querySelectorAll('.sv-box-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      const inj = sc.querySelector('.sv-injector-stage');
+      if (inj) inj.setAttribute('aria-hidden', 'true');
+    });
     if (detailDrawerEl) detailDrawerEl.classList.add('is-hidden');
     if (activeSubpage >= 1) {
       prodSec.classList.add('at-spiral-active');

@@ -92,23 +92,23 @@
       glow: '#0ea5e9',
       mesh: ['#0b1640', '#08102d', '#08112e', '#070f28', '#091433', '#0c1c46', '#0d1b45', '#060c21', '#030612', '#020515', '#08133a', '#0c2368', '#071436', '#03040f', '#070626', '#141e5c', '#20389e', '#1a4fd4', '#09113f', '#0e1759', '#193da8', '#2569e6', '#2889ff', '#38a3ff', '#0c2685', '#103db0', '#1868e8', '#1d86f2', '#49b6ff', '#8be0ff', '#1150e0', '#1256eb', '#1844ab', '#061a4a', '#4a7ea6', '#dcf6ff', '#1664fc', '#1254e6', '#0e2878', '#050821', '#274d80', '#9ee6ff']
     },
-    magenta: makeBoxPreset('#18010e', '#4a0629', '#a60d58', '#db1674', '#ff8ec7', '#ec4899'),
-    cerulean: makeBoxPreset('#031521', '#08364a', '#167591', '#2eb3cf', '#9eeeff', '#22d3ee'),
-    cobalt: makeBoxPreset('#030d24', '#0b2254', '#164594', '#226ad1', '#8cc8ff', '#3b82f6'),
-    plum: makeBoxPreset('#140414', '#380e36', '#692162', '#96328a', '#e8a2e1', '#a855f7'),
-    aubergine: makeBoxPreset('#180414', '#400b31', '#731a58', '#a3297a', '#eb9bd1', '#c026d3'),
-    orange: makeBoxPreset('#1c0700', '#4f1703', '#ba400d', '#f26522', '#ffb885', '#f97316'),
-    lavender: makeBoxPreset('#130d29', '#31235c', '#69529e', '#947ac9', '#dfd1ff', '#a78bfa'),
-    marigold: makeBoxPreset('#1c0f01', '#4f2c05', '#b86c11', '#eea236', '#ffe3a6', '#f59e0b'),
-    gold: makeBoxPreset('#1c1502', '#4f3b06', '#ad8210', '#ecc434', '#fff0a8', '#eab308'),
-    emerald: makeBoxPreset('#011c15', '#034030', '#047d5e', '#07ad83', '#85f7d9', '#10b981'),
-    amethyst: makeBoxPreset('#150924', '#381959', '#6e3f99', '#9561c7', '#dfc2ff', '#a855f7'),
-    obsidian: makeBoxPreset('#04060a', '#0a0e16', '#151d2b', '#222e42', '#475569', '#64748b'),
+    magenta: makeBoxPreset('#18010e', '#4a0629', '#a60d58', '#d61670', '#ff8ec7', '#d81b76'),
+    cerulean: makeBoxPreset('#031521', '#08364a', '#167591', '#2fa3bf', '#9eeeff', '#3aa3c0'),
+    cobalt: makeBoxPreset('#030d24', '#0b2254', '#164594', '#226ad1', '#8cc8ff', '#2563c8'),
+    plum: makeBoxPreset('#140414', '#380e36', '#692162', '#8f3083', '#e8a2e1', '#943588'),
+    aubergine: makeBoxPreset('#180414', '#400b31', '#731a58', '#962872', '#eb9bd1', '#9c2c77'),
+    orange: makeBoxPreset('#1c0700', '#4f1703', '#ba400d', '#f26522', '#ffb885', '#ee6228'),
+    lavender: makeBoxPreset('#130d29', '#31235c', '#69529e', '#947ac9', '#dfd1ff', '#967eb8'),
+    marigold: makeBoxPreset('#1c0f01', '#4f2c05', '#b86c11', '#eea236', '#ffe3a6', '#eba63e'),
+    gold: makeBoxPreset('#1c1502', '#4f3b06', '#ad8210', '#ecc434', '#fff0a8', '#e8c644'),
+    emerald: makeBoxPreset('#011c15', '#034030', '#047d5e', '#07ad83', '#85f7d9', '#00a986'),
+    amethyst: makeBoxPreset('#150924', '#381959', '#6e3f99', '#9561c7', '#dfc2ff', '#8e67b9'),
+    obsidian: makeBoxPreset('#04080f', '#0a1424', '#142945', '#1f4470', '#4f8db8', '#2c7cb0'),
     pearl: {
       lightCard: true,
       numeral: ['#0f172a', '#334155'],
-      accent: '#94a3b8',
-      glow: '#cbd5e1',
+      accent: '#cbd5e1',
+      glow: '#d6dde8',
       mesh: [
         '#e8eef5', '#f1f5f9', '#f8fafc', '#ffffff', '#f8fafc', '#eef3f8',
         '#eef3f8', '#f8fafc', '#ffffff', '#ffffff', '#f8fafc', '#e6edf5',
@@ -1628,6 +1628,9 @@ void main(){
         realCount = rawCards.length;
         N = list.length;
         glowCols = list.map((c) => parseColor(c.glow || '#7fd0f0'));
+        lastUploadedSignature = '';
+        texW = 0;
+        pendingLayerIndices.clear();
 
         const idx = startIndex || 0;
         const t0 = performance.now() / 1000;

@@ -2718,14 +2718,16 @@
       backdrop-filter: blur(10px);
     }
 
-    .sv-scene[data-view="lens"] .sv-box-wrap {
+    .sv-scene[data-view="lens"] .sv-box-wrap,
+    .sv-scene[data-view="injector"] .sv-box-wrap {
       transform: scale3d(0.001, 0.001, 0.001) translate3d(0, -18px, 0);
       visibility: hidden;
       pointer-events: none;
       transition: transform 0.20s cubic-bezier(0.4, 0, 1, 1) 0s, visibility 0s linear 0.20s;
     }
 
-    .sv-scene[data-view="lens"] .sv-box-shadow {
+    .sv-scene[data-view="lens"] .sv-box-shadow,
+    .sv-scene[data-view="injector"] .sv-box-shadow {
       opacity: 0.45;
       width: clamp(210px, 16vw, 270px);
     }
@@ -2737,16 +2739,77 @@
       transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
     }
 
-    .sv-scene[data-view="lens"] .sv-stage {
+    .sv-scene[data-view="lens"] .sv-stage,
+    .sv-scene[data-view="injector"] .sv-stage {
       cursor: default;
     }
 
-    /* 2 View Pill Buttons (Spin | View Lens) */
-    .sv-box-controls {
+    /* Interactive 3D RayOne Preloaded Injector Overlay (Shown on View Injector toggle) */
+    .sv-injector-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transform: scale(0.88) translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.15s ease-out 0s, transform 0.16s ease-out 0s;
+      z-index: 9;
+    }
+
+    .sv-scene[data-view="injector"] .sv-injector-stage {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+
+    .sv-injector-canvas-host {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 260px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+    }
+
+    .sv-injector-canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      cursor: grab;
+      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 24px var(--box-glow, rgba(58, 160, 219, 0.32)));
+    }
+
+    .sv-injector-canvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    .sv-injector-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.8);
+      pointer-events: none;
+    }
+
+    /* 3 View Pill Buttons (Spin | View Lens | View Injector) */
+    .sv-box-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       z-index: 25;
       margin-top: 2px;
     }
@@ -2763,13 +2826,14 @@
       backdrop-filter: blur(12px);
       color: #ffffff;
       font-family: "Inter", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 600;
-      padding: 10px 24px;
+      padding: 9px 20px;
       border-radius: 9999px;
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .sv-box-btn__icon {
@@ -7656,15 +7720,14 @@
         }
 
         .at-work-stage {
-          --at-stage-accent: #00e5ff;
-          --at-stage-glow: rgba(0, 229, 255, 0.14);
+          --at-stage-accent: #2c7cb0;
+          --at-stage-glow: rgba(44, 124, 176, 0.16);
           position: absolute;
           inset: 128px 0 0 0;
           z-index: 58;
           overflow: hidden;
           background:
-            radial-gradient(ellipse 55% 60% at 0% 100%, rgba(120, 60, 200, 0.32) 0%, rgba(80, 40, 150, 0.12) 45%, transparent 75%),
-            radial-gradient(ellipse at 50% 50%, var(--at-stage-glow) 0%, rgba(10, 12, 24, 0.94) 55%, #05060b 100%);
+            radial-gradient(ellipse at 50% 50%, var(--at-stage-glow) 0%, rgba(10, 12, 24, 0.95) 55%, #05060b 100%);
           transition: opacity 0.45s cubic-bezier(0.29, 0.05, 0.06, 0.92), background 0.6s ease;
           pointer-events: auto;
         }
@@ -8811,10 +8874,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO605G &bull; SPIRAL FULL-RANGE IOL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne Galaxy View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -8831,6 +8898,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9038,10 +9117,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO615X &bull; SPIRAL TORIC IOL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne Galaxy Toric View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9058,6 +9141,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9136,10 +9231,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO200E &bull; ENHANCED MONOVISION IOL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE EMV &bull; 3D PRELOADED INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne EMV View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9156,6 +9255,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9366,10 +9477,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO210T &bull; EMV TORIC AXIS IOL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne EMV Toric View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9386,6 +9501,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9464,10 +9591,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO603F &bull; 16-STEP DIFFRACTIVE TRIFOCAL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne Trifocal View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9484,6 +9615,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9693,10 +9836,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO613T &bull; TRIFOCAL TORIC AXIS IOL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne Trifocal Toric View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9713,6 +9860,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -9791,10 +9950,14 @@
                         </div>
                         <span class="sv-lens-caption">RAO600C &bull; ABERRATION-NEUTRAL MONOFOCAL</span>
                       </div>
+                      <div class="sv-injector-stage" aria-hidden="true">
+                        <div class="sv-injector-canvas-host"></div>
+                        <span class="sv-lens-caption">RAYONE PRELOADED &bull; 3D INJECTOR &middot; DRAG TO ROTATE</span>
+                      </div>
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="RayOne Aspheric View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -9811,6 +9974,18 @@
                           <circle cx="12" cy="12" r="4" />
                         </svg>
                         <span>View Lens</span>
+                      </button>
+                      <button type="button" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setIolBoxView(this, 'injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
                       </button>
                     </div>
                   </div>
@@ -18307,16 +18482,17 @@
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/GLTFLoader.js?v=3.00" defer></script>
+  <script src="assets/js/iol-injector-3d.js?v=1.00" defer></script>
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
-  <script src="assets/js/main.js?v=388.60" defer></script>
+  <script src="assets/js/main.js?v=388.61" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
   <script src="assets/js/about-route-globe.js?v=9.04" defer></script>
   <script src="assets/js/aller-silhouette.js?v=11.60" defer></script>
   <script src="assets/js/core-values-monument.js?v=16.00" defer></script>
-  <script src="assets/js/products-warp-carousel.js?v=1.10" defer></script>
-  <script src="assets/js/products-active-theory.js?v=11.17" defer></script>
+  <script src="assets/js/products-warp-carousel.js?v=1.11" defer></script>
+  <script src="assets/js/products-active-theory.js?v=11.18" defer></script>
   <script src="assets/js/services-liquid-text.js?v=1.04" defer></script>
   <script src="assets/js/news-coverflow.js?v=1.05" defer></script>
   <script src="assets/js/services-3d-backdrop.js?v=2.01" defer></script>
