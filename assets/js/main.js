@@ -993,7 +993,12 @@
 
     function renderSmoke(now) {
       rafId = 0;
-      if (!isVisible || !docVisible) return;
+      if (!isVisible || !docVisible || document.documentElement.classList.contains('mq-sim-open')) {
+        if (document.documentElement.classList.contains('mq-sim-open')) {
+          rafId = requestAnimationFrame(renderSmoke);
+        }
+        return;
+      }
       if (window.__mediqFastJumping || (lastDrawTs && now && now - lastDrawTs < 32)) {
         rafId = requestAnimationFrame(renderSmoke);
         return;
@@ -4448,9 +4453,38 @@
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initClinical3DBench);
+    document.addEventListener('DOMContentLoaded', () => {
+      const c = document.getElementById('clinical-bench-canvas');
+      if (!c) return;
+      if ('IntersectionObserver' in window) {
+        let booted = false;
+        const bio = new IntersectionObserver((entries) => {
+          if (!booted && entries.some((e) => e.isIntersecting)) {
+            booted = true;
+            bio.disconnect();
+            initClinical3DBench();
+          }
+        }, { rootMargin: '250px 0px', threshold: 0.01 });
+        bio.observe(c.closest('section') || c.parentElement || c);
+      } else {
+        initClinical3DBench();
+      }
+    });
   } else {
-    initClinical3DBench();
+    const c = document.getElementById('clinical-bench-canvas');
+    if (c && 'IntersectionObserver' in window) {
+      let booted = false;
+      const bio = new IntersectionObserver((entries) => {
+        if (!booted && entries.some((e) => e.isIntersecting)) {
+          booted = true;
+          bio.disconnect();
+          initClinical3DBench();
+        }
+      }, { rootMargin: '250px 0px', threshold: 0.01 });
+      bio.observe(c.closest('section') || c.parentElement || c);
+    } else if (c) {
+      initClinical3DBench();
+    }
   }
 })();
 
@@ -5479,6 +5513,7 @@ if (heroCanvas) {
       isHovering = true;
       targetX = (e.clientX - rect.left) / rect.width;
       targetY = (e.clientY - rect.top) / rect.height;
+      syncOpticsLoop();
     } else {
       isHovering = false;
     }
@@ -5496,7 +5531,8 @@ if (heroCanvas) {
   let opticsRafId = 0;
 
   const syncOpticsLoop = () => {
-    if (opticsVisible && opticsDocVisible) {
+    const simOpen = document.documentElement.classList.contains('mq-sim-open');
+    if (opticsVisible && opticsDocVisible && !simOpen) {
       if (!opticsRafId) opticsRafId = requestAnimationFrame(animateOptics);
     } else if (opticsRafId) {
       cancelAnimationFrame(opticsRafId);
@@ -5506,7 +5542,7 @@ if (heroCanvas) {
 
   const animateOptics = () => {
     opticsRafId = 0;
-    if (!opticsVisible || !opticsDocVisible) return;
+    if (!opticsVisible || !opticsDocVisible || document.documentElement.classList.contains('mq-sim-open')) return;
     pointerX += (targetX - pointerX) * 0.12;
     pointerY += (targetY - pointerY) * 0.12;
 
@@ -5533,7 +5569,10 @@ if (heroCanvas) {
       }
     }
     ctx.restore();
-    if (opticsVisible && opticsDocVisible) opticsRafId = requestAnimationFrame(animateOptics);
+    const isSettledIdle = !isHovering && Math.abs(targetX - pointerX) < 0.002 && Math.abs(targetY - pointerY) < 0.002;
+    if (opticsVisible && opticsDocVisible && !isSettledIdle && !document.documentElement.classList.contains('mq-sim-open')) {
+      opticsRafId = requestAnimationFrame(animateOptics);
+    }
   };
 
   if ('IntersectionObserver' in window) {
@@ -6114,9 +6153,21 @@ function initIrisInteractiveCanvas() {
   });
 
   let t = 0;
+  let lastIrisTs = 0;
 
-  function render() {
-    t += 0.016;
+  function render(now) {
+    animId = 0;
+    if (!irisVisible || !irisDocVisible) return;
+    if (document.documentElement.classList.contains('mq-sim-open')) {
+      animId = requestAnimationFrame(render);
+      return;
+    }
+    if (lastIrisTs && now && now - lastIrisTs < 32) {
+      animId = requestAnimationFrame(render);
+      return;
+    }
+    lastIrisTs = now || performance.now();
+    t += 0.032;
     mouseX += (targetMouseX - mouseX) * 0.08;
     mouseY += (targetMouseY - mouseY) * 0.08;
 
@@ -8306,57 +8357,136 @@ function initIOLScrollStageController() {
   const mobileTitle = document.getElementById('iol-mobile-title');
   const mobileSub = document.getElementById('iol-mobile-sub');
   const mobileDesc = document.getElementById('iol-mobile-desc');
+  const mobileScene = document.getElementById('iol-mobile-scene');
+  const mobileLensStage = document.getElementById('iol-mobile-lens-stage');
+  const mobileLensImg = document.getElementById('iol-mobile-lens-img');
+  const mobileLensCaption = document.getElementById('iol-mobile-lens-caption');
+  const mobileInjectorStage = document.getElementById('iol-mobile-injector-stage');
+  const mobileBtnLens = document.getElementById('iol-mobile-btn-lens');
+  const mobileBtnInjector = document.getElementById('iol-mobile-btn-injector');
 
   const MOBILE_DATA = [
     {
       img: 'assets/img/packshots/galaxy_carton.png?v=2',
+      lensImg: 'assets/img/packshots/lens_galaxy.png?v=2.0',
+      lensCaption: 'RAO605G • SPIRAL FULL-RANGE IOL',
+      accent: '#3aa0db',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3aa0db">Galaxy</span>',
       sub: "World's First Spiral IOL • Continuous Full Range",
       desc: 'Unique non-diffractive spiral optic engineered for a smooth, continuous visual range from distance to near with minimised dysphotopsia and 0% loss of transmitted light.'
     },
     {
       img: 'assets/img/packshots/galaxy_toric_carton.png?v=2',
+      lensImg: 'assets/img/packshots/lens_galaxy_toric.png?v=2.0',
+      lensCaption: 'RAO615X • SPIRAL TORIC IOL',
+      accent: '#c4b5fd',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#c4b5fd">Galaxy Toric</span>',
       sub: 'Spiral Full-Range Optics • Astigmatism Correction',
       desc: 'Combines RayOne Galaxy spiral full-range optics with Anti-Vaulting Haptic (AVH) closed-loop rotational stability from +0.75 D to +4.5 D cylinder.'
     },
     {
       img: 'assets/img/packshots/authentic_emv.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_emv.png?v=2.0',
+      lensCaption: 'RAO200E • ENHANCED MONOVISION IOL',
+      accent: '#e11d74',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#e11d74">EMV</span>',
       sub: 'Co-developed with Prof. Graham Barrett',
       desc: 'Non-diffractive extended depth of field IOL providing seamless intermediate and functional near vision without dysphotopsia.'
     },
     {
       img: 'assets/img/packshots/authentic_emv_toric.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_emv_toric.png?v=2.0',
+      lensCaption: 'RAO210T • EMV TORIC AXIS IOL',
+      accent: '#eb5a28',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#eb5a28">EMV Toric</span>',
       sub: 'Extended Depth of Focus • Precision Astigmatism Correction',
       desc: 'Combines patented positive spherical aberration EDOF optics with rotatably stable closed-loop toric haptics.'
     },
     {
       img: 'assets/img/packshots/authentic_trifocal.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_trifocal.png?v=2.0',
+      lensCaption: 'RAO603F • 16-STEP DIFFRACTIVE TRIFOCAL',
+      accent: '#3ca6bf',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3ca6bf">Trifocal</span>',
       sub: 'Halved diffractive rings for maximum light transmission',
       desc: 'Patented 16-ring design delivers crystal clarity at distance, intermediate, and near with 89% light transmitted to retina.'
     },
     {
       img: 'assets/img/packshots/authentic_trifocal_toric.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_trifocal_toric.png?v=2.0',
+      lensCaption: 'RAO613T • TRIFOCAL TORIC AXIS IOL',
+      accent: '#3b82f6',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3b82f6">Trifocal Toric</span>',
       sub: 'True spectacle independence across all distances with astigmatism correction',
       desc: 'Seamless trifocal diffractive optics engineered directly onto Rayner rotatably stable anti-vaulting closed-loop toric haptics.'
     },
     {
       img: 'assets/img/packshots/authentic_aspheric.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_aspheric.png?v=2.0',
+      lensCaption: 'RAO600C • ABERRATION-NEUTRAL MONOFOCAL',
+      accent: '#7c286c',
+      hasInjector: true,
       titleHtml: 'RayOne <span style="color:#7c286c">Aspheric</span>',
       sub: 'Aberration-neutral monofocal precision',
       desc: 'Zero spherical aberration design provides pristine contrast sensitivity regardless of corneal shape or previous refractive surgery.'
     },
     {
       img: 'assets/img/packshots/authentic_sulcoflex.png?v=366.00',
+      lensImg: 'assets/img/packshots/lens_sulcoflex.png?v=2.0',
+      lensCaption: '653L • SUPPLEMENTARY SULCUS IOL',
+      accent: '#7c286c',
+      hasInjector: false,
       titleHtml: 'Sulcoflex <span style="color:#7c286c">Aspheric</span>',
       sub: 'Pseudophakic supplementary sulcus platform',
       desc: 'Reversible optical refinement for residual refractive errors with undulating rounded haptics protecting delicate sulcus tissues.'
     }
   ];
+
+  let currentMobileStage = 0;
+
+  function resetMobileIolView() {
+    if (!mobileScene) return;
+    const prevView = mobileScene.getAttribute('data-view') || 'front';
+    if (prevView === 'injector' && window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
+      window.MediqIolInjector3D.unmount();
+    }
+    mobileScene.setAttribute('data-view', 'front');
+    if (mobileBtnLens) mobileBtnLens.setAttribute('aria-pressed', 'false');
+    if (mobileBtnInjector) mobileBtnInjector.setAttribute('aria-pressed', 'false');
+    if (mobileLensStage) mobileLensStage.setAttribute('aria-hidden', 'true');
+    if (mobileInjectorStage) mobileInjectorStage.setAttribute('aria-hidden', 'true');
+  }
+
+  window.setMobileIolView = function (view) {
+    if (!mobileScene) return;
+    const data = MOBILE_DATA[currentMobileStage] || MOBILE_DATA[0];
+    if (view === 'injector' && !data.hasInjector) return;
+
+    const currentView = mobileScene.getAttribute('data-view') || 'front';
+    const nextView = currentView === view ? 'front' : view;
+    mobileScene.setAttribute('data-view', nextView);
+
+    if (mobileBtnLens) mobileBtnLens.setAttribute('aria-pressed', nextView === 'lens' ? 'true' : 'false');
+    if (mobileBtnInjector) mobileBtnInjector.setAttribute('aria-pressed', nextView === 'injector' ? 'true' : 'false');
+    if (mobileLensStage) mobileLensStage.setAttribute('aria-hidden', nextView !== 'lens' ? 'true' : 'false');
+    if (mobileInjectorStage) mobileInjectorStage.setAttribute('aria-hidden', nextView !== 'injector' ? 'true' : 'false');
+
+    if (nextView === 'injector' && mobileInjectorStage) {
+      if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.mount === 'function') {
+        window.MediqIolInjector3D.mount(mobileInjectorStage, data.accent || '#3aa0db');
+      }
+    } else if (currentView === 'injector') {
+      if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
+        window.MediqIolInjector3D.unmount();
+      }
+    }
+  };
 
   // 8 Zones covering 0.0 to 1.0 smoothly (hold = 0.09, transition = 0.04)
   const ZONES = [
@@ -8464,10 +8594,19 @@ function initIOLScrollStageController() {
 
     // Update mobile content
     if (mobileImg && MOBILE_DATA[activeStage]) {
-      mobileImg.src = MOBILE_DATA[activeStage].img;
-      mobileTitle.innerHTML = MOBILE_DATA[activeStage].titleHtml;
-      mobileSub.textContent = MOBILE_DATA[activeStage].sub;
-      mobileDesc.textContent = MOBILE_DATA[activeStage].desc;
+      const mData = MOBILE_DATA[activeStage];
+      if (activeStage !== currentMobileStage) {
+        currentMobileStage = activeStage;
+        resetMobileIolView();
+      }
+      mobileImg.src = mData.img;
+      mobileTitle.innerHTML = mData.titleHtml;
+      mobileSub.textContent = mData.sub;
+      mobileDesc.textContent = mData.desc;
+      if (mobileLensImg) mobileLensImg.src = mData.lensImg;
+      if (mobileLensCaption) mobileLensCaption.textContent = mData.lensCaption;
+      if (mobileScene) mobileScene.style.setProperty('--box-accent', mData.accent);
+      if (mobileBtnInjector) mobileBtnInjector.style.display = mData.hasInjector ? '' : 'none';
     }
 
     // Update progress rail fills & current aria attribute
@@ -8500,6 +8639,7 @@ function initIOLScrollStageController() {
   setTimeout(updateScroll, 100);
 
   window.jumpIolStage = function (stageIdx) {
+    resetMobileIolView();
     if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
       window.MediqIolInjector3D.unmount();
     }
@@ -9149,6 +9289,10 @@ function initProductsDeckController() {
   // TOUCH GESTURE CONTROLLER FOR SUBPAGES (dynamically bound ONLY when a Products subpage is active)
   function onProductsSubpageTouchStart(e) {
     if (currentIndex === 0) return;
+    if (e.target && e.target.closest && e.target.closest('.mediq-subnavbar, #mediq-vision-sim-modal, .sv-injector-canvas-host, #page-dots-nav, #about-mobile-dots-nav')) {
+      isTouchingSubpage = false;
+      return;
+    }
     if (e.touches && e.touches.length === 1) {
       touchStartY = e.touches[0].clientY;
       isTouchingSubpage = true;
@@ -9533,14 +9677,16 @@ function initProductsDeckController() {
 
   // Touch swipe between subpages on non-IOL/non-MedSupplies subpages
   let deckTouchStartX = 0;
+  let deckTouchIgnored = false;
   prodSec.addEventListener('touchstart', (e) => {
-    if (currentIndex >= 3) {
+    deckTouchIgnored = Boolean(e.target && e.target.closest && e.target.closest('.mediq-subnavbar, #mediq-vision-sim-modal, #page-dots-nav, #about-mobile-dots-nav'));
+    if (!deckTouchIgnored && currentIndex >= 3) {
       deckTouchStartX = e.changedTouches[0].screenX;
     }
   }, { passive: true });
 
   prodSec.addEventListener('touchend', (e) => {
-    if (currentIndex >= 3) {
+    if (!deckTouchIgnored && currentIndex >= 3) {
       const touchEndX = e.changedTouches[0].screenX;
       const diffX = deckTouchStartX - touchEndX;
       if (Math.abs(diffX) > 50) {
@@ -9551,6 +9697,7 @@ function initProductsDeckController() {
         }
       }
     }
+    deckTouchIgnored = false;
   }, { passive: true });
 
   window.goToProductSlide = goToSlide;
@@ -13013,7 +13160,7 @@ if (document.readyState === 'loading') {
 
   // Touch controller for mobile/tablet subpage isolation & boundary paging (bound ONLY while locked)
   function onSubpageLockTouchStart(e) {
-    if (isEventInsideOpenModal(e.target)) {
+    if (isEventInsideOpenModal(e.target) || (e.target && e.target.closest && e.target.closest('.mediq-subnavbar, #page-dots-nav, #about-mobile-dots-nav'))) {
       touchActive = false;
       return;
     }
@@ -13192,4 +13339,231 @@ if (document.readyState === 'loading') {
     }, { threshold: 0.25 });
     io.observe(fndSec);
   }
+})();
+
+/* ========================================================================= */
+/* MOBILE SUB-NAVBAR HORIZONTAL SCROLL + SCROLLABLE VERTICAL DOT RAILS       */
+/* ========================================================================= */
+(function initMobileSubnavAndScrollableDots() {
+  // 1. Enhance ALL .mediq-subnavbar bars (About, Products, Brands, Services, Resources)
+  const subnavs = Array.from(document.querySelectorAll('.mediq-subnavbar'));
+
+  function updateSubnavScrollHints(bar, inner) {
+    if (!bar || !inner) return;
+    const maxScroll = inner.scrollWidth - inner.clientWidth;
+    if (maxScroll <= 4) {
+      bar.classList.remove('can-scroll-left', 'can-scroll-right');
+      return;
+    }
+    bar.classList.toggle('can-scroll-left', inner.scrollLeft > 4);
+    bar.classList.toggle('can-scroll-right', inner.scrollLeft < maxScroll - 4);
+  }
+
+  function centerActiveTabInSubnav(bar, inner) {
+    if (!bar || !inner) return;
+    const active = inner.querySelector('.mediq-subnavbar__tab.is-active');
+    if (active && inner.scrollWidth > inner.clientWidth + 4) {
+      const targetLeft = Math.max(
+        0,
+        active.offsetLeft - (inner.clientWidth - active.offsetWidth) * 0.5
+      );
+      inner.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+    setTimeout(() => updateSubnavScrollHints(bar, inner), 260);
+  }
+
+  subnavs.forEach((bar) => {
+    const inner = bar.querySelector('.mediq-subnavbar__inner');
+    if (!inner) return;
+
+    inner.addEventListener('scroll', () => updateSubnavScrollHints(bar, inner), { passive: true });
+    inner.addEventListener('wheel', (e) => {
+      if (inner.scrollWidth > inner.clientWidth + 4 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        e.stopPropagation();
+        inner.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    inner.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest && e.target.closest('.mediq-subnavbar__tab, .mediq-subnavbar__overview');
+      if (btn) {
+        setTimeout(() => centerActiveTabInSubnav(bar, inner), 60);
+      }
+    });
+
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => {
+        centerActiveTabInSubnav(bar, inner);
+        updateSubnavScrollHints(bar, inner);
+      });
+      mo.observe(inner, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    }
+
+    updateSubnavScrollHints(bar, inner);
+  });
+
+  window.addEventListener('resize', () => {
+    subnavs.forEach((bar) => updateSubnavScrollHints(bar, bar.querySelector('.mediq-subnavbar__inner')));
+  }, { passive: true });
+
+  // 2. Scrollable / Scrubbable Vertical Dot Rails (#page-dots-nav & #about-mobile-dots-nav)
+  const pageDotsNav = document.getElementById('page-dots-nav');
+  const aboutDotsNav = document.getElementById('about-mobile-dots-nav');
+
+  function wireScrollableDotRail(navEl, onActivateDot) {
+    if (!navEl) return;
+    const items = Array.from(navEl.querySelectorAll('.page-dot-item'));
+    if (!items.length) return;
+    let flashTimer = 0;
+    let scrubItem = null;
+    let isScrubbing = false;
+
+    function flashItem(item) {
+      items.forEach((b) => b.classList.remove('is-flashing'));
+      if (!item) return;
+      item.classList.add('is-flashing');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => {
+        item.classList.remove('is-flashing');
+      }, 1450);
+    }
+
+    function itemAtClientY(clientY) {
+      let best = items[0];
+      let bestDist = Infinity;
+      for (let i = 0; i < items.length; i += 1) {
+        const r = items[i].getBoundingClientRect();
+        const cy = r.top + r.height * 0.5;
+        const d = Math.abs(clientY - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = items[i];
+        }
+      }
+      return best;
+    }
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        flashItem(item);
+        if (typeof onActivateDot === 'function') onActivateDot(item);
+      });
+    });
+
+    navEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      isScrubbing = true;
+      scrubItem = itemAtClientY(e.touches[0].clientY);
+      items.forEach((b) => b.classList.toggle('is-scrubbing', b === scrubItem));
+    }, { passive: true });
+
+    navEl.addEventListener('touchmove', (e) => {
+      if (!isScrubbing || !e.touches || e.touches.length !== 1) return;
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      const next = itemAtClientY(e.touches[0].clientY);
+      if (next !== scrubItem) {
+        scrubItem = next;
+        items.forEach((b) => b.classList.toggle('is-scrubbing', b === scrubItem));
+      }
+    }, { passive: false });
+
+    const finishScrub = () => {
+      if (!isScrubbing) return;
+      const target = scrubItem;
+      isScrubbing = false;
+      scrubItem = null;
+      items.forEach((b) => b.classList.remove('is-scrubbing'));
+      if (target) {
+        flashItem(target);
+        if (typeof onActivateDot === 'function') {
+          onActivateDot(target);
+        } else {
+          target.click();
+        }
+      }
+    };
+
+    navEl.addEventListener('touchend', finishScrub, { passive: true });
+    navEl.addEventListener('touchcancel', () => {
+      isScrubbing = false;
+      scrubItem = null;
+      items.forEach((b) => b.classList.remove('is-scrubbing'));
+    }, { passive: true });
+  }
+
+  wireScrollableDotRail(pageDotsNav, null);
+  wireScrollableDotRail(aboutDotsNav, (item) => {
+    const idx = parseInt(item.getAttribute('data-about-idx') || '0', 10);
+    if (typeof window.goToAboutSlide === 'function') {
+      window.goToAboutSlide(idx);
+    }
+  });
+
+  function syncMobileAboutDots() {
+    if (!aboutDotsNav || !pageDotsNav) return;
+    const isSmall = window.innerWidth < 1280;
+    const deckIdx = Number.isFinite(window.__aboutDeckCurrentIndex) ? window.__aboutDeckCurrentIndex : 0;
+    const subIdx = Number.isFinite(window.__aboutActiveSubpageIdx) ? window.__aboutActiveSubpageIdx : 1;
+    const aboutIdx = deckIdx > 0 ? subIdx : 0;
+
+    const showAboutDots = isSmall && (deckIdx > 0 || aboutInView);
+    aboutDotsNav.classList.toggle('is-hidden-dots', !showAboutDots);
+    pageDotsNav.classList.toggle('is-hidden-dots', showAboutDots);
+
+    if (showAboutDots) {
+      const dots = aboutDotsNav.querySelectorAll('.page-dot-item');
+      dots.forEach((btn) => {
+        const idx = parseInt(btn.getAttribute('data-about-idx') || '0', 10);
+        btn.classList.toggle('is-active', idx === aboutIdx);
+      });
+    }
+  }
+
+  let aboutInView = false;
+  let syncRaf = 0;
+  function scheduleSync() {
+    if (syncRaf) return;
+    syncRaf = requestAnimationFrame(() => {
+      syncRaf = 0;
+      syncMobileAboutDots();
+    });
+  }
+
+  const aboutSecEl = document.getElementById('about');
+  if (aboutSecEl && 'IntersectionObserver' in window) {
+    const aboutIo = new IntersectionObserver((entries) => {
+      aboutInView = entries.some((e) => e.isIntersecting);
+      scheduleSync();
+    }, { threshold: [0.05, 0.45] });
+    aboutIo.observe(aboutSecEl);
+  }
+
+  if (typeof window.goToAboutSlide === 'function') {
+    const origGoAbout = window.goToAboutSlide;
+    window.goToAboutSlide = function () {
+      const res = origGoAbout.apply(this, arguments);
+      scheduleSync();
+      const aboutSubnav = aboutSecEl ? aboutSecEl.querySelector('.mediq-subnavbar') : null;
+      if (aboutSubnav) {
+        const inner = aboutSubnav.querySelector('.mediq-subnavbar__inner');
+        if (inner) setTimeout(() => centerActiveTabInSubnav(aboutSubnav, inner), 60);
+      }
+      return res;
+    };
+  }
+
+  let resizeHintTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeHintTimer);
+    resizeHintTimer = setTimeout(() => {
+      scheduleSync();
+      subnavs.forEach((bar) => {
+        const inner = bar.querySelector('.mediq-subnavbar__inner');
+        if (inner && inner.clientWidth > 0) updateSubnavScrollHints(bar, inner);
+      });
+    }, 150);
+  }, { passive: true });
+  scheduleSync();
 })();

@@ -1216,7 +1216,7 @@ void main(){
         restDrawn = false;
       }
       unit = Math.min(W / (cssW < 640 ? 468 : 720), H / 440);
-      const want = Math.min(1280, Math.max(768, Math.round(CW * unit * 1.35)));
+      const want = Math.min(1024, Math.max(768, Math.round(CW * unit * 1.35)));
       if (list.length && (want !== texW || !lastUploadedSignature)) paintAll(want);
     }
 

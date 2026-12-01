@@ -1069,7 +1069,9 @@
     return warpCtrl;
   }
 
+  let helixBuildSeq = 0;
   function buildHelixCards(items, focusIndex) {
+    helixBuildSeq += 1;
     if (counterTotEl) {
       counterTotEl.textContent = String(items.length).padStart(2, '0');
     }
@@ -1393,7 +1395,13 @@
         if (typeof warpCtrl.replayIntro === 'function') warpCtrl.replayIntro(0);
       } else {
         prewarmedSubpage = 0;
-        buildHelixCards(visibleItems, 0);
+        // Let the slide-switch transition paint first, then build the heavy WebGL card textures
+        const seq = helixBuildSeq;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (seq === helixBuildSeq && activeSubpage === idx && !detailMode) {
+            buildHelixCards(visibleItems, 0);
+          }
+        }));
       }
       renderSpiralChatMenu(idx);
       kickDust();

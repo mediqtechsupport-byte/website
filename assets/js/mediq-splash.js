@@ -342,10 +342,10 @@
     function resize() {
       if (!canvas) return;
       var maxDpr = window.innerWidth >= 1440 ? 0.85 : 1.0;
-      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      dpr = Math.min(window.devicePixelRatio || 1, Math.min(maxDpr, 1.35));
       var rawW = Math.max(1, Math.round(window.innerWidth * dpr));
       var rawH = Math.max(1, Math.round(window.innerHeight * dpr));
-      pixelScale = Math.min(1, Math.sqrt(580000 / Math.max(1, rawW * rawH)));
+      pixelScale = Math.min(1, Math.sqrt(420000 / Math.max(1, rawW * rawH)));
       cw = Math.max(1, Math.round(rawW * pixelScale));
       ch = Math.max(1, Math.round(rawH * pixelScale));
       if (canvas.width !== cw || canvas.height !== ch) {

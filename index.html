@@ -1137,6 +1137,7 @@
 
     /* Unified Architectural Sub-Navbar (Flush Below Main Header, Matches Editorial Spec) */
     .mediq-subnavbar {
+      position: relative;
       height: 48px;
       background: rgba(10, 29, 64, 0.94);
       backdrop-filter: blur(16px);
@@ -1144,6 +1145,37 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .mediq-subnavbar::before,
+    .mediq-subnavbar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .mediq-subnavbar::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(10, 29, 64, 0.96) 0%, rgba(10, 29, 64, 0) 100%);
+    }
+
+    .mediq-subnavbar::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(10, 29, 64, 0.98) 18%, rgba(10, 29, 64, 0) 100%);
+    }
+
+    .mediq-subnavbar.can-scroll-left::before {
+      opacity: 1;
+    }
+
+    .mediq-subnavbar.can-scroll-right::after {
+      opacity: 1;
     }
 
     .mediq-subnavbar__inner {
@@ -1156,7 +1188,25 @@
       margin: 0 auto;
       padding: 0 1rem;
       overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
       scrollbar-width: none;
+    }
+
+    @media (max-width: 1023px) {
+      .mediq-subnavbar__inner {
+        justify-content: flex-start !important;
+        padding: 0 1.85rem 0 0.65rem;
+      }
+
+      .mediq-subnavbar__overview,
+      .mediq-subnavbar__tab {
+        padding: 0 0.72rem;
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+      }
     }
 
     .mediq-subnavbar__inner::-webkit-scrollbar {
@@ -1241,7 +1291,8 @@
     }
 
     /* Floating Vertical Page-by-Page Indicator (21st.dev luxury medical style) */
-    #page-dots-nav {
+    #page-dots-nav,
+    #about-mobile-dots-nav {
       position: fixed;
       right: 1.25rem;
       top: 50%;
@@ -1252,11 +1303,59 @@
       align-items: flex-end;
       gap: 0.65rem;
       pointer-events: auto;
+      transition: opacity 0.22s ease;
+    }
+
+    #page-dots-nav.is-hidden-dots,
+    #about-mobile-dots-nav.is-hidden-dots,
+    html.mq-sim-open #page-dots-nav,
+    html.mq-sim-open #about-mobile-dots-nav {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    @media (min-width: 1280px) {
+      #about-mobile-dots-nav {
+        display: none !important;
+      }
     }
 
     @media (max-width: 1279px) {
-      #page-dots-nav {
-        display: none !important;
+      #page-dots-nav,
+      #about-mobile-dots-nav {
+        right: 6px;
+        gap: 0.32rem;
+        padding: 7px 4px;
+        border-radius: 9999px;
+        background: rgba(7, 15, 34, 0.56);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(114, 197, 248, 0.18);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        touch-action: none;
+      }
+
+      #page-dots-nav .page-dot-item,
+      #about-mobile-dots-nav .page-dot-item {
+        padding: 4px 3px;
+      }
+
+      #page-dots-nav .page-dot-pill,
+      #about-mobile-dots-nav .page-dot-pill {
+        width: 5.5px;
+        height: 5.5px;
+      }
+
+      #page-dots-nav .page-dot-item.is-active .page-dot-pill,
+      #about-mobile-dots-nav .page-dot-item.is-active .page-dot-pill {
+        height: 18px;
+      }
+
+      #page-dots-nav .page-dot-tooltip,
+      #about-mobile-dots-nav .page-dot-tooltip {
+        right: 1.5rem;
+        font-size: 10px;
+        padding: 3px 8px;
       }
     }
 
@@ -1310,7 +1409,9 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
 
-    .page-dot-item:hover .page-dot-tooltip {
+    .page-dot-item:hover .page-dot-tooltip,
+    .page-dot-item.is-scrubbing .page-dot-tooltip,
+    .page-dot-item.is-flashing .page-dot-tooltip {
       opacity: 1;
       transform: translateX(0);
     }
@@ -2854,6 +2955,95 @@
       color: #ffffff;
       font-weight: 700;
       box-shadow: 0 0 0 2px rgba(10, 25, 47, 0.9), 0 0 0 3.5px #38bdf8, 0 8px 20px -4px var(--box-glow, rgba(194, 24, 104, 0.5));
+    }
+
+    .sv-box-btn--sim {
+      background: linear-gradient(135deg, rgba(16, 48, 92, 0.84) 0%, rgba(10, 29, 64, 0.92) 100%);
+      border-color: rgba(114, 197, 248, 0.45);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.28), 0 6px 18px rgba(3, 12, 28, 0.35);
+    }
+
+    .sv-box-btn--sim:hover {
+      border-color: #72c5f8;
+      background: linear-gradient(135deg, rgba(24, 70, 128, 0.92) 0%, rgba(12, 38, 82, 0.96) 100%);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.48), 0 8px 22px rgba(58, 160, 219, 0.28);
+    }
+
+    /* Mobile IOL Interactive Stage (Packshot / Lens / 3D Injector) */
+    .sv-mobile-stage-box {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      height: 242px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .sv-mobile-scene #iol-mobile-packshot {
+      max-height: 215px;
+      width: auto;
+      max-width: 100%;
+    }
+    .sv-mobile-scene #iol-mobile-box-wrap {
+      transition: opacity 0.22s ease-out, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sv-mobile-scene[data-view="lens"] #iol-mobile-box-wrap,
+    .sv-mobile-scene[data-view="injector"] #iol-mobile-box-wrap {
+      opacity: 0;
+      transform: scale(0.86) translateY(-10px);
+      pointer-events: none;
+    }
+    .sv-mobile-scene .sv-lens-stage,
+    .sv-mobile-scene .sv-injector-stage {
+      gap: 8px;
+      justify-content: space-between;
+      padding: 4px 0 2px;
+    }
+    .sv-mobile-scene[data-view="lens"] #iol-mobile-lens-stage {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    .sv-mobile-scene[data-view="injector"] #iol-mobile-injector-stage {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    .sv-mobile-scene .sv-lens-img {
+      width: 168px;
+      height: 168px;
+    }
+    .sv-mobile-scene .sv-lens-caption {
+      font-size: 9px;
+      line-height: 1.25;
+      padding: 5px 12px;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+    .sv-mobile-scene .sv-injector-canvas-host {
+      height: 192px;
+      min-height: 192px;
+      flex: 0 0 192px;
+      width: 100%;
+    }
+    .sv-box-controls--mobile {
+      gap: 10px 8px;
+      margin-top: 2px;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+    .sv-box-controls--mobile .sv-box-btn {
+      font-size: 12.5px;
+      padding: 8px 14px;
+      gap: 6px;
     }
 
     .sv-title-reg {
@@ -5036,7 +5226,7 @@
                     <a href="#resources" data-deck-target="resources:3" data-slot="navigation-menu-link"
                       class="motion-nav-featured flex min-h-44 flex-col justify-between rounded-[10px] p-4 text-left transition-colors">
                       <div class="h-20 w-full overflow-hidden rounded-md border border-white/10">
-                        <img src="assets/img/rayone-emv-brochure.jpg" alt="2026 Corporate Profile &amp; Brochure" class="h-full w-full object-cover" />
+                        <img src="assets/img/rayone-emv-brochure.jpg" alt="2026 Corporate Profile &amp; Brochure" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                       </div>
                       <span class="space-y-1">
                         <span class="block text-sm font-semibold text-white">2026 Corporate Profile</span>
@@ -5282,7 +5472,7 @@
 
   <!-- Floating Page-by-Page Indicator (21st.dev Style Luxury Medical Presentation) -->
   <nav id="page-dots-nav" aria-label="Page Sections Navigator"
-    class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-2.5">
+    class="fixed right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-2.5">
     <button type="button" class="page-dot-item is-active" data-target="#hero" aria-label="Page 1: Home">
       <span class="page-dot-tooltip">01 &middot; Home</span>
       <span class="page-dot-pill"></span>
@@ -5317,6 +5507,30 @@
     </button>
     <button type="button" class="page-dot-item" data-target="#site-footer" aria-label="Page 9: Connect">
       <span class="page-dot-tooltip">09 &middot; Connect</span>
+      <span class="page-dot-pill"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Scrollable About MEDIQ Slide Dots (Shown automatically inside About MEDIQ on mobile/tablet) -->
+  <nav id="about-mobile-dots-nav" aria-label="About MEDIQ Slide Navigator" class="is-hidden-dots">
+    <button type="button" class="page-dot-item is-active" data-about-idx="0" aria-label="01 Overview">
+      <span class="page-dot-tooltip">01 &middot; Overview</span>
+      <span class="page-dot-pill"></span>
+    </button>
+    <button type="button" class="page-dot-item" data-about-idx="1" aria-label="02 Who We Are">
+      <span class="page-dot-tooltip">02 &middot; Who We Are</span>
+      <span class="page-dot-pill"></span>
+    </button>
+    <button type="button" class="page-dot-item" data-about-idx="2" aria-label="03 What We Do">
+      <span class="page-dot-tooltip">03 &middot; What We Do</span>
+      <span class="page-dot-pill"></span>
+    </button>
+    <button type="button" class="page-dot-item" data-about-idx="3" aria-label="04 Our Foundation">
+      <span class="page-dot-tooltip">04 &middot; Our Foundation</span>
+      <span class="page-dot-pill"></span>
+    </button>
+    <button type="button" class="page-dot-item" data-about-idx="4" aria-label="05 Core Values">
+      <span class="page-dot-tooltip">05 &middot; Core Values</span>
       <span class="page-dot-pill"></span>
     </button>
   </nav>
@@ -8785,6 +8999,16 @@
               </button>
             </div>
           </div>
+          <div class="mq-zen-cue">
+            <button type="button" onclick="if(window.navigateToSection){window.navigateToSection('#brands');}" class="mq-zen-cue-btn" aria-label="Scroll to Brands and Partners section">
+              <span class="mq-zen-cue-track" aria-hidden="true"></span>
+              <span class="mq-zen-cue-text">
+                <span class="mq-zen-cue-main">Scroll &middot; Next: Brands &amp; Partners</span>
+                <span class="mq-zen-cue-sub">or explore subpages above</span>
+              </span>
+              <svg class="mq-zen-cue-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
         </div>
 
         <div id="product-slide-iols"
@@ -8910,6 +9134,14 @@
                           <path d="m14 4 6 6" />
                         </svg>
                         <span>View Injector</span>
+                      </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="galaxy"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('galaxy')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
                       </button>
                     </div>
                   </div>
@@ -9154,6 +9386,14 @@
                         </svg>
                         <span>View Injector</span>
                       </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="galaxy-toric"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('galaxy-toric')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -9267,6 +9507,14 @@
                           <path d="m14 4 6 6" />
                         </svg>
                         <span>View Injector</span>
+                      </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="emv"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('emv')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
                       </button>
                     </div>
                   </div>
@@ -9514,6 +9762,14 @@
                         </svg>
                         <span>View Injector</span>
                       </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="emv-toric"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('emv-toric')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -9627,6 +9883,14 @@
                           <path d="m14 4 6 6" />
                         </svg>
                         <span>View Injector</span>
+                      </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="trifocal"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('trifocal')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
                       </button>
                     </div>
                   </div>
@@ -9873,6 +10137,14 @@
                         </svg>
                         <span>View Injector</span>
                       </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="trifocal-toric"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('trifocal-toric')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -9986,6 +10258,14 @@
                           <path d="m14 4 6 6" />
                         </svg>
                         <span>View Injector</span>
+                      </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="aspheric"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('aspheric')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
                       </button>
                     </div>
                   </div>
@@ -10196,7 +10476,7 @@
                       <div class="sv-box-shadow"></div>
                     </div>
 
-                    <!-- 4 Interactive View Pill Buttons -->
+                    <!-- Interactive View Pill Buttons -->
                     <div class="sv-box-controls" role="group" aria-label="Sulcoflex Aspheric View Controls">
                       <button type="button" class="sv-box-btn" data-view="spin" aria-pressed="false"
                         onclick="setIolBoxView(this, 'spin')">
@@ -10214,16 +10494,38 @@
                         </svg>
                         <span>View Lens</span>
                       </button>
+                      <button type="button" class="sv-box-btn sv-box-btn--sim" data-sim-lens="sulcoflex"
+                        onclick="window.openMediqVisionSimulator && window.openMediqVisionSimulator('sulcoflex')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
+                      </button>
                     </div>
                   </div>
                 </div>
 
-                <!-- ================= MOBILE VIEW (Stacked: Packshot Top, Content Below) ================= -->
-                <div
-                  class="lg:hidden flex flex-col items-center justify-center w-full px-4 pt-16 pb-20 overflow-y-auto">
-                  <div class="w-full max-w-sm aspect-square flex items-center justify-center mb-4">
-                    <img loading="lazy" decoding="async" id="iol-mobile-packshot" src="assets/img/packshots/galaxy_carton.png?v=2" alt="RayOne IOL"
-                      class="max-h-64 object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]">
+                <!-- ================= MOBILE VIEW (Stacked: Packshot / Lens / 3D Injector + Controls) ================= -->
+                <div id="iol-mobile-scene"
+                  class="sv-mobile-scene lg:hidden flex flex-col items-center justify-center w-full px-4 pt-10 pb-16 overflow-y-auto"
+                  data-view="front" style="--box-accent: #3aa0db; --box-glow: rgba(58, 160, 219, 0.36);">
+                  <div class="sv-mobile-stage-box">
+                    <div id="iol-mobile-box-wrap" class="w-full h-full flex items-center justify-center">
+                      <img loading="lazy" decoding="async" id="iol-mobile-packshot" src="assets/img/packshots/galaxy_carton.png?v=2" alt="RayOne IOL"
+                        class="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]">
+                    </div>
+                    <div id="iol-mobile-lens-stage" class="sv-lens-stage" aria-hidden="true">
+                      <div class="sv-lens-float">
+                        <img loading="lazy" decoding="async" id="iol-mobile-lens-img" src="assets/img/packshots/lens_galaxy.png?v=2.0"
+                          alt="RayOne Galaxy Intraocular Lens" class="sv-lens-img" draggable="false">
+                      </div>
+                      <span id="iol-mobile-lens-caption" class="sv-lens-caption">RAO605G &bull; SPIRAL FULL-RANGE IOL</span>
+                    </div>
+                    <div id="iol-mobile-injector-stage" class="sv-injector-stage" aria-hidden="true">
+                      <div class="sv-injector-canvas-host"></div>
+                      <span class="sv-lens-caption">3D INJECTOR &bull; DRAG TO ROTATE</span>
+                    </div>
                   </div>
                   <div class="w-full max-w-md text-center">
                     <h2 id="iol-mobile-title" class="text-3xl font-extrabold text-white mb-1">RayOne Galaxy</h2>
@@ -10233,6 +10535,36 @@
                       Non-diffractive extended depth of field IOL providing seamless intermediate and functional near
                       vision without dysphotopsia.
                     </p>
+                    <div class="sv-box-controls sv-box-controls--mobile" role="group" aria-label="Mobile IOL View Controls">
+                      <button type="button" id="iol-mobile-btn-lens" class="sv-box-btn" data-view="lens" aria-pressed="false"
+                        onclick="setMobileIolView('lens')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" />
+                          <circle cx="12" cy="12" r="4" />
+                        </svg>
+                        <span>View Lens</span>
+                      </button>
+                      <button type="button" id="iol-mobile-btn-injector" class="sv-box-btn" data-view="injector" aria-pressed="false"
+                        onclick="setMobileIolView('injector')">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m18 2 4 4" />
+                          <path d="m17 7 3-3" />
+                          <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                          <path d="m9 11 4 4" />
+                          <path d="m5 19-3 3" />
+                          <path d="m14 4 6 6" />
+                        </svg>
+                        <span>View Injector</span>
+                      </button>
+                      <button type="button" id="iol-mobile-btn-sim" class="sv-box-btn sv-box-btn--sim"
+                        onclick="var ids=['galaxy','galaxy-toric','emv','emv-toric','trifocal','trifocal-toric','aspheric','sulcoflex'];var i=[].slice.call(document.querySelectorAll('#product-slide-iols .sv-rail__item')).findIndex(function(b){return b.getAttribute('aria-current')==='true';});window.openMediqVisionSimulator && window.openMediqVisionSimulator(ids[i>=0?i:0]);">
+                        <svg class="sv-box-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>Vision Simulator</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -11603,6 +11935,16 @@
               </a>
             </div>
           </div>
+          <div class="mq-zen-cue">
+            <button type="button" onclick="if(window.navigateToSection){window.navigateToSection('#distribution');}" class="mq-zen-cue-btn" aria-label="Scroll to Services section">
+              <span class="mq-zen-cue-track" aria-hidden="true"></span>
+              <span class="mq-zen-cue-text">
+                <span class="mq-zen-cue-main">Scroll &middot; Next: Services</span>
+                <span class="mq-zen-cue-sub">or explore principal profiles above</span>
+              </span>
+              <svg class="mq-zen-cue-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
         </div>
         <!-- ========================================================================= -->
         <!-- SLIDE 1: PRINCIPAL BRANDS (Pigment Experience Ledger — Full-Page No-Space) -->
@@ -12893,6 +13235,16 @@
               </button>
             </div>
           </div>
+          <div class="mq-zen-cue">
+            <button type="button" onclick="if(window.navigateToSection){window.navigateToSection('#resources');}" class="mq-zen-cue-btn" aria-label="Scroll to Resources section">
+              <span class="mq-zen-cue-track" aria-hidden="true"></span>
+              <span class="mq-zen-cue-text">
+                <span class="mq-zen-cue-main">Scroll &middot; Next: Resources</span>
+                <span class="mq-zen-cue-sub">or open the services library above</span>
+              </span>
+              <svg class="mq-zen-cue-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
         </div>
 
         <!-- Sub-pages 1–6 (Navbar tabs 2–7) cleanly consolidated into 3D Book Carousel Slide 7 -->
@@ -13060,6 +13412,16 @@
             <p class="mq-zen-footnote">
               Informational reference only &bull; MEDIQ does not issue binding medical or statutory FDA advice.
             </p>
+          </div>
+          <div class="mq-zen-cue">
+            <button type="button" onclick="if(window.navigateToSection){window.navigateToSection('#activities');}" class="mq-zen-cue-btn" aria-label="Scroll to News and Events section">
+              <span class="mq-zen-cue-track" aria-hidden="true"></span>
+              <span class="mq-zen-cue-text">
+                <span class="mq-zen-cue-main">Scroll &middot; Next: News &amp; Events</span>
+                <span class="mq-zen-cue-sub">or open clinical documents above</span>
+              </span>
+              <svg class="mq-zen-cue-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </div>
 
@@ -13539,7 +13901,7 @@
 
       <!-- Full-Bleed Dynamic Ambient Photo & Charcoal Vignette -->
       <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#0c0a09]">
-        <img id="news-cf-ambience-img" src="assets/img/news-card-1-rayner-portfolio.jpg" alt="" aria-hidden="true"
+        <img id="news-cf-ambience-img" src="assets/img/news-card-1-rayner-portfolio.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"
           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.22) blur(16px);transform:translateZ(0) scale(1.1);transition:opacity 550ms ease;will-change:opacity;" />
         <div class="absolute inset-0"
           style="background:radial-gradient(circle at center, rgba(12,10,9,0.3) 0%, rgba(12,10,9,0.92) 100%);">
@@ -14087,145 +14449,146 @@
     <!-- Full-Width Web Footer Container -->
     <div class="relative z-10 flex w-full flex-col">
 
-      <!-- 1. Full-Width Top Header Strip -->
+      <!-- 1. Compact Executive Brand Strip -->
       <div class="w-full border-b border-[#72c5f8]/15">
-        <div class="mx-auto flex w-full max-w-[1640px] flex-col sm:flex-row sm:items-end justify-between gap-4 px-6 sm:px-10 lg:px-16 pt-10 sm:pt-12 pb-6">
+        <div class="mx-auto flex w-full max-w-[1640px] flex-col sm:flex-row sm:items-end justify-between gap-4 px-6 sm:px-10 lg:px-16 pt-8 sm:pt-10 pb-6">
           <div>
             <img src="assets/img/mediq-wordmark.svg?v=1.0" alt="MEDIQ Pharma" class="h-6 sm:h-7 w-auto object-contain mb-3" />
-            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#72c5f8]/90 mb-2">
-              Institutional Stewardship &amp; Directory
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#72c5f8]/90 mb-1.5">
+              Institutional Directory &amp; Sitemap
             </p>
-            <h2 id="footer-heading" class="cnt-serif text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#f6f2ea]">
-              Contact <span class="text-[#72c5f8]">Us</span>
+            <h2 id="footer-heading" class="cnt-serif text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#f6f2ea]">
+              MEDIQ <span class="text-[#72c5f8]">Pharma Inc.</span>
             </h2>
-            <p class="mt-1.5 text-sm sm:text-base text-[#9eb4cc]">
-              Connect with <strong class="font-semibold text-white">MEDIQ Pharma Inc.</strong> — Exclusive Philippine Distributor of Rayner Intraocular Lenses.
+            <p class="mt-1 text-sm text-[#9eb4cc]">
+              Exclusive Philippine Distributor of Rayner Intraocular Lenses.
             </p>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <a href="#contact" onclick="if(window.navigateToSection){event.preventDefault();window.navigateToSection('#contact');}" class="inline-flex items-center gap-2 rounded-full border border-[#72c5f8]/30 bg-[#0d2752]/75 px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-[#dce8f6] transition-colors hover:border-[#72c5f8] hover:bg-[#3aa0db] hover:text-[#0a1d40]">
-              <span>Send Inquiry</span>
+            <a href="#contact" onclick="if(window.navigateToSection){event.preventDefault();window.navigateToSection('#contact');}" class="mq-footer-pill inline-flex items-center gap-2 rounded-full border border-[#72c5f8]/30 bg-[#0d2752]/75 px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-[#dce8f6] transition-colors hover:border-[#72c5f8] hover:bg-[#3aa0db] hover:text-[#0a1d40]">
+              <span>Request Inquiry</span>
               <span>&rarr;</span>
             </a>
-            <button type="button" id="footer-back-to-top" title="Scroll back to top" class="magnetic-pill grid size-10 place-items-center rounded-full border border-[#72c5f8]/30 bg-[#0d2752]/80 text-[#72c5f8] transition-colors hover:border-[#72c5f8] hover:text-white cursor-pointer">
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            <button type="button" id="footer-back-to-top" title="Scroll back to top" aria-label="Scroll back to top" class="magnetic-pill grid size-10 place-items-center rounded-full border border-[#72c5f8]/30 bg-[#0d2752]/80 text-[#72c5f8] transition-colors hover:border-[#72c5f8] hover:text-white cursor-pointer">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 2. Full-Width 4-Column Web Footer Grid -->
+      <!-- 2. Full-Width 4-Column Executive Sitemap Directory Grid -->
       <div class="w-full border-b border-[#72c5f8]/15">
-        <div class="mx-auto grid w-full max-w-[1640px] grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-6 sm:px-10 lg:px-16">
+        <div class="mq-footer-dir-grid mx-auto grid w-full max-w-[1640px] grid-cols-1 md:grid-cols-2 lg:grid-cols-4 px-6 sm:px-10 lg:px-16">
 
-          <!-- Column 1: Corporate Stewardship -->
+          <!-- Column 1: Portfolio -->
           <div class="flex flex-col justify-between border-b border-[#72c5f8]/15 py-6 lg:border-b-0 lg:border-r lg:pr-8">
             <div>
-              <div class="flex items-center gap-x-2.5 text-[#72c5f8] mb-3">
+              <div class="flex items-center gap-x-2.5 text-[#72c5f8] mb-3.5">
                 <span class="inline-block size-2 rounded-full bg-[#3aa0db] shadow-[0_0_8px_rgba(58,160,219,0.75)]"></span>
-                <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">MEDIQ Pharma Inc.</h3>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Portfolio</h3>
               </div>
-              <p class="text-sm leading-relaxed text-[#9eb4cc]">
-                Authorized Philippine medical device importer and commercial partner for precision ophthalmic implants and surgical consumables.
-              </p>
+              <nav aria-label="Portfolio sitemap" class="flex flex-col gap-2">
+                <a href="#products" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#products');}if(window.goToProductSlide){setTimeout(function(){window.goToProductSlide(1);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">RayOne IOL Portfolio</a>
+                <a href="#products" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#products');}if(window.goToProductSlide){setTimeout(function(){window.goToProductSlide(2);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Ophteis OVDs &amp; AEON</a>
+                <a href="#products" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#products');}if(window.goToProductSlide){setTimeout(function(){window.goToProductSlide(3);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Future Portfolio Pipeline</a>
+                <a href="#products" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#products');}if(window.goToProductSlide){setTimeout(function(){window.goToProductSlide(4);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Product Catalogs</a>
+              </nav>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#72c5f8]/10 flex items-center justify-between text-xs font-mono text-[#8ba3be]">
+            <div class="mt-5 pt-3.5 border-t border-[#72c5f8]/10 flex items-center justify-between text-xs font-mono text-[#8ba3be]">
               <span>Exclusive Partner</span>
-              <span class="text-[#72c5f8]">Rayner Surgical UK</span>
+              <span class="text-[#72c5f8]">Rayner UK</span>
             </div>
           </div>
 
-          <!-- Column 2: Direct Inquiry & Digital Desk -->
+          <!-- Column 2: Company & Capabilities -->
           <div class="flex flex-col justify-between border-b border-[#72c5f8]/15 py-6 md:pl-8 lg:border-b-0 lg:border-r lg:px-8">
             <div>
-              <div class="flex items-center gap-x-3 mb-3">
-                <svg class="size-5 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Digital Desk</h3>
+              <div class="flex items-center gap-x-2.5 text-[#72c5f8] mb-3.5">
+                <svg class="size-4 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Company &amp; Capabilities</h3>
               </div>
-              <div class="flex items-center justify-between gap-2 py-1">
-                <div class="space-y-1.5 min-w-0">
-                  <a href="#contact" onclick="if(window.navigateToSection){event.preventDefault();window.navigateToSection('#contact');}" class="block font-mono text-sm sm:text-[15px] font-medium tracking-wide text-white hover:text-[#72c5f8] hover:underline truncate">Direct Inquiry Form</a>
-                  <a href="mailto:mediqtechsupport@gmail.com" class="block font-mono text-xs text-[#72c5f8] hover:text-white hover:underline truncate">mediqtechsupport@gmail.com</a>
-                  <a href="https://mediqvision.com/mobile/index.html" target="_blank" rel="noopener noreferrer" class="block font-mono text-xs text-[#8ba3be] hover:text-[#72c5f8] hover:underline truncate">mediqvision.com</a>
-                </div>
-                <button type="button" data-copy-text="mediqtechsupport@gmail.com" aria-label="Copy support email" class="relative grid size-8 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
-                  <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-                </button>
-              </div>
+              <nav aria-label="Company and capabilities sitemap" class="flex flex-col gap-2">
+                <a href="#about" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#about');}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">About MEDIQ</a>
+                <a href="#brands" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#brands');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('brands',1);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Brands &amp; Partners</a>
+                <a href="#distribution" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#distribution');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('services',7);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Services &amp; Support Library</a>
+                <a href="#activities" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#activities');}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">News &amp; Events</a>
+              </nav>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#72c5f8]/10">
-              <p class="text-xs text-[#8ba3be]">Institutional supply, product literature &amp; partner coordination.</p>
+            <div class="mt-5 pt-3.5 border-t border-[#72c5f8]/10">
+              <p class="text-xs font-mono text-[#8ba3be]">Nationwide PH Clinical Reach</p>
             </div>
           </div>
 
-          <!-- Column 3: Office & Market Coverage -->
+          <!-- Column 3: Resources & Regulatory -->
           <div class="flex flex-col justify-between border-b border-[#72c5f8]/15 py-6 md:border-b-0 md:border-r md:pr-8 lg:px-8">
             <div>
-              <div class="flex items-center gap-x-3 mb-3">
-                <svg class="size-5 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Office &amp; Reach</h3>
+              <div class="flex items-center gap-x-2.5 text-[#72c5f8] mb-3.5">
+                <svg class="size-4 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Resources &amp; Regulatory</h3>
               </div>
-              <div class="flex items-center justify-between gap-2 py-1">
-                <div class="space-y-1">
-                  <span class="block font-mono text-sm sm:text-[15px] font-medium tracking-wide text-white">Marikina – Pasig, Metro Manila</span>
-                  <span class="block font-mono text-xs text-[#8ba3be]">Luzon &bull; Visayas &bull; Mindanao</span>
-                </div>
-                <button type="button" data-copy-text="Marikina - Pasig, Metro Manila, Philippines" aria-label="Copy location" class="relative grid size-8 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
-                  <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-                </button>
-              </div>
+              <nav aria-label="Resources and regulatory sitemap" class="flex flex-col gap-2">
+                <a href="#resources" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#resources');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('resources',3);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">2026 Corporate Profile</a>
+                <a href="#resources" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#resources');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('resources',1);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Approved Product Materials</a>
+                <a href="#resources" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#resources');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('resources',2);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">Education &amp; FAQs</a>
+                <a href="#resources" onclick="event.preventDefault();if(window.navigateToSection){window.navigateToSection('#resources');}if(window.goToDeckSlide){setTimeout(function(){window.goToDeckSlide('resources',4);},80);}" class="mq-footer-link text-sm text-[#c7d6e8] hover:text-[#72c5f8] transition-all">FDA PH &amp; Regulatory Links</a>
+              </nav>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#72c5f8]/10">
-              <p class="text-xs text-[#8ba3be]">Nationwide Philippine healthcare &amp; clinical distribution.</p>
+            <div class="mt-5 pt-3.5 border-t border-[#72c5f8]/10">
+              <p class="text-xs font-mono text-[#8ba3be]">Informational reference &middot; FDA PH aligned</p>
             </div>
           </div>
 
-          <!-- Column 4: Direct Channels -->
+          <!-- Column 4: Direct Desk (Compact) -->
           <div class="flex flex-col justify-between py-6 md:pl-8 lg:pl-8">
             <div>
-              <div class="flex items-center gap-x-3 mb-3">
-                <svg class="size-5 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Direct Messaging</h3>
+              <div class="flex items-center gap-x-2.5 text-[#72c5f8] mb-3.5">
+                <svg class="size-4 text-[#72c5f8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#f6f2ea]">Direct Desk</h3>
               </div>
-              <div class="flex flex-col justify-center gap-2 py-0.5">
+              <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <a href="viber://chat?number=%2B639457954365" class="font-mono text-sm sm:text-[15px] font-medium tracking-wide text-white hover:text-[#72c5f8] hover:underline truncate">Viber &middot; 0945 795 4365</a>
-                  <button type="button" data-copy-text="09457954365" aria-label="Copy Viber number" class="relative grid size-8 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
+                  <a href="mailto:mediqtechsupport@gmail.com" class="font-mono text-xs sm:text-[13px] text-[#dbe8f6] hover:text-[#72c5f8] hover:underline truncate">mediqtechsupport@gmail.com</a>
+                  <button type="button" data-copy-text="mediqtechsupport@gmail.com" aria-label="Copy support email" class="relative grid size-7 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
                     <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                     <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
                   </button>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <a href="https://t.me/mediqpharma" target="_blank" rel="noopener noreferrer" class="font-mono text-sm sm:text-[15px] font-medium tracking-wide text-white hover:text-[#72c5f8] hover:underline truncate">t.me/mediqpharma</a>
-                  <button type="button" data-copy-text="https://t.me/mediqpharma" aria-label="Copy Telegram handle" class="relative grid size-8 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
+                  <a href="viber://chat?number=%2B639457954365" class="font-mono text-xs sm:text-[13px] text-[#dbe8f6] hover:text-[#72c5f8] hover:underline truncate">Viber &middot; 0945 795 4365</a>
+                  <button type="button" data-copy-text="09457954365" aria-label="Copy Viber number" class="relative grid size-7 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
                     <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                     <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
                   </button>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <a href="tel:+639457954365" class="font-mono text-xs text-[#72c5f8] hover:text-white hover:underline truncate">Mobile: +63 945 795 4365</a>
-                  <button type="button" data-copy-text="09457954365" aria-label="Copy Mobile number" class="relative grid size-8 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
+                  <a href="https://t.me/mediqpharma" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-[13px] text-[#dbe8f6] hover:text-[#72c5f8] hover:underline truncate">t.me/mediqpharma</a>
+                  <button type="button" data-copy-text="https://t.me/mediqpharma" aria-label="Copy Telegram handle" class="relative grid size-7 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
+                    <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs text-[#9eb4cc] truncate">Marikina &ndash; Pasig, Metro Manila</span>
+                  <button type="button" data-copy-text="Marikina - Pasig, Metro Manila, Philippines" aria-label="Copy location" class="relative grid size-7 shrink-0 place-items-center rounded-md text-[#8ba3be] transition-colors hover:bg-[#72c5f8]/15 hover:text-white cursor-pointer">
                     <svg data-copy-icon class="size-3.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                     <svg data-check-icon class="absolute size-3.5 scale-0 opacity-0 text-emerald-400 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
                   </button>
                 </div>
               </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-[#72c5f8]/10">
-              <p class="text-xs text-[#8ba3be]">Official team support for hospitals &amp; surgeons.</p>
+            <div class="mt-5 pt-3.5 border-t border-[#72c5f8]/10">
+              <p class="text-xs font-mono text-[#8ba3be]">Hospital &amp; surgeon coordination</p>
             </div>
           </div>
 
         </div>
       </div>
 
-      <!-- 3. Full-Width Legal Copyright Bar -->
+      <!-- 3. Full-Width Legal Copyright & Institutional Attribution Bar -->
       <div class="w-full bg-[#06132c]/60">
-        <div class="mx-auto flex w-full max-w-[1640px] flex-col sm:flex-row items-center justify-between gap-2 px-6 sm:px-10 lg:px-16 py-5 text-[11px] font-mono text-[#8ba3be]">
-          <span class="text-center sm:text-left">&copy; 2026 MediQ Pharma &amp; Medical Supplies Distribution.</span>
-
+        <div class="mx-auto flex w-full max-w-[1640px] flex-col sm:flex-row items-center justify-between gap-2 px-6 sm:px-10 lg:px-16 py-4 text-[11px] font-mono text-[#8ba3be]">
+          <span class="text-center sm:text-left">&copy; 2026 MediQ Pharma &amp; Medical Supplies Distribution Inc.</span>
+          <span class="text-center sm:text-right text-[#7d97b5]">Exclusive Philippine Distributor of Rayner Intraocular Lenses Ltd. (UK) &middot; Marikina &ndash; Pasig, Metro Manila</span>
         </div>
       </div>
 
@@ -14323,7 +14686,7 @@
         </svg>
       </button>
 
-      <img id="brochure-active-img" src="assets/brochure/mobile_1.jpg" alt="RayOne EMV Brochure Page 1"
+      <img id="brochure-active-img" src="assets/brochure/mobile_1.jpg" alt="RayOne EMV Brochure Page 1" loading="lazy" decoding="async"
         class="max-h-[76vh] w-auto max-w-full border border-cream/15 bg-white object-contain shadow-2xl transition-transform duration-300" />
 
       <button type="button" id="brochure-next" aria-label="Next page"
@@ -14340,6 +14703,856 @@
       <p id="brochure-caption" class="text-[11px] font-medium text-cream/75">Page 01 — Extending Range Without
         Compromise</p>
       <div id="brochure-dots" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- ============== MEDIQ INTERACTIVE VISION SIMULATOR MODAL ============== -->
+  <style id="mq-vision-sim-styles">
+    html.mq-sim-open,
+    html.mq-sim-open body {
+      overflow: hidden !important;
+    }
+
+    #mediq-vision-sim-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 2vw, 24px);
+      background: rgba(4, 8, 16, 0.88);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    #mediq-vision-sim-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1220px;
+      max-height: 94svh;
+      overflow-y: auto;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(28, 62, 128, 0.24) 0%, #0a101b 58%, #070b14 100%);
+      border: 1px solid rgba(114, 197, 248, 0.20);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.16), 0 32px 96px rgba(0, 0, 0, 0.78);
+      padding: clamp(14px, 2.2vw, 26px);
+      color: #f4f7fb;
+      font-family: "Inter", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-brand img {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-brand-tag {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: #72c5f8;
+      padding-left: 12px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #mediq-vision-sim-modal #mq-sim-title {
+      font-size: clamp(14px, 1.5vw, 17px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-inquire-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: rgba(58, 160, 219, 0.16);
+      border: 1px solid rgba(114, 197, 248, 0.44);
+      color: #e2f1ff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-inquire-btn:hover {
+      background: #3aa0db;
+      border-color: #72c5f8;
+      color: #06132c;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-close-btn {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-close-btn:hover {
+      border-color: #72c5f8;
+      background: rgba(114, 197, 248, 0.20);
+      color: #ffffff;
+    }
+
+    /* 5-Control Minimal Underlined Selector Bar */
+    #mediq-vision-sim-modal .mq-sim-controls {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(150px, 1fr) minmax(160px, 1fr) auto minmax(170px, 1fr);
+      gap: 14px 20px;
+      align-items: end;
+      padding: 16px 0 18px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-field.is-disabled {
+      opacity: 0.42;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(148, 175, 211, 0.82);
+      letter-spacing: 0.02em;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-select {
+      width: 100%;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      background-color: transparent !important;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 24px 7px 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239eb4cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 2px center !important;
+      background-size: 14px 14px !important;
+      transition: border-color 0.2s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-select::-ms-expand {
+      display: none !important;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-select::picker-icon {
+      display: none !important;
+      content: none !important;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-select:focus {
+      outline: none;
+      border-bottom-color: #72c5f8;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-select option {
+      background: #0b1324;
+      color: #f4f7fb;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-compare-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 4px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-switch {
+      position: relative;
+      width: 46px;
+      height: 25px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      cursor: pointer;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+      padding: 0;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-switch.is-on {
+      background: #3aa0db;
+      border-color: #72c5f8;
+      box-shadow: 0 0 16px rgba(58, 160, 219, 0.45);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-switch.is-on::after {
+      transform: translateX(21px);
+    }
+
+    /* 16:9 Live Simulation Viewport */
+    #mediq-vision-sim-modal .mq-sim-stage {
+      position: relative;
+      width: 100%;
+      margin-inline: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #04070e;
+      border: 1px solid rgba(114, 197, 248, 0.20);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 901px) {
+      #mediq-vision-sim-modal .mq-sim-stage {
+        max-width: min(100%, calc((92svh - 205px) * 16 / 9));
+      }
+    }
+
+    #mediq-vision-sim-modal .mq-sim-stage.is-dragging {
+      cursor: ew-resize;
+    }
+
+    #mediq-vision-sim-modal #mq-sim-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-badge {
+      position: absolute;
+      top: 14px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(7, 13, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-badge--left {
+      left: 14px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-badge--right {
+      right: 14px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-badge.is-hidden {
+      display: none;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-info-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-info-trigger:hover {
+      border-color: #72c5f8;
+      background: #72c5f8;
+      color: #06132c;
+    }
+
+    /* Draggable Split Divider */
+    #mediq-vision-sim-modal .mq-sim-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 14px rgba(114, 197, 248, 0.65);
+      z-index: 14;
+      cursor: ew-resize;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-divider.is-hidden {
+      display: none;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(10, 22, 48, 0.90);
+      border: 2px solid #72c5f8;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    /* Clinical Info Popover inside stage */
+    #mediq-vision-sim-modal .mq-sim-popover {
+      position: absolute;
+      top: 56px;
+      left: 14px;
+      z-index: 20;
+      width: min(350px, calc(100% - 28px));
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 14, 28, 0.94);
+      border: 1px solid rgba(114, 197, 248, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover.is-right {
+      left: auto;
+      right: 14px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-cat {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #72c5f8;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 3px 0 0;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-body {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin: 8px 0 10px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11px;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-grid div span {
+      display: block;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7e9ab8;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-grid div strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-halo {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #9eb4cc;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-popover-warn {
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      font-size: 11px;
+      line-height: 1.4;
+      color: #fde68a;
+    }
+
+    /* Bottom Telemetry + Motion HUD */
+    #mediq-vision-sim-modal .mq-sim-hud {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-telemetry,
+    #mediq-vision-sim-modal .mq-sim-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-tel-chip,
+    #mediq-vision-sim-modal .mq-sim-hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background: rgba(7, 13, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      font-size: 10.5px;
+      color: #dbe8f6;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-tel-chip b {
+      color: #72c5f8;
+      font-weight: 600;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-hud-btn {
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    #mediq-vision-sim-modal .mq-sim-hud-btn:hover {
+      border-color: #72c5f8;
+      background: rgba(16, 36, 74, 0.88);
+    }
+
+    #mediq-vision-sim-modal .mq-sim-footnote {
+      margin: 10px 0 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(148, 175, 211, 0.72);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      #mediq-vision-sim-modal .mq-sim-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+        padding: 12px 0 14px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-controls > :nth-child(1) {
+        order: 1;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-controls > :nth-child(2) {
+        order: 2;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-compare-wrap {
+        order: 3;
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+      }
+
+      #mediq-vision-sim-modal .mq-sim-controls > :nth-child(3) {
+        order: 4;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-controls > :nth-child(5) {
+        order: 5;
+      }
+    }
+
+    @media (max-width: 639px) {
+      #mediq-vision-sim-modal {
+        padding: 8px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-shell {
+        padding: 12px 12px 14px;
+        border-radius: 14px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px 10px;
+        padding-bottom: 10px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-brand {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-brand img {
+        height: 18px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-brand-tag {
+        display: none;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-head-right {
+        display: contents;
+      }
+
+      #mediq-vision-sim-modal #mq-sim-close {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        width: 32px;
+        height: 32px;
+      }
+
+      #mediq-vision-sim-modal #mq-sim-title {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 13px;
+        color: #dbe8f6;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-inquire-btn {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        height: 28px;
+        padding: 0 11px;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-controls {
+        gap: 9px 12px;
+        padding: 10px 0 12px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-label {
+        font-size: 10.5px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-select {
+        font-size: 12.5px;
+        padding: 4px 20px 6px 0;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-switch {
+        width: 42px;
+        height: 23px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-switch::after {
+        width: 17px;
+        height: 17px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-switch.is-on::after {
+        transform: translateX(19px);
+      }
+
+      #mediq-vision-sim-modal .mq-sim-telemetry {
+        display: none;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-badge {
+        top: 7px;
+        padding: 3px 7px;
+        gap: 5px;
+        font-size: 10.5px;
+        max-width: calc(50% - 12px);
+      }
+
+      #mediq-vision-sim-modal .mq-sim-badge > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-info-trigger {
+        width: 16px;
+        height: 16px;
+        font-size: 9.5px;
+        flex-shrink: 0;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-badge--left {
+        left: 7px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-badge--right {
+        right: 7px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-handle {
+        width: 32px;
+        height: 32px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-hud {
+        justify-content: flex-end;
+        bottom: 7px;
+        right: 7px;
+        left: 7px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-hud-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      #mediq-vision-sim-modal .mq-sim-footnote {
+        font-size: 10px;
+        margin-top: 8px;
+      }
+    }
+  </style>
+
+  <div id="mediq-vision-sim-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mq-sim-title">
+    <div class="mq-sim-shell">
+
+      <!-- Top Header -->
+      <div class="mq-sim-header">
+        <div class="mq-sim-brand">
+          <img src="assets/img/mediq-wordmark.svg?v=1.0" alt="MEDIQ Pharma" />
+          <span class="mq-sim-brand-tag">Optical Simulation</span>
+        </div>
+        <div class="mq-sim-head-right">
+          <h2 id="mq-sim-title">MEDIQ Vision Simulator</h2>
+          <button type="button" id="mq-sim-inquire-btn" class="mq-sim-inquire-btn">
+            <span>Inquire About Lens</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" id="mq-sim-close" class="mq-sim-close-btn" aria-label="Close Vision Simulator">
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Control Minimal Rayner-Layout Bar Redesigned for MEDIQ -->
+      <div class="mq-sim-controls">
+        <div class="mq-sim-field">
+          <label for="mq-sim-scene" class="mq-sim-label">Scene</label>
+          <select id="mq-sim-scene" class="mq-sim-select">
+            <option value="night-driving">Night Driving</option>
+            <option value="reading-desk">Reading &amp; Digital Desk</option>
+            <option value="daytime-outdoors">Daytime Outdoors</option>
+            <option value="evening-dining">Evening Dining</option>
+          </select>
+        </div>
+
+        <div class="mq-sim-field">
+          <label for="mq-sim-condition" class="mq-sim-label">Eye Condition</label>
+          <select id="mq-sim-condition" class="mq-sim-select">
+            <option value="cataracts">Cataracts</option>
+            <option value="cataracts-astigmatism">Cataracts + Astigmatism</option>
+            <option value="presbyopia">Presbyopia</option>
+            <option value="presbyopia-astigmatism">Presbyopia + Astigmatism</option>
+            <option value="astigmatism">Astigmatism</option>
+            <option value="healthy">Healthy Clear Vision</option>
+          </select>
+        </div>
+
+        <div class="mq-sim-field">
+          <label for="mq-sim-lens-a" class="mq-sim-label">Lens (IOL)</label>
+          <select id="mq-sim-lens-a" class="mq-sim-select">
+            <option value="none">Select Lens</option>
+            <option value="monofocal">Monofocal</option>
+            <option value="emv">RayOne EMV</option>
+            <option value="trifocal">Trifocal</option>
+            <option value="galaxy">RayOne Galaxy</option>
+          </select>
+        </div>
+
+        <div class="mq-sim-compare-wrap">
+          <span class="mq-sim-label">Compare</span>
+          <button type="button" id="mq-sim-compare-toggle" role="switch" aria-checked="true" aria-label="Toggle split-screen lens comparison" class="mq-sim-switch is-on"></button>
+        </div>
+
+        <div id="mq-sim-lens-b-wrap" class="mq-sim-field">
+          <label for="mq-sim-lens-b" class="mq-sim-label">Comparison Lens (IOL)</label>
+          <select id="mq-sim-lens-b" class="mq-sim-select">
+            <option value="none">Select Lens</option>
+            <option value="monofocal">Monofocal</option>
+            <option value="emv">RayOne EMV</option>
+            <option value="trifocal">Trifocal</option>
+            <option value="galaxy">RayOne Galaxy</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 16:9 Live Multi-Plane Interactive Viewport -->
+      <div id="mq-sim-stage" class="mq-sim-stage">
+        <canvas id="mq-sim-canvas"></canvas>
+
+        <!-- Top-Left Badge & Info Button -->
+        <div id="mq-sim-badge-left" class="mq-sim-badge mq-sim-badge--left">
+          <span id="mq-sim-badge-left-label">Cataracts</span>
+          <button type="button" id="mq-sim-info-btn-left" class="mq-sim-info-trigger" aria-label="Clinical optical notes for left view">i</button>
+        </div>
+
+        <!-- Top-Right Badge & Info Button -->
+        <div id="mq-sim-badge-right" class="mq-sim-badge mq-sim-badge--right">
+          <span id="mq-sim-badge-right-label">RayOne Galaxy</span>
+          <button type="button" id="mq-sim-info-btn-right" class="mq-sim-info-trigger" aria-label="Clinical optical notes for comparison view">i</button>
+        </div>
+
+        <!-- Draggable Split Divider -->
+        <div id="mq-sim-divider" class="mq-sim-divider" tabindex="0" role="slider" aria-label="Compare split slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+          <div class="mq-sim-handle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 7-5 5 5 5" />
+              <path d="m15 7 5 5-5 5" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Clinical (i) Info Popover -->
+        <div id="mq-sim-info-popover" class="mq-sim-popover" role="region" aria-label="Optical Design Notes">
+          <div class="mq-sim-popover-head">
+            <div>
+              <div id="mq-sim-popover-cat" class="mq-sim-popover-cat">Optical Mechanism</div>
+              <h3 id="mq-sim-popover-title" class="mq-sim-popover-title">RayOne Galaxy</h3>
+            </div>
+            <button type="button" id="mq-sim-popover-close" class="mq-sim-close-btn" style="width:26px;height:26px;" aria-label="Close clinical note">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13" /></svg>
+            </button>
+          </div>
+          <p id="mq-sim-popover-body" class="mq-sim-popover-body"></p>
+          <div class="mq-sim-popover-grid">
+            <div><span>Distance</span><strong id="mq-sim-popover-dist">Crisp</strong></div>
+            <div><span>Intermediate</span><strong id="mq-sim-popover-mid">Seamless</strong></div>
+            <div><span>Near</span><strong id="mq-sim-popover-near">Clear</strong></div>
+          </div>
+          <div class="mq-sim-popover-halo"><b>Night Profile:</b> <span id="mq-sim-popover-halo"></span></div>
+          <div id="mq-sim-popover-warn" class="mq-sim-popover-warn" hidden></div>
+        </div>
+
+        <!-- Bottom Live Telemetry & Motion Bar -->
+        <div class="mq-sim-hud">
+          <div id="mq-sim-telemetry" class="mq-sim-telemetry"></div>
+          <div class="mq-sim-hud-actions">
+            <button type="button" id="mq-sim-reset-split" class="mq-sim-hud-btn" title="Center split divider">50 / 50</button>
+            <button type="button" id="mq-sim-motion-btn" class="mq-sim-hud-btn" aria-pressed="true">
+              <span class="inline-block size-2 rounded-full bg-[#3aa0db]"></span>
+              <span id="mq-sim-motion-label">Live Motion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="mq-sim-footnote">
+        Simulated educational representation for clinical demonstration. Individual visual outcomes vary based on ocular anatomy, biometry, and surgical evaluation.
+      </p>
+
     </div>
   </div>
 
@@ -15576,7 +16789,7 @@
         font-size: 10.5px !important;
         margin-top: -2px !important;
       }
-      /* Site Footer ("Contact Us" Directory + Copyright + Map): fits completely on ONE mobile page */
+      /* Site Footer (Executive Sitemap Directory + Copyright + Map): fits cleanly on ONE mobile page */
       #footer-inner > div > div:nth-child(1) > div {
         flex-direction: row !important;
         align-items: center !important;
@@ -15593,15 +16806,15 @@
         margin-bottom: 2px !important;
       }
       #footer-inner #footer-heading {
-        font-size: 20px !important;
+        font-size: 19px !important;
         line-height: 1.15 !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 2px !important;
         transform: none !important;
         opacity: 1 !important;
       }
       #footer-inner #footer-heading + p {
         margin-top: 2px !important;
-        font-size: 10px !important;
+        font-size: 9.8px !important;
         line-height: 1.3 !important;
       }
       #footer-inner > div > div:nth-child(1) > div > div:last-child {
@@ -15623,16 +16836,16 @@
         width: 12px !important;
         height: 12px !important;
       }
-      /* 4-column directory arranged as a compact 2x2 architectural bento grid */
+      /* 4-column sitemap directory arranged as a balanced 2x2 architectural grid */
       #footer-inner > div > div:nth-child(2) > div.grid {
         display: grid !important;
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         padding: 0 14px !important;
       }
       #footer-inner > div > div:nth-child(2) > div.grid > div {
         padding-top: 9px !important;
         padding-bottom: 9px !important;
-        justify-content: flex-start !important;
+        justify-content: space-between !important;
       }
       #footer-inner > div > div:nth-child(2) > div.grid > div:nth-child(odd) {
         padding-left: 0 !important;
@@ -15652,7 +16865,7 @@
         border-bottom: 0 !important;
       }
       #footer-inner .grid h3 {
-        font-size: 9.5px !important;
+        font-size: 9.2px !important;
         letter-spacing: 0.12em !important;
         line-height: 1.2 !important;
       }
@@ -15661,37 +16874,26 @@
         column-gap: 5px !important;
       }
       #footer-inner .grid > div > div:first-child > div:first-child svg {
-        width: 13px !important;
-        height: 13px !important;
+        width: 12px !important;
+        height: 12px !important;
       }
-      #footer-inner .grid > div:nth-child(1) p {
-        font-size: 9.8px !important;
+      #footer-inner .grid nav.flex {
+        gap: 3px !important;
+      }
+      #footer-inner .grid .mq-footer-link {
+        font-size: 10px !important;
         line-height: 1.36 !important;
       }
-      #footer-inner .grid > div:nth-child(1) > div:last-child {
+      #footer-inner .grid > div > div:last-child {
         margin-top: 6px !important;
         padding-top: 5px !important;
-        font-size: 9px !important;
+        font-size: 8.5px !important;
         gap: 4px !important;
       }
-      /* Hide redundant secondary blurbs inside cols 2-4 on mobile for clean 1-screen density */
-      #footer-inner .grid > div:nth-child(2) > div:last-child,
-      #footer-inner .grid > div:nth-child(3) > div:last-child,
-      #footer-inner .grid > div:nth-child(4) > div:last-child {
-        display: none !important;
-      }
-      #footer-inner .grid a,
-      #footer-inner .grid span.font-mono {
+      #footer-inner .grid > div:nth-child(4) a,
+      #footer-inner .grid > div:nth-child(4) span.font-mono {
         font-size: 9.5px !important;
         line-height: 1.32 !important;
-      }
-      #footer-inner .grid > div:nth-child(2) a,
-      #footer-inner .grid > div:nth-child(3) span.block {
-        margin-top: 2px !important;
-      }
-      #footer-inner .grid > div:nth-child(2) a:first-child,
-      #footer-inner .grid > div:nth-child(3) span.block:first-child {
-        margin-top: 0 !important;
       }
       #footer-inner .grid > div:nth-child(4) .flex.flex-col {
         gap: 3px !important;
@@ -15707,8 +16909,12 @@
       /* Compact copyright bar */
       #footer-inner > div > div:nth-child(3) > div {
         padding: 7px 14px !important;
-        font-size: 9.5px !important;
-        line-height: 1.25 !important;
+        font-size: 9px !important;
+        line-height: 1.28 !important;
+        gap: 3px !important;
+      }
+      #footer-inner > div > div:nth-child(3) > div > span:last-child {
+        display: none !important;
       }
       /* Compact interactive map height so full footer + map fit cleanly in 1 mobile page */
       #footer-map-band #contact-map-wrap {
@@ -17950,6 +19156,206 @@
       }
     }
   </style>
+  <style id="mq-perf-styles">
+    /* ============== PERFORMANCE: HIDE INACTIVE DECK SLIDES & CONTAIN OFF-SCREEN SECTIONS ============== */
+    .product-slide.opacity-0.pointer-events-none,
+    .brand-slide.opacity-0.pointer-events-none,
+    .service-slide.opacity-0.pointer-events-none,
+    .resource-slide.opacity-0.pointer-events-none {
+      visibility: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .mediq-subnavbar,
+      #mediq-vision-sim-modal .mq-sim-badge,
+      #mediq-vision-sim-modal .mq-sim-hud-btn {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+    }
+  </style>
+  <style id="mq-design-polish-styles">
+    /* ============== #8: SUBTLE SCROLL/EXPLORE CUES, SPECULAR GLASS HIGHLIGHTS & KEYBOARD FOCUS ============== */
+    @keyframes mqCueTravel {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+
+    .mq-zen-landing .mq-zen-cue {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(14px, 2.2vh, 24px);
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: auto;
+    }
+
+    .mq-zen-landing .mq-zen-cue-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(10, 22, 48, 0.56);
+      border: 1px solid rgba(114, 197, 248, 0.22);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.20), 0 8px 20px rgba(3, 10, 24, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mq-zen-landing .mq-zen-cue-btn:hover {
+      background: rgba(16, 36, 74, 0.84);
+      border-color: rgba(114, 197, 248, 0.52);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.42), 0 10px 26px rgba(58, 160, 219, 0.22);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .mq-zen-landing .mq-zen-cue-track {
+      position: relative;
+      width: 1px;
+      height: 18px;
+      background: rgba(114, 197, 248, 0.24);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mq-zen-landing .mq-zen-cue-track::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 8px;
+      background: linear-gradient(180deg, transparent, #72c5f8, #ffffff);
+      animation: mqCueTravel 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    .mq-zen-landing .mq-zen-cue-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .mq-zen-landing .mq-zen-cue-main {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .mq-zen-landing .mq-zen-cue-sub {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: rgba(148, 175, 211, 0.72);
+    }
+
+    .mq-zen-landing .mq-zen-cue-chev {
+      width: 12px;
+      height: 12px;
+      color: #72c5f8;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .mq-zen-landing .mq-zen-cue-btn:hover .mq-zen-cue-chev {
+      transform: translateY(2px);
+    }
+
+    @media (max-height: 700px), (max-width: 767px) {
+      .mq-zen-landing .mq-zen-cue {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-zen-landing .mq-zen-cue-track::after {
+        animation: none !important;
+        opacity: 0.8;
+        transform: translateY(50%);
+      }
+    }
+
+    /* Unified 1px top-edge specular glass highlights across unlocked interactive cards & pills */
+    html body #products .mq-zen-landing .mq-zen-btn,
+    html body #brands .mq-zen-landing .mq-zen-btn,
+    html body #distribution .mq-zen-landing .mq-zen-btn,
+    html body #resources .mq-zen-landing .mq-zen-btn {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.24), 0 8px 24px rgba(3, 10, 24, 0.34) !important;
+    }
+
+    html body #products .mq-zen-landing .mq-zen-btn:hover,
+    html body #brands .mq-zen-landing .mq-zen-btn:hover,
+    html body #distribution .mq-zen-landing .mq-zen-btn:hover,
+    html body #resources .mq-zen-landing .mq-zen-btn:hover {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.48), 0 12px 28px rgba(58, 160, 219, 0.20) !important;
+    }
+
+    .mq-zen-landing .mq-zen-strip-item {
+      border-radius: 12px;
+      padding: 10px 12px !important;
+      border: 1px solid transparent;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, opacity 0.2s ease !important;
+    }
+
+    .mq-zen-landing .mq-zen-strip-item:hover {
+      background: rgba(16, 36, 74, 0.34);
+      border-color: rgba(114, 197, 248, 0.24);
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.26);
+      transform: translateY(-2px);
+    }
+
+    #contact #contact-panel-form {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.14), 0 32px 90px rgba(0, 0, 0, 0.62) !important;
+    }
+
+    #contact .cnt-seg-bar,
+    #contact .cnt-seg-btn.is-active {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.16);
+    }
+
+    #contact .cnt-submit-btn {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.28), 0 8px 24px rgba(59, 130, 246, 0.38) !important;
+    }
+
+    #resources .lottici-index-row {
+      position: relative;
+      padding-left: 12px;
+      padding-right: 12px;
+      border-radius: 10px;
+      transition: background-color 0.22s ease, box-shadow 0.22s ease !important;
+    }
+
+    #resources .lottici-index-row:hover {
+      background: rgba(16, 36, 74, 0.34) !important;
+      box-shadow: inset 2px 0 0 rgba(114, 197, 248, 0.72), inset 0 1px 0 rgba(224, 242, 254, 0.14);
+    }
+
+    #footer-inner .mq-footer-pill,
+    #footer-inner #footer-back-to-top {
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.24);
+    }
+
+    #footer-inner .mq-footer-link:hover {
+      transform: translateX(2px);
+    }
+
+    /* Crisp keyboard-only :focus-visible ring across unlocked interactive elements */
+    :is(#products, #brands, #distribution, #resources, #activities, #contact, #site-footer) :is(a, button, input, select, textarea):focus-visible {
+      outline: 2px solid #72c5f8 !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 4px rgba(114, 197, 248, 0.22) !important;
+    }
+  </style>
   <style id="mq-cross-device-mobile-hardening">
     /* ============== CROSS-DEVICE iOS & ANDROID COMPATIBILITY HARDENING ============== */
     html {
@@ -18486,13 +19892,14 @@
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
   <script src="assets/js/main.js?v=388.61" defer></script>
+  <script src="assets/js/vision-simulator.js?v=1.5" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
   <script src="assets/js/about-route-globe.js?v=9.04" defer></script>
   <script src="assets/js/aller-silhouette.js?v=11.60" defer></script>
   <script src="assets/js/core-values-monument.js?v=16.00" defer></script>
-  <script src="assets/js/products-warp-carousel.js?v=1.11" defer></script>
-  <script src="assets/js/products-active-theory.js?v=11.18" defer></script>
+  <script src="assets/js/products-warp-carousel.js?v=1.12" defer></script>
+  <script src="assets/js/products-active-theory.js?v=11.19" defer></script>
   <script src="assets/js/services-liquid-text.js?v=1.04" defer></script>
   <script src="assets/js/news-coverflow.js?v=1.05" defer></script>
   <script src="assets/js/services-3d-backdrop.js?v=2.01" defer></script>

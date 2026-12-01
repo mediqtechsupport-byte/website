@@ -428,7 +428,10 @@
         autoplayTimer = 0;
       }
       if (isInView && !isHovered && !document.hidden && activeItems.length > 1) {
-        autoplayTimer = setInterval(nextSlide, 5000);
+        autoplayTimer = setInterval(function () {
+          if (!isInView || document.hidden || document.documentElement.classList.contains('mq-sim-open')) return;
+          nextSlide();
+        }, 5000);
       }
     }
 
