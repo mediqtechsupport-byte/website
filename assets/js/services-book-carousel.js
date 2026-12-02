@@ -628,7 +628,7 @@
       const targetSpreadW = stageWidth < 640 ? stageWidth * 0.94 : Math.min(930, stageWidth * 0.88);
       const maxZoomW = targetSpreadW / (2 * openW);
       const maxBookH = Math.max(...bookHeights);
-      const availReadingH = Math.max(240, stageHeight - topControlReserve - 16);
+      const availReadingH = Math.max(240, stageHeight - topControlReserve - 56);
       const maxZoomH = availReadingH / (maxBookH * 1.02);
       const minZoom = stageWidth < 640 ? 0.72 : 1.02;
       openZoom = Math.max(minZoom, Math.min(1.36, Math.min(maxZoomW, maxZoomH)));

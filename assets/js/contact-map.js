@@ -239,7 +239,7 @@
       var rect = stage.getBoundingClientRect();
       var w = Math.max(320, Math.round(rect.width));
       var h = Math.max(180, Math.round(rect.height));
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
 
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
         canvas.width = w * dpr;
@@ -376,7 +376,7 @@
         var sx = toScreenX(sh.x);
         var sy = toScreenY(sh.y);
         if (sx < -40 || sx > w + 40 || sy < -20 || sy > h + 20) continue;
-        ctx.font = '600 9px ui-sans-serif, system-ui, -apple-system, sans-serif';
+        ctx.font = '600 9px "Instrument Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif';
         var tw = ctx.measureText(sh.label).width + 10;
         ctx.fillStyle = '#12141a';
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
@@ -398,7 +398,7 @@
         var dy = toScreenY(dst.y);
         if (dx < -80 || dx > w + 80 || dy < -20 || dy > h + 20) continue;
 
-        ctx.font = dst.weight + ' ' + dst.size + 'px ui-sans-serif, system-ui, -apple-system, sans-serif';
+        ctx.font = dst.weight + ' ' + dst.size + 'px "Instrument Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         if (dst.water) {

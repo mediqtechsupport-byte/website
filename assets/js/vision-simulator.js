@@ -8,8 +8,10 @@
 
   const CACHE_W = 1280;
   const CACHE_H = 720;
-  const VIDEO_W = 1280;
-  const VIDEO_H = 720;
+  // Sharper live video on capable desktop / retina screens (1600x900), 1280x720 elsewhere to keep playback smooth
+  const VIDEO_HQ = (window.devicePixelRatio || 1) >= 1.5 && !window.matchMedia('(pointer: coarse)').matches && (navigator.hardwareConcurrency || 4) >= 6;
+  const VIDEO_W = VIDEO_HQ ? 1600 : 1280;
+  const VIDEO_H = VIDEO_HQ ? 900 : 720;
   const CAR_PAD = 28;
   const VP_X = 0.486;
   const VP_Y = 0.342;
@@ -692,6 +694,60 @@
   }
 
   // -------------------------------------------------------------------------
+  // 4a. OPTICAL MODEL: through-focus (defocus) acuity curves -> logMAR -> blur kernel
+  //     Curves are ILLUSTRATIVE approximations of published mean defocus-curve ranges
+  //     (monofocal / EDOF / trifocal / spiral full-range). Not patient-specific, not a clinical measurement.
+  //     x = defocus vergence in dioptres from the lens' distance focus (0 D = optical infinity, 1.5 D ~ 66 cm, 2.5 D ~ 40 cm)
+  // -------------------------------------------------------------------------
+  const PLANE_VERGENCE = { dist: 0, mid: 1.5, near: 2.5 };
+  const DEFOCUS_CURVES = {
+    // [defocus D, logMAR]
+    monofocal: [[0, 0.04], [0.5, 0.17], [1.0, 0.33], [1.5, 0.47], [2.0, 0.60], [2.5, 0.74], [3.0, 0.88], [4.0, 1.0]],
+    emv:       [[0, 0.04], [0.5, 0.09], [1.0, 0.16], [1.5, 0.26], [2.0, 0.42], [2.5, 0.58], [3.0, 0.74], [4.0, 0.95]],
+    trifocal:  [[0, 0.06], [0.67, 0.22], [1.33, 0.10], [2.0, 0.22], [2.67, 0.11], [3.3, 0.30], [4.0, 0.52]],
+    galaxy:    [[0, 0.06], [1.0, 0.08], [2.0, 0.11], [2.67, 0.14], [3.3, 0.20], [4.0, 0.36]]
+  };
+
+  function interpCurve(curve, x) {
+    if (x <= curve[0][0]) return curve[0][1];
+    for (let i = 1; i < curve.length; i += 1) {
+      if (x <= curve[i][0]) {
+        const t = (x - curve[i - 1][0]) / (curve[i][0] - curve[i - 1][0]);
+        return curve[i - 1][1] + t * (curve[i][1] - curve[i - 1][1]);
+      }
+    }
+    return curve[curve.length - 1][1];
+  }
+
+  // Night scenes: larger scotopic pupil (~5 mm vs ~3 mm) enlarges geometric defocus blur
+  function pupilBlurFactor() {
+    const sc = SCENES[state.sceneId];
+    return sc && sc.isNight ? 1.35 : 1.0;
+  }
+
+  // logMAR visual acuity -> equivalent Gaussian blur radius in canvas px (1280 px frame)
+  function logMarToBlurPx(logMar) {
+    const lin = (Math.pow(10, logMar) - 1.12) / (10 - 1.12);
+    return Math.max(0, Math.min(1, lin)) ** 0.9 * 16 * pupilBlurFactor();
+  }
+
+  function snellenFromLogMar(logMar) {
+    const den = Math.max(20, Math.round((20 * Math.pow(10, logMar)) / 5) * 5);
+    return `20/${den}`;
+  }
+
+  function modelPlanes(curve, extraLogMar) {
+    const ac = {};
+    const blur = {};
+    Object.keys(PLANE_VERGENCE).forEach((k) => {
+      const lm = Math.min(1.1, interpCurve(curve, PLANE_VERGENCE[k]) + (extraLogMar || 0));
+      ac[k] = lm;
+      blur[k] = logMarToBlurPx(lm);
+    });
+    return { ac, blur };
+  }
+
+  // -------------------------------------------------------------------------
   // 4. OPTICAL PROFILE SOLVER (Eye Condition x Selected IOL)
   // -------------------------------------------------------------------------
   function computeOpticalProfile(conditionId, lensId) {
@@ -700,10 +756,26 @@
 
     // Case A: Baseline Uncorrected Eye
     if (lens.id === 'none') {
+      // Presbyopia: emmetropic eye with lost accommodation behaves like a distance-focused monofocal
+      let blur = { ...cond.uncorrectedBlur };
+      let ac = null;
+      if (cond.id === 'presbyopia' || cond.id === 'presbyopia-astigmatism') {
+        const m = modelPlanes(DEFOCUS_CURVES.monofocal, cond.hasAstigmatism ? 0.12 : 0);
+        blur = m.blur;
+        ac = m.ac;
+      } else if (cond.id === 'healthy') {
+        ac = { dist: -0.1, mid: -0.1, near: -0.1 };
+      } else if (cond.hasCataract) {
+        const base = cond.hasAstigmatism ? 0.62 : 0.55;
+        ac = { dist: base, mid: base + 0.03, near: base + 0.06 };
+      } else {
+        ac = { dist: 0.22, mid: 0.25, near: 0.30 };
+      }
+      const sn = (k) => snellenFromLogMar(ac[k]);
       return {
         label: cond.label,
         shortName: cond.label,
-        blur: { ...cond.uncorrectedBlur },
+        blur,
         astigmatism: cond.hasAstigmatism ? 1.0 : 0,
         haze: cond.uncorrectedHaze,
         sepia: cond.uncorrectedSepia,
@@ -711,10 +783,11 @@
         contrast: cond.uncorrectedContrast,
         haloType: cond.haloType,
         toricCorrectedNote: false,
+        acuity: ac,
         scores: {
-          dist: cond.hasCataract ? 'Clouded' : (cond.hasAstigmatism ? 'Streaked' : 'Crisp'),
-          mid: cond.id === 'healthy' ? 'Crisp' : (cond.id === 'presbyopia' ? 'Soft' : 'Blurry'),
-          near: cond.id === 'healthy' ? 'Crisp' : 'Blurry',
+          dist: sn('dist'),
+          mid: sn('mid'),
+          near: sn('near'),
           night: cond.hasCataract ? 'Heavy Glare' : (cond.hasAstigmatism ? 'Streaking' : 'Clear')
         },
         note: cond.shortNote,
@@ -726,10 +799,12 @@
     // Case B: Implanted IOL replaces natural lens -> eliminates cataract haze, yellowing & switches to Toric when Astigmatism is active
     const shortName = cond.hasAstigmatism && lens.toricLabel ? lens.toricLabel : lens.label;
     const displayLabel = lens.rangeTag ? `${shortName} (${lens.rangeTag})` : shortName;
+    const curve = DEFOCUS_CURVES[lens.id];
+    const modeled = curve ? modelPlanes(curve, 0) : null;
     return {
       label: displayLabel,
       shortName,
-      blur: { ...lens.blur },
+      blur: modeled ? modeled.blur : { ...lens.blur },
       astigmatism: 0,
       haze: 0,
       sepia: 0,
@@ -737,7 +812,15 @@
       contrast: lens.contrast,
       haloType: lens.haloType,
       toricCorrectedNote: cond.hasAstigmatism,
-      scores: { ...lens.scores },
+      acuity: modeled ? modeled.ac : null,
+      scores: modeled
+        ? {
+            dist: snellenFromLogMar(modeled.ac.dist),
+            mid: snellenFromLogMar(modeled.ac.mid),
+            near: snellenFromLogMar(modeled.ac.near),
+            night: lens.scores.night
+          }
+        : { ...lens.scores },
       note: lens.summary,
       condLabel: cond.label,
       lensMeta: lens
@@ -749,6 +832,9 @@
   // -------------------------------------------------------------------------
   function drawDirectionalPlane(targetCtx, img, w, h, blurPx, astigAmt, contrast, saturate, sepia) {
     targetCtx.clearRect(0, 0, w, h);
+    // Optical blur is authored for a 1280 px wide frame; scale it for larger (HQ) frames so the look stays identical
+    const wsc = w / 1280;
+    blurPx *= wsc;
     const useHalfBlur = (blurPx >= 1.4 || astigAmt > 0.05) && w >= 1000 && videoBlurCanvas;
     if (useHalfBlur) {
       const bw = videoBlurCanvas.width;
@@ -768,7 +854,7 @@
       if (astigAmt > 0.05) {
         const taps = 11;
         const angle = 1.24;
-        const span = 14.0 * astigAmt * sx;
+        const span = 14.0 * astigAmt * sx * wsc;
         const dx = Math.cos(angle) * span;
         const dy = Math.sin(angle) * span;
         for (let i = 0; i < taps; i += 1) {
@@ -810,7 +896,7 @@
       // True 11-tap unweighted directional smear along ~71 deg astigmatic meridian (no sharp core beneath)
       const taps = 11;
       const angle = 1.24; // ~71 deg oblique-vertical meridian
-      const span = 14.0 * astigAmt;
+      const span = 14.0 * astigAmt * wsc;
       const dx = Math.cos(angle) * span;
       const dy = Math.sin(angle) * span;
       for (let i = 0; i < taps; i += 1) {
@@ -877,12 +963,29 @@
       ctx.drawImage(tmp, 0, 0);
     }
 
-    // 4. Cataract milky forward-scatter veil + brunescent warmth
+    // 4. Cataract forward-scatter (Stiles–Holladay veiling glare): bright regions bleed light over the whole field,
+    //    plus a warm brunescent tint. Implemented as a large-radius bloom of the frame itself (screen blend).
     if (profile.haze > 0.01) {
+      if (videoBlurCanvas) {
+        const bw = videoBlurCanvas.width;
+        const bh = videoBlurCanvas.height;
+        const bctx = videoBlurCanvas.getContext('2d');
+        bctx.save();
+        bctx.clearRect(0, 0, bw, bh);
+        bctx.filter = `blur(${Math.round(16 + profile.haze * 14)}px) brightness(1.15) saturate(0.9)`;
+        bctx.drawImage(targetCanvas, 0, 0, w, h, 0, 0, bw, bh);
+        bctx.restore();
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = Math.min(0.62, profile.haze * 1.15);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(videoBlurCanvas, 0, 0, bw, bh, 0, 0, w, h);
+        ctx.restore();
+      }
       ctx.save();
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.08, w * 0.5, h * 0.45, w * 0.72);
-      grad.addColorStop(0, `rgba(218, 186, 126, ${(profile.haze * 0.58).toFixed(3)})`);
-      grad.addColorStop(1, `rgba(176, 142, 84, ${(profile.haze * 0.66).toFixed(3)})`);
+      grad.addColorStop(0, `rgba(218, 186, 126, ${(profile.haze * 0.30).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(176, 142, 84, ${(profile.haze * 0.40).toFixed(3)})`);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
@@ -1234,7 +1337,8 @@
       // Align point light strictly with subtle camera pan/zoom transform
       const cx = (w * 0.5) + ((L.x - 0.5) * w * zoom) + motionX;
       const cy = (h * 0.5) + ((L.y - 0.5) * h * zoom) + motionY;
-      const baseR = Math.max(24, w * 0.048 * L.size);
+      // Larger scotopic pupil at night widens photic phenomena; small daytime pupil narrows them
+      const baseR = Math.max(24, w * 0.048 * L.size * (scene.isNight ? 1.18 : 0.92));
       const pAlpha = pulse * lAlpha;
 
       if (type === 'cataract-veil' || type === 'cataract-astigmatism') {
