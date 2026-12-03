@@ -231,6 +231,8 @@
       });
 
       var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.src = item.img;
       img.alt = item.alt;
       img.draggable = false;

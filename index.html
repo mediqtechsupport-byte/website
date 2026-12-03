@@ -5067,7 +5067,7 @@
                     <a href="#products" data-product-slide="1" data-slot="navigation-menu-link"
                       class="motion-nav-featured flex min-h-44 flex-col justify-between rounded-[10px] p-4 text-left transition-colors">
                       <div class="flex items-center justify-center py-1">
-                        <img src="assets/img/packshots/galaxy_carton.png?v=2" alt="RayOne Galaxy Spiral IOL" class="h-20 w-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]" />
+                        <img loading="lazy" decoding="async" src="assets/img/packshots/galaxy_carton.png?v=2" alt="RayOne Galaxy Spiral IOL" class="h-20 w-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]" />
                       </div>
                       <span class="space-y-1">
                         <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">New &middot; 2026</span>
@@ -11177,19 +11177,19 @@
             <!-- Waitlist Avatars & Counter -->
             <div class="flex items-center gap-3 mt-1">
               <div class="flex -space-x-2">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://cdn.21st.dev/assets/mirror/3b/3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025.jpg"
                   alt=""
                   class="size-8 rounded-full border-2 border-[#0a1d40] object-cover grayscale opacity-85 hover:grayscale-0 hover:opacity-100 transition-all">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://cdn.21st.dev/assets/mirror/c8/c839283fbbc8b5174e41d8d779a0c700a8647e7b8fa42d933a544acde2ea58ef.jpg"
                   alt=""
                   class="size-8 rounded-full border-2 border-[#0a1d40] object-cover grayscale opacity-85 hover:grayscale-0 hover:opacity-100 transition-all">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://cdn.21st.dev/assets/mirror/51/513243ddb336cac94373daed86b5708fbe8204f747df84d619f1c93807e564fe.jpg"
                   alt=""
                   class="size-8 rounded-full border-2 border-[#0a1d40] object-cover grayscale opacity-85 hover:grayscale-0 hover:opacity-100 transition-all">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://cdn.21st.dev/assets/mirror/b3/b36ca9959c3ac97d0eb9be717a26d714fb6133f1c9fa07b1cef6118ecc97e40e.jpg"
                   alt=""
                   class="size-8 rounded-full border-2 border-[#0a1d40] object-cover grayscale opacity-85 hover:grayscale-0 hover:opacity-100 transition-all">
@@ -19207,6 +19207,83 @@
       }
     }
   </style>
+  <style id="mq-about-landing">
+    /* ============== ABOUT LANDING (Slide 0) REFRESH — CSS-only overrides, locked #about markup untouched ============== */
+    #about .about-slide[data-index="0"] .ih-lede {
+      color: rgba(214, 228, 245, 0.92) !important;
+      line-height: 1.65 !important;
+    }
+    @media (min-width: 1024px) {
+      #about .about-slide[data-index="0"] .ih-lede {
+        font-size: clamp(15px, 1.12vw, 17px) !important;
+        max-width: 36rem;
+      }
+    }
+    #about .about-slide[data-index="0"] .about-go-next {
+      background: linear-gradient(135deg, rgba(10, 22, 48, 0.78) 0%, rgba(14, 32, 70, 0.70) 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(114, 197, 248, 0.28) !important;
+      box-shadow: 0 8px 28px rgba(2, 8, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      min-width: 264px !important;
+      max-width: none !important;
+      height: 46px !important;
+      min-height: 46px !important;
+      max-height: 46px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      line-height: 1 !important;
+      text-transform: uppercase !important;
+      padding: 0 24px 0 8px !important;
+      gap: 12px !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    /* Concentric circular book icon on the left (exact uniform 8px inset inside 46px pill) */
+    #about .about-slide[data-index="0"] .about-go-next::before {
+      content: "";
+      flex: 0 0 28px !important;
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 9999px;
+      border: 1px solid #3aa0db;
+      background-color: rgba(58, 160, 219, 0.10);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 14px 14px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2372c5f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/><path d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/></svg>");
+    }
+    #about .about-slide[data-index="0"] .about-go-next > svg {
+      display: none !important;
+    }
+    #about .about-slide[data-index="0"] .about-go-next:hover {
+      background: linear-gradient(135deg, rgba(14, 32, 70, 0.9) 0%, rgba(20, 46, 96, 0.85) 100%) !important;
+      border-color: rgba(114, 197, 248, 0.55) !important;
+      box-shadow: 0 8px 30px rgba(2, 8, 24, 0.5), 0 0 24px rgba(58, 160, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    @media (max-width: 639px) {
+      #about .about-slide[data-index="0"] .about-go-next {
+        min-width: 0 !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        padding: 0 18px 0 7px !important;
+        gap: 10px !important;
+        font-size: 11px !important;
+        letter-spacing: 0.07em !important;
+      }
+      #about .about-slide[data-index="0"] .about-go-next::before {
+        flex: 0 0 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+        background-size: 12px 12px;
+      }
+    }
+  </style>
   <style id="mq-perf-styles">
     /* ============== PERFORMANCE: HIDE INACTIVE DECK SLIDES & CONTAIN OFF-SCREEN SECTIONS ============== */
     .product-slide.opacity-0.pointer-events-none,
@@ -19942,17 +20019,17 @@
   <script src="assets/js/iol-injector-3d.js?v=1.00" defer></script>
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
-  <script src="assets/js/main.js?v=388.61" defer></script>
+  <script src="assets/js/main.js?v=388.62" defer></script>
   <script src="assets/js/vision-simulator.js?v=1.7" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
-  <script src="assets/js/about-route-globe.js?v=9.04" defer></script>
+  <script src="assets/js/about-route-globe.js?v=9.06" defer></script>
   <script src="assets/js/aller-silhouette.js?v=11.60" defer></script>
   <script src="assets/js/core-values-monument.js?v=16.00" defer></script>
   <script src="assets/js/products-warp-carousel.js?v=1.13" defer></script>
   <script src="assets/js/products-active-theory.js?v=11.19" defer></script>
   <script src="assets/js/services-liquid-text.js?v=1.04" defer></script>
-  <script src="assets/js/news-coverflow.js?v=1.05" defer></script>
+  <script src="assets/js/news-coverflow.js?v=1.06" defer></script>
   <script src="assets/js/services-3d-backdrop.js?v=2.01" defer></script>
   <script src="assets/js/services-book-character.js?v=1.00" defer></script>
   <script src="assets/js/services-book-carousel.js?v=2.02" defer></script>

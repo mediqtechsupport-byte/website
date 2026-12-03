@@ -5902,11 +5902,23 @@ function initHeroEyeLifespan() {
     const startId = setTimeout(() => {
       if (currentStage === stageIdx) triggerEyeBlink();
     }, 120);
-    // Quietly pre-warm ONLY the next stage 2s later so transitions stay instant with zero startup burst
+    // Quietly pre-warm ONLY the next stage so transitions stay instant — but never during the first-load burst:
+    // wait until the current clip has finished downloading, and skip entirely on Data Saver / slow connections.
     const nextIdx = (stageIdx + 1) % blinkSlots.length;
+    const conn = navigator.connection || {};
+    const slowLink = conn.saveData === true || /(^|-)2g$|3g/.test(conn.effectiveType || '');
     const prewarmId = setTimeout(() => {
-      if (heroBlinkVisible && !document.hidden) ensureBlinkSlotLoaded(nextIdx);
-    }, 2000);
+      if (slowLink || !heroBlinkVisible || document.hidden) return;
+      const curSlot = blinkSlots[stageIdx];
+      const curDone = !curSlot || curSlot.video.readyState >= 4 || (curSlot.video.buffered.length && curSlot.video.buffered.end(0) >= (curSlot.video.duration || 0) - 0.5);
+      if (curDone) {
+        ensureBlinkSlotLoaded(nextIdx);
+      } else if (curSlot) {
+        curSlot.video.addEventListener('canplaythrough', () => {
+          if (currentStage === stageIdx && heroBlinkVisible && !document.hidden) ensureBlinkSlotLoaded(nextIdx);
+        }, { once: true });
+      }
+    }, 4500);
     blinkTimers.push(startId, prewarmId);
   }
 

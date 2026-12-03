@@ -229,12 +229,13 @@
           h: hMob
         };
       }
-      var h = Math.min(H * 0.82, 750);
-      var w = Math.min(W * 0.27, 450);
+      // Landing refresh: larger Philippines map (~12% bigger) so the map is the hero of this slide
+      var h = Math.min(H * 0.90, 840);
+      var w = Math.min(h * 0.62, W * 0.31, 500);
       // Center in the right-side zone between text (x ~ 0.46W) and right border (x ~ 0.96W)
       var rightZoneCenter = (W * 0.46 + W * 0.96) / 2;
       var x = rightZoneCenter - w / 2;
-      var y = (H - h) / 2 + 10;
+      var y = (H - h) / 2 + 8;
       return { x: x, y: y, w: w, h: h };
     }
 
@@ -531,32 +532,44 @@
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        // Glowing Pin Beacon
-        var pinRadius = isPrimary ? (mobMode ? 3.8 : 4.5) : (mobMode ? 2.2 : 2.7);
+        // Glowing Pin Beacon (primary hubs: larger, brighter)
+        var pinRadius = isPrimary ? (mobMode ? 4.2 : 5.6) : (mobMode ? 2.2 : 2.7);
         ctx.fillStyle = hub.color;
         ctx.shadowColor = "#72c5f8";
-        ctx.shadowBlur = isPrimary ? 10 : 6;
+        ctx.shadowBlur = isPrimary ? 18 : 6;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pinRadius, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Primary Regional Label Flags (LUZON, VISAYAS, MINDANAO) — desktop only so mobile background never clashes with foreground text
+        // Primary Regional Label Flags (LUZON, VISAYAS, MINDANAO) with city sub-label — desktop only
         if (isPrimary && !mobMode) {
-          ctx.font = 'bold 11px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
+          ctx.font = 'bold 14px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
+          var cityName = (hub.sub || '').split(' \u00b7 ')[0];
           var labelW = ctx.measureText(hub.name).width;
-          var labelX = pt.x + 10;
+          var labelX = pt.x + 13;
           var labelY = pt.y + 4;
-          if (labelX + labelW > W - 16) {
-            labelX = Math.max(16, pt.x - 10 - labelW);
+          if (labelX + labelW + 8 > W - 16) {
+            labelX = Math.max(16, pt.x - 13 - labelW);
           }
           ctx.save();
           ctx.lineJoin = "round";
-          ctx.lineWidth = 3.2;
-          ctx.strokeStyle = "rgba(8, 14, 28, 0.88)";
+          ctx.lineWidth = 3.6;
+          ctx.strokeStyle = "rgba(6, 14, 32, 0.92)";
           ctx.strokeText(hub.name, labelX, labelY);
+          ctx.shadowColor = "rgba(114, 197, 248, 0.55)";
+          ctx.shadowBlur = 8;
           ctx.fillStyle = "#ffffff";
           ctx.fillText(hub.name, labelX, labelY);
+          ctx.shadowBlur = 0;
+          if (cityName) {
+            ctx.font = '600 12.5px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
+            ctx.lineWidth = 3.2;
+            ctx.strokeStyle = "rgba(6, 14, 32, 0.92)";
+            ctx.strokeText(cityName, labelX, labelY + 16);
+            ctx.fillStyle = "#b5e3fd";
+            ctx.fillText(cityName, labelX, labelY + 16);
+          }
           ctx.restore();
         }
       }
