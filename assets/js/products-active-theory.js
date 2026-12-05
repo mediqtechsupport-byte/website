@@ -1338,13 +1338,40 @@
   }
 
   function schedulePrewarm() {
-    // Only preload packshot images on scroll approach; defer heavy WebGL2 shader compile + texSubImage3D
-    // until user explicitly opens a Products catalog subpage so scrolling past #about -> #products stays 60fps.
+    // 1. Preload packshots immediately on idle
+    const runPackshots = () => preloadAllCatalogPackshots();
     if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => preloadAllCatalogPackshots(), { timeout: 2200 });
+      window.requestIdleCallback(runPackshots, { timeout: 1400 });
     } else {
-      setTimeout(preloadAllCatalogPackshots, 800);
+      setTimeout(runPackshots, 350);
     }
+    // 2. Warm up WebGL2 spiral off-critical-path once settled on #products so clicking "View Products" opens with 0ms lag
+    setTimeout(() => {
+      if (activeSubpage !== 0 || warpCtrl) return;
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => prewarmWarpStage(), { timeout: 1600 });
+      } else {
+        prewarmWarpStage();
+      }
+    }, 650);
+  }
+
+  // Instant hover/focus prewarm on "View Products" CTA and Products nav triggers
+  const triggerHoverPrewarm = () => {
+    preloadAllCatalogPackshots();
+    if (!warpCtrl && activeSubpage === 0) {
+      prewarmWarpStage();
+    }
+  };
+  if (prodSec) {
+    prodSec.querySelectorAll('.mq-zen-btn, [data-prod-pill]').forEach((btn) => {
+      btn.addEventListener('pointerenter', triggerHoverPrewarm, { once: true, passive: true });
+      btn.addEventListener('focus', triggerHoverPrewarm, { once: true, passive: true });
+    });
+  }
+  const navProductsLink = document.getElementById('nav-products');
+  if (navProductsLink) {
+    navProductsLink.addEventListener('pointerenter', triggerHoverPrewarm, { once: true, passive: true });
   }
 
   if (typeof IntersectionObserver !== 'undefined' && prodSec) {

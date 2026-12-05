@@ -1328,10 +1328,11 @@
     /* Floating Vertical Page-by-Page Indicator (21st.dev luxury medical style) */
     #page-dots-nav,
     #about-mobile-dots-nav {
-      position: fixed;
+      position: fixed !important;
       right: 1.25rem;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 50% !important;
+      translate: none !important;
+      transform: translateY(-50%) !important;
       z-index: 45;
       display: flex;
       flex-direction: column;
@@ -3302,6 +3303,316 @@
       font-size: clamp(14.5px, 1.1vw, 16.5px);
       line-height: 1.65;
       color: rgba(246, 242, 234, 0.90);
+    }
+
+    /* ================= LAPTOP RESPONSIVE NAVBAR, IOL SPACING & RESOURCES SUBPAGE SCROLL ================= */
+    /* Covers ALL laptop widths including 1280px, 1366px, 1440px, and 1536px (1920px @ 125% Windows DPI) */
+    @media (min-width: 1024px) and (max-width: 1679px) {
+      #site-header #header-bar nav {
+        max-width: 100% !important;
+        padding-left: clamp(16px, 1.8vw, 28px) !important;
+        padding-right: clamp(16px, 1.8vw, 28px) !important;
+        gap: clamp(14px, 1.6vw, 26px) !important;
+      }
+
+      #site-header #header-bar nav > a svg {
+        height: clamp(30px, 2.35vw, 36px) !important;
+      }
+
+      #site-header #motion-nav-root {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+      }
+
+      #site-header #motion-nav-root ul[data-slot="navigation-menu-list"] {
+        gap: clamp(2px, 0.3vw, 5px) !important;
+      }
+
+      #site-header #motion-nav-root .motion-nav-pill {
+        padding: 7px clamp(7px, 0.65vw, 10px) !important;
+        font-size: clamp(11.5px, 0.8vw, 12.25px) !important;
+        gap: 5px !important;
+      }
+
+      #site-header #motion-nav-root .motion-nav-pill > svg:not(.motion-nav-chevron) {
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      #site-header #motion-nav-root .motion-nav-chevron {
+        width: 12px !important;
+        height: 12px !important;
+      }
+
+      #site-header #mediq-search-wrap {
+        width: clamp(150px, 13vw, 204px) !important;
+        max-width: clamp(150px, 13vw, 204px) !important;
+        flex-shrink: 0 !important;
+      }
+
+      #site-header #mediq-search-wrap .mqs-bar {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1459px) {
+      #site-header #motion-nav-root .motion-nav-pill > svg:not(.motion-nav-chevron) {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1180px) {
+      #site-header #header-bar nav {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        gap: 10px !important;
+      }
+
+      #site-header #header-bar nav > a svg {
+        height: 29px !important;
+      }
+
+      #site-header #motion-nav-root .motion-nav-pill {
+        padding: 6px 7px !important;
+        font-size: 11.5px !important;
+      }
+
+      #site-header #mediq-search-wrap {
+        width: 148px !important;
+        max-width: 148px !important;
+      }
+    }
+
+    /* Laptop & Short-Viewport IOL 3D Stage Ergonomics (Prevents Back/Scroll-Cue Overlaps & Compression) */
+    @media (min-width: 1024px) and (max-height: 850px), (min-width: 1024px) and (max-width: 1460px) {
+      #product-slide-iols .iol-anim-scene,
+      #product-slide-iols .iol-anim-content {
+        padding-top: 46px !important;
+        padding-bottom: 58px !important;
+        box-sizing: border-box !important;
+      }
+
+      #product-slide-iols .sv-scene {
+        --bw: clamp(320px, 26vw, 440px);
+        --bh: clamp(188px, 15.3vw, 258px);
+        --bd: clamp(64px, 4.6vw, 82px);
+        height: min(440px, 58vh) !important;
+        width: min(560px, 44vw) !important;
+      }
+
+      #product-slide-iols .sv-box-controls {
+        bottom: 6px !important;
+        gap: 8px !important;
+      }
+
+      #product-slide-iols .sv-box-btn {
+        font-size: 12px !important;
+        padding: 7px 14px !important;
+      }
+
+      #product-slide-iols .sv-content {
+        max-width: 590px !important;
+        padding: 0 20px !important;
+      }
+
+      #product-slide-iols .sv-title {
+        font-size: clamp(32px, 3.2vw, 48px) !important;
+        line-height: 1.06 !important;
+      }
+
+      #product-slide-iols .sv-subtitle {
+        margin-top: 8px !important;
+        font-size: clamp(14.5px, 1.25vw, 18px) !important;
+      }
+
+      #product-slide-iols .sv-pitch {
+        margin-top: 8px !important;
+        font-size: clamp(13px, 1vw, 14.5px) !important;
+        line-height: 1.52 !important;
+      }
+
+      #product-slide-iols .sv-list {
+        margin-top: 16px !important;
+        gap: 9px !important;
+      }
+
+      #product-slide-iols .sv-row {
+        border-radius: 13px !important;
+      }
+
+      #product-slide-iols .sv-row__btn {
+        padding: 12px 18px !important;
+      }
+
+      #product-slide-iols .sv-row__title {
+        font-size: clamp(13.5px, 1.05vw, 15.5px) !important;
+      }
+
+      #product-slide-iols .sv-row__desc {
+        padding: 0 18px 14px 42px !important;
+        font-size: clamp(12.5px, 0.95vw, 14px) !important;
+        line-height: 1.5 !important;
+      }
+
+      #product-slide-iols .sv-scroll-dock {
+        bottom: 10px !important;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-height: 680px) {
+      #product-slide-iols .iol-anim-scene,
+      #product-slide-iols .iol-anim-content {
+        padding-top: 42px !important;
+        padding-bottom: 52px !important;
+      }
+
+      #product-slide-iols .sv-scene {
+        --bw: clamp(280px, 24vw, 370px);
+        --bh: clamp(165px, 14vw, 218px);
+        height: min(370px, 54vh) !important;
+      }
+
+      #product-slide-iols .sv-title {
+        font-size: clamp(28px, 2.8vw, 38px) !important;
+      }
+
+      #product-slide-iols .sv-list {
+        margin-top: 12px !important;
+        gap: 7px !important;
+      }
+
+      #product-slide-iols .sv-row__btn {
+        padding: 9px 15px !important;
+      }
+
+      #product-slide-iols .sv-row__desc {
+        padding: 0 15px 11px 38px !important;
+      }
+    }
+
+    /* Resources & Brands Subpages: Proportional Editorial Formatting, Always Scrollable, Never Cropped */
+    #resources .deck-slide:not([data-slide-index="0"]) {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      justify-content: flex-start !important;
+      align-items: stretch !important;
+      padding-top: 24px !important;
+      padding-bottom: 36px !important;
+      padding-left: clamp(20px, 4.5vw, 64px) !important;
+      padding-right: clamp(28px, 5vw, 72px) !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(114, 197, 248, 0.35) transparent !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) > div {
+      width: 100% !important;
+      max-width: 1120px !important;
+      margin: auto !important;
+      padding: 8px 0 !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) .res-eyebrow {
+      font-size: 10.5px !important;
+      letter-spacing: 0.16em !important;
+      line-height: 1.4 !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) button[onclick*="goToDeckSlide('resources', 0"] {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      font-size: 10.5px !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) h3.res-serif {
+      font-size: clamp(26px, 2.55vw, 38px) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.022em !important;
+      margin-bottom: 8px !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) > div > div:first-child {
+      margin-bottom: 18px !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) > div > div:first-child > p {
+      font-size: clamp(13px, 0.96vw, 14.5px) !important;
+      line-height: 1.52 !important;
+      max-width: 74ch !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) .lottici-index-row {
+      padding-top: 11px !important;
+      padding-bottom: 11px !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) .lottici-index-row > div > div:first-child {
+      font-size: clamp(14.5px, 1.12vw, 17px) !important;
+      line-height: 1.3 !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) .lottici-index-row > div > div:last-child {
+      font-size: 11.5px !important;
+      line-height: 1.4 !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"]) .lottici-index-row > span:last-child span {
+      white-space: nowrap !important;
+    }
+
+    /* Slide 3 (2026 Corporate Profile) Proportional Grid & Quadrants */
+    #resources .deck-slide[data-slide-index="3"] .res-corp-grid {
+      gap: clamp(24px, 3vw, 44px) !important;
+      align-items: center !important;
+    }
+
+    #resources .deck-slide[data-slide-index="3"] .res-corp-desc {
+      font-size: clamp(13px, 0.96vw, 14.5px) !important;
+      line-height: 1.58 !important;
+      margin-top: 12px !important;
+    }
+
+    #resources .deck-slide[data-slide-index="3"] .res-corp-meta {
+      font-size: 10.5px !important;
+      line-height: 1.5 !important;
+      margin-top: 10px !important;
+    }
+
+    #resources .deck-slide[data-slide-index="3"] .res-corp-quad {
+      padding: 18px 20px !important;
+    }
+
+    #resources .deck-slide[data-slide-index="3"] .res-corp-quad-title {
+      font-size: clamp(19px, 1.65vw, 24px) !important;
+    }
+
+    #resources .deck-slide[data-slide-index="3"] .res-corp-quad-body {
+      font-size: 12px !important;
+      line-height: 1.52 !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"])::-webkit-scrollbar {
+      display: block !important;
+      width: 5px !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"])::-webkit-scrollbar-track {
+      background: transparent !important;
+    }
+
+    #resources .deck-slide:not([data-slide-index="0"])::-webkit-scrollbar-thumb {
+      background: rgba(114, 197, 248, 0.32) !important;
+      border-radius: 9999px !important;
+    }
+
+    @media (min-width: 1024px) {
+      #resources .deck-slide:not([data-slide-index="0"]),
+      #brands .deck-slide:not([data-slide-index="0"]) {
+        top: 80px !important;
+        bottom: 48px !important;
+      }
     }
 
     /* ================= MINIMAL PROGRESS RAIL & COMING SOON FORM ================= */
@@ -12148,10 +12459,11 @@
         }
 
         #brands .pel-root .pel-head {
+          display: flex !important;
           flex-direction: column !important;
           align-items: flex-start !important;
           justify-content: flex-start !important;
-          gap: 0.9rem !important;
+          gap: 0.85rem !important;
           margin: 0 0 clamp(1.75rem, 3vw, 2.5rem) !important;
         }
 
@@ -12160,8 +12472,11 @@
         }
 
         #brands .pel-root .pel-intro {
-          max-width: 78ch !important;
-          line-height: 1.6 !important;
+          justify-self: start !important;
+          align-self: flex-start !important;
+          text-align: left !important;
+          max-width: 68ch !important;
+          line-height: 1.62 !important;
         }
 
         #brands .deck-slide[data-slide-index="1"] .lottici-stagger-in,
@@ -14364,35 +14679,36 @@
         <div
           class="deck-slide absolute inset-x-0 top-[128px] bottom-0 w-full flex flex-col justify-center bg-transparent text-cream px-6 sm:px-10 lg:px-16 py-6 overflow-y-auto lg:overflow-hidden transition-all duration-500 ease-out opacity-0 pointer-events-none translate-x-12 z-0"
           data-deck="resources" data-slide-index="3">
-          <div class="relative z-20 w-full max-w-[1380px] mx-auto my-auto flex flex-col justify-between gap-7">
+          <div class="relative z-20 w-full max-w-[1120px] mx-auto my-auto flex flex-col justify-center">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <p class="res-eyebrow">PRIMARY RESOURCE &nbsp;&bull;&nbsp; 2026 CORPORATE PROFILE</p>
+              <button type="button" onclick="window.goToDeckSlide && window.goToDeckSlide('resources', 0, true)"
+                class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[11px] font-mono uppercase tracking-[0.16em] text-[#7e9ab8] hover:text-[#72c5f8] transition-colors cursor-pointer">
+                <span>&larr;</span>
+                <span>Resources Index</span>
+              </button>
+            </div>
+
+            <div class="res-corp-grid grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div class="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between gap-3 mb-2.5">
-                    <p class="res-eyebrow">PRIMARY RESOURCE &nbsp;&bull;&nbsp; 2026 CORPORATE PROFILE</p>
-                    <button type="button" onclick="window.goToDeckSlide && window.goToDeckSlide('resources', 0, true)"
-                      class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#7e9ab8] hover:text-[#72c5f8] transition-colors cursor-pointer">
-                      <span>&larr;</span>
-                      <span>Resources Index</span>
-                    </button>
-                  </div>
                   <h3
                     class="res-serif text-[32px] sm:text-[40px] xl:text-[46px] font-bold text-[#f4f7fb] tracking-[-0.02em] leading-[1.08]">
                     MEDIQ <span class="text-[#72c5f8]">2026 Corporate Profile</span>.
                   </h3>
-                  <p class="text-[14.5px] sm:text-[15.5px] text-[#dbe8f8] leading-[1.6] mt-4">
+                  <p class="res-corp-desc text-[14.5px] sm:text-[15.5px] text-[#dbe8f8] leading-[1.6] mt-4">
                     Official company profile of MEDIQ Pharma and Medical Supplies Distribution &mdash; presenting our
                     approved Vision, Mission, Core Values, established ophthalmic foundation with Rayner (UK), and
                     responsible healthcare commercialization approach.
                   </p>
-                  <p class="text-[11.5px] font-mono uppercase tracking-[0.14em] text-[#7fa6ce] mt-3">
+                  <p class="res-corp-meta text-[11.5px] font-mono uppercase tracking-[0.14em] text-[#7fa6ce] mt-3">
                     Doc Ref: MQ-CORP-2026 &bull; Version: Ver. 2026.1 &bull; Publisher: MEDIQ Pharma and Medical
                     Supplies Distribution
                   </p>
                 </div>
 
-                <div class="mt-6 flex flex-wrap items-center gap-6">
+                <div class="mt-5 flex flex-wrap items-center gap-6">
                   <a href="#contact" data-select-inquiry="Marketing/Partnership" onclick="window.navigateToSection && window.navigateToSection('#contact')"
                     class="inline-flex items-center gap-2.5 pb-1.5 border-b border-[#72c5f8]/50 hover:border-[#72c5f8] text-[13px] font-semibold text-[#f4f7fb] hover:text-[#72c5f8] transition-colors group">
                     <span>Request Official 2026 Corporate Profile Copy</span>
@@ -14412,45 +14728,45 @@
                   class="hidden sm:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-2.5 rounded-full bg-[#3aa0db] shadow-[0_0_14px_#3aa0db]"></span>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2">
-                  <div class="p-5 sm:p-6">
-                    <div class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
+                  <div class="res-corp-quad p-5 sm:p-6">
+                    <div class="res-corp-quad-title text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
                       Official <span class="text-[#3aa0db]">Vision</span>
                     </div>
                     <p class="text-[10px] font-mono font-bold tracking-[0.16em] uppercase text-[#7fa6ce] mt-2">
                       HEALTHCARE SOLUTIONS PARTNER</p>
-                    <p class="text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Advancing accessibility, quality, and
+                    <p class="res-corp-quad-body text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Advancing accessibility, quality, and
                       delivery of care through innovative products, responsible commercialization, and enduring
                       partnerships.</p>
                   </div>
 
-                  <div class="p-5 sm:p-6">
-                    <div class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
+                  <div class="res-corp-quad p-5 sm:p-6">
+                    <div class="res-corp-quad-title text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
                       Official <span class="text-[#3aa0db]">Mission</span>
                     </div>
                     <p class="text-[10px] font-mono font-bold tracking-[0.16em] uppercase text-[#7fa6ce] mt-2">
                       SOURCING TO COMMERCIALIZATION</p>
-                    <p class="text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Connecting global healthcare
+                    <p class="res-corp-quad-body text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Connecting global healthcare
                       innovation with Philippine providers through strategic marketing, dependable distribution,
                       education, and support.</p>
                   </div>
 
-                  <div class="p-5 sm:p-6">
-                    <div class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
+                  <div class="res-corp-quad p-5 sm:p-6">
+                    <div class="res-corp-quad-title text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
                       Core <span class="text-[#3aa0db]">Values</span>
                     </div>
                     <p class="text-[10px] font-mono font-bold tracking-[0.16em] uppercase text-[#7fa6ce] mt-2">
                       SIX CORPORATE PRINCIPLES</p>
-                    <p class="text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Integrity &bull; Innovation &bull;
+                    <p class="res-corp-quad-body text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Integrity &bull; Innovation &bull;
                       Excellence &bull; Reliability &bull; Partnership &bull; Patient Focus across every interaction.</p>
                   </div>
 
-                  <div class="p-5 sm:p-6">
-                    <div class="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
+                  <div class="res-corp-quad p-5 sm:p-6">
+                    <div class="res-corp-quad-title text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#f4f7fb] leading-tight">
                       Commercial <span class="text-[#3aa0db]">Approach</span>
                     </div>
                     <p class="text-[10px] font-mono font-bold tracking-[0.16em] uppercase text-[#7fa6ce] mt-2">
                       RESPONSIBLE FIVE-STEP MODEL</p>
-                    <p class="text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Market insight, positioning &amp;
+                    <p class="res-corp-quad-body text-[12.5px] text-[#9bb3cf] leading-relaxed mt-1.5">Market insight, positioning &amp;
                       launch, multichannel marketing, field &amp; institutional development, and feedback continuity.</p>
                   </div>
                 </div>
@@ -23117,7 +23433,7 @@
   <script src="assets/js/iol-injector-3d.js?v=1.00" defer></script>
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
-  <script src="assets/js/main.js?v=388.72" defer></script>
+  <script src="assets/js/main.js?v=388.73" defer></script>
   <script src="assets/js/vision-simulator.js?v=3.8" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
@@ -23152,7 +23468,7 @@
   </script>
   <script src="assets/js/core-values-monument.js?v=16.00" defer></script>
   <script src="assets/js/products-warp-carousel.js?v=1.16" defer></script>
-  <script src="assets/js/products-active-theory.js?v=11.22" defer></script>
+  <script src="assets/js/products-active-theory.js?v=11.23" defer></script>
   <script src="assets/js/services-liquid-text.js?v=1.04" defer></script>
   <script src="assets/js/news-coverflow.js?v=1.06" defer></script>
   <script src="assets/js/services-3d-backdrop.js?v=2.01" defer></script>

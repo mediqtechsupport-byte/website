@@ -5863,7 +5863,7 @@ function initHeroEyeLifespan() {
   let faceTimer = null;
   const INTERVAL = 7200;
   const FACE_INTERVAL = 4500;
-  const BREATH_SWAP_DELAY = 520;
+  const BREATH_SWAP_DELAY = 160;
   const LEAVE_CLEANUP_MS = 780;
 
   // 8-stage Luxury Blinking Portrait Carousel (Teen -> Adult -> Mature -> Senior, alternating Women & Men)
@@ -5938,8 +5938,8 @@ function initHeroEyeLifespan() {
 
     const slot = { video, src: cfg.video, attached: false, ready: false, pendingCb: null };
     const markReady = () => {
+      if (!slot.attached) return;
       slot.ready = true;
-      video.style.opacity = '1';
       if (typeof slot.pendingCb === 'function') {
         const cb = slot.pendingCb;
         slot.pendingCb = null;
@@ -5953,14 +5953,27 @@ function initHeroEyeLifespan() {
 
     video.addEventListener('loadeddata', markReady);
     video.addEventListener('canplay', markReady);
-    video.addEventListener('canplaythrough', markReady);
-    // Keep active playback inside the live blinking window (0s - 4.3s), skipping static 4.5s-6.0s tail
+    video.addEventListener('playing', () => {
+      if (slot.attached && video.videoWidth > 0) {
+        slot.ready = true;
+        video.style.opacity = '1';
+      }
+    });
+    // Keep active playback inside the live blinking window (0s - 4.3s), and always recover on ended
     video.addEventListener('timeupdate', () => {
       if (video.currentTime >= 4.35 && !video.paused) {
         try { video.currentTime = 0; } catch (_) {}
       }
     });
+    video.addEventListener('ended', () => {
+      if (i === currentFace && heroBlinkVisible && !document.hidden) {
+        try { video.currentTime = 0; } catch (_) {}
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
     video.addEventListener('error', () => {
+      slot.ready = false;
       video.style.opacity = '0';
     });
 
@@ -5971,8 +5984,47 @@ function initHeroEyeLifespan() {
     const slot = blinkSlots[idx];
     if (!slot || slot.attached) return;
     slot.attached = true;
+    slot.ready = false;
     slot.video.preload = 'auto';
     slot.video.src = slot.src;
+    try { slot.video.load(); } catch (_) {}
+  }
+
+  // Release inactive video decoders so Chrome never exhausts hardware decoders after cycling all 8 portraits
+  function releaseBlinkSlot(idx) {
+    const slot = blinkSlots[idx];
+    if (!slot || !slot.attached) return;
+    slot.pendingCb = null;
+    slot.attached = false;
+    slot.ready = false;
+    try { slot.video.pause(); } catch (_) {}
+    slot.video.style.opacity = '0';
+    slot.video.removeAttribute('src');
+    try { slot.video.load(); } catch (_) {}
+  }
+
+  function pruneOffCycleBlinkSlots(activeIdx) {
+    const total = blinkSlots.length;
+    const nextIdx = (activeIdx + 1) % total;
+    for (let i = 0; i < total; i++) {
+      if (i !== activeIdx && i !== nextIdx) {
+        releaseBlinkSlot(i);
+      }
+    }
+  }
+
+  function ensureActiveSlideVisible(idx) {
+    const activeEl = allSlides[idx];
+    if (activeEl && !activeEl.classList.contains('is-active')) {
+      allSlides.forEach((sl, i) => {
+        if (i === idx) {
+          sl.classList.remove('is-leaving');
+          sl.classList.add('is-active');
+        } else {
+          sl.classList.remove('is-active', 'is-leaving');
+        }
+      });
+    }
   }
 
   window.addEventListener('resize', syncHeroVideoFocalPoint, { passive: true });
@@ -5994,19 +6046,23 @@ function initHeroEyeLifespan() {
     blinkSlots.forEach((slot) => {
       if (!slot) return;
       slot.pendingCb = null;
-      slot.video.pause();
+      try { slot.video.pause(); } catch (_) {}
     });
   }
 
   function triggerEyeBlink(faceIdx = currentFace, restartFromZero = false) {
     const slot = blinkSlots[faceIdx];
     if (!slot || document.hidden || !heroBlinkVisible) return;
+    ensureActiveSlideVisible(faceIdx);
     ensureBlinkSlotLoaded(faceIdx);
 
     const startPlay = () => {
       if (currentFace !== faceIdx || !heroBlinkVisible || document.hidden) return;
+      ensureActiveSlideVisible(faceIdx);
       slot.video.muted = true;
-      slot.video.style.opacity = '1';
+      if (slot.video.videoWidth > 0 && slot.video.readyState >= 2) {
+        slot.video.style.opacity = '1';
+      }
       if (restartFromZero || slot.video.currentTime > 3.6) {
         try { slot.video.currentTime = 0; } catch (_) {}
       }
@@ -6033,7 +6089,7 @@ function initHeroEyeLifespan() {
       if (heroBlinkVisible && !document.hidden) {
         ensureBlinkSlotLoaded(upcoming);
       }
-    }, 900);
+    }, 800);
     blinkTimers.push(preId);
   }
 
@@ -6056,10 +6112,9 @@ function initHeroEyeLifespan() {
         } else {
           sl.classList.remove('is-active', 'is-leaving');
           const otherSlot = blinkSlots[i];
-          if (otherSlot) {
+          if (otherSlot && otherSlot.attached) {
             otherSlot.pendingCb = null;
-            otherSlot.video.pause();
-            try { otherSlot.video.currentTime = 0; } catch (_) {}
+            try { otherSlot.video.pause(); } catch (_) {}
           }
         }
       });
@@ -6068,6 +6123,11 @@ function initHeroEyeLifespan() {
         triggerEyeBlink(nextIdx, true);
       }
       prewarmUpcomingFace(nextIdx);
+      // Free old video decoders once the crossfade completes so infinite looping never stalls or blanks
+      const pruneId = setTimeout(() => {
+        if (currentFace === nextIdx) pruneOffCycleBlinkSlots(nextIdx);
+      }, LEAVE_CLEANUP_MS + 120);
+      leaveTimers.push(pruneId);
     };
 
     // Initial boot / no transition needed
@@ -6076,11 +6136,11 @@ function initHeroEyeLifespan() {
       return;
     }
 
-    // 1. Pre-load incoming video cleanly paused at t=0 while outgoing portrait exhales into #060f1e velvet shadow
+    // 1. Pre-load incoming video cleanly paused at t=0 while outgoing portrait begins soft fade
     const inSlot = blinkSlots[nextIdx];
     if (inSlot) {
       ensureBlinkSlotLoaded(nextIdx);
-      inSlot.video.pause();
+      try { inSlot.video.pause(); } catch (_) {}
       try { inSlot.video.currentTime = 0; } catch (_) {}
     }
 
@@ -6090,11 +6150,8 @@ function initHeroEyeLifespan() {
         sl.classList.add('is-leaving');
         const leaveCleanup = setTimeout(() => {
           sl.classList.remove('is-leaving');
-          const oldSlot = blinkSlots[i];
-          if (oldSlot && currentFace !== i) {
-            oldSlot.pendingCb = null;
-            oldSlot.video.pause();
-            try { oldSlot.video.currentTime = 0; } catch (_) {}
+          if (currentFace !== i) {
+            releaseBlinkSlot(i);
           }
         }, LEAVE_CLEANUP_MS);
         leaveTimers.push(leaveCleanup);
@@ -6103,16 +6160,9 @@ function initHeroEyeLifespan() {
       }
     });
 
-    // 2. Once outgoing portrait melts into the dark velvet trough (zero double-eye overlap), start playing incoming video from t=0 and inhale smoothly
+    // 2. Smooth crossfade into next portrait (poster underneath guarantees zero black frame even while buffering)
     const swapId = setTimeout(() => {
       if (currentFace !== nextIdx) return;
-      if (inSlot && (inSlot.ready || inSlot.video.readyState >= 2)) {
-        inSlot.video.muted = true;
-        inSlot.video.style.opacity = '1';
-        try { inSlot.video.currentTime = 0; } catch (_) {}
-        const p = inSlot.video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      }
       beginInhale();
     }, BREATH_SWAP_DELAY);
     blinkTimers.push(swapId);
@@ -6141,13 +6191,14 @@ function initHeroEyeLifespan() {
     }, FACE_INTERVAL);
   }
 
-  // Self-healing infinite loop guard: ensures carousel never stops even across scroll/tab edge cases
+  // Self-healing infinite loop guard: ensures carousel never stops or goes blank across infinite cycles
   setInterval(() => {
     if (heroBlinkArmed && heroBlinkVisible && !document.hidden) {
+      ensureActiveSlideVisible(currentFace);
       if (!faceTimer) scheduleNextFace();
       if (!autoTimer) scheduleNext();
       const activeSlot = blinkSlots[currentFace];
-      if (activeSlot && activeSlot.ready && activeSlot.video.paused) {
+      if (activeSlot && (!activeSlot.attached || (activeSlot.ready && activeSlot.video.paused))) {
         triggerEyeBlink(currentFace, false);
       }
     }
