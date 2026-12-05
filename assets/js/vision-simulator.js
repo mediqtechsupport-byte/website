@@ -8,10 +8,8 @@
 
   const CACHE_W = 1280;
   const CACHE_H = 720;
-  // Sharper live video on capable desktop / retina screens (1600x900), 1280x720 elsewhere to keep playback smooth
-  const VIDEO_HQ = (window.devicePixelRatio || 1) >= 1.5 && !window.matchMedia('(pointer: coarse)').matches && (navigator.hardwareConcurrency || 4) >= 6;
-  const VIDEO_W = VIDEO_HQ ? 1600 : 1280;
-  const VIDEO_H = VIDEO_HQ ? 900 : 720;
+  const VIDEO_W = 1280;
+  const VIDEO_H = 720;
   const CAR_PAD = 28;
   const VP_X = 0.486;
   const VP_Y = 0.342;
@@ -83,39 +81,161 @@
     'night-driving': {
       id: 'night-driving',
       label: 'Night Driving',
-      src: 'assets/img/simulator/scene-night-driving.jpg?v=2.0',
-      videoSrc: 'assets/video/simulator-night-driving.mp4?v=2.0',
+      src: 'assets/img/simulator/scene-night-driving.jpg?v=5.0',
+      videoSrc: 'assets/video/simulator-night-driving.mp4?v=5.0',
       isNight: true,
       swayAmp: 0.008,
       zoomBase: 1.022,
-      // Region builder for offscreen depth masks: Mid (dashboard + nav) & Near (lower rim/console)
+      // 3-plane optical depth masks calibrated to the 1080p deep-focus MEDIQ POV night-driving video:
+      //   DIST (unmasked)  = 100% razor-sharp windshield road, MEDIQ 2026 sedan, flanking cars, trees, signs & mirrors
+      //   MID  (masks.mid) = dashboard brow, recessed digital speedometer (55 / 1.6), right GPS nav display & A-pillar
+      //   NEAR (masks.near) = arched matte-black steering wheel rim, engraved MEDIQ center hub, spokes & 9-and-3 hands
       buildMasks(midCtx, nearCtx, w, h) {
-        // Intermediate: Instrument cluster ('58', RPM, 'D'), steering wheel top arc, right nav display
+        // --- INTERMEDIATE PLANE (Dashboard, recessed digital gauges 55 / 1.6, right GPS display, interior A-pillar) ---
         midCtx.clearRect(0, 0, w, h);
-        const midGrad = midCtx.createLinearGradient(0, h * 0.49, 0, h * 0.57);
-        midGrad.addColorStop(0, 'rgba(255,255,255,0)');
-        midGrad.addColorStop(1, 'rgba(255,255,255,1)');
-        midCtx.fillStyle = midGrad;
-        midCtx.fillRect(0, h * 0.49, w, h * 0.51);
+        midCtx.save();
+        midCtx.filter = 'blur(6px)';
+        midCtx.fillStyle = '#ffffff';
 
-        // Near: Lower steering grip, foreground hands & console controls (y > 0.78)
+        // Full interior cabin below the clean dashboard brow & left window sill (leaves side mirror crisp at distance)
+        midCtx.beginPath();
+        midCtx.moveTo(0, h * 0.735);
+        midCtx.lineTo(w * 0.130, h * 0.722);
+        midCtx.lineTo(w * 0.288, h * 0.562);
+        midCtx.lineTo(w * 0.405, h * 0.554);
+        midCtx.lineTo(w * 0.600, h * 0.542);
+        midCtx.lineTo(w * 1.000, h * 0.556);
+        midCtx.lineTo(w * 1.000, h * 1.000);
+        midCtx.lineTo(0, h * 1.000);
+        midCtx.closePath();
+        midCtx.fill();
+
+        // Interior left A-pillar (leaves left side window & side-mirror glass 100% crisp at distance)
+        midCtx.beginPath();
+        midCtx.moveTo(0, 0);
+        midCtx.lineTo(w * 0.285, 0);
+        midCtx.lineTo(w * 0.230, h * 0.130);
+        midCtx.lineTo(w * 0.234, h * 0.260);
+        midCtx.lineTo(w * 0.288, h * 0.568);
+        midCtx.lineTo(w * 0.178, h * 0.640);
+        midCtx.lineTo(w * 0.136, h * 0.350);
+        midCtx.lineTo(w * 0.082, h * 0.155);
+        midCtx.lineTo(0, h * 0.030);
+        midCtx.closePath();
+        midCtx.fill();
+        midCtx.restore();
+
+        // --- NEAR PLANE (Arched steering wheel rim, engraved MEDIQ center hub, spokes & 9-and-3 hands) ---
+        // Leaves the upper speedometer arch (x=0.35..0.65, y=0.59..0.78) OPEN so 55 / 1.6 gauges stay at MID blur!
         nearCtx.clearRect(0, 0, w, h);
-        const nearGrad = nearCtx.createLinearGradient(0, h * 0.76, 0, h * 0.88);
-        nearGrad.addColorStop(0, 'rgba(255,255,255,0)');
-        nearGrad.addColorStop(1, 'rgba(255,255,255,1)');
-        nearCtx.fillStyle = nearGrad;
-        nearCtx.fillRect(0, h * 0.76, w, h * 0.24);
+        nearCtx.save();
+        nearCtx.filter = 'blur(5px)';
+        nearCtx.fillStyle = '#ffffff';
+        nearCtx.strokeStyle = '#ffffff';
+        nearCtx.lineCap = 'round';
+        nearCtx.lineJoin = 'round';
+
+        // 1. Circular matte-black leather steering wheel arch
+        nearCtx.lineWidth = w * 0.036;
+        nearCtx.beginPath();
+        nearCtx.ellipse(w * 0.499, h * 0.902, w * 0.191, h * 0.340, 0, 0, Math.PI * 2);
+        nearCtx.stroke();
+
+        // 2. Center MEDIQ engraved airbag hub pad
+        nearCtx.beginPath();
+        nearCtx.ellipse(w * 0.499, h * 0.928, w * 0.100, h * 0.148, 0, 0, Math.PI * 2);
+        nearCtx.fill();
+
+        // 3. Left & right horizontal control spokes
+        nearCtx.beginPath();
+        nearCtx.moveTo(w * 0.316, h * 0.838);
+        nearCtx.lineTo(w * 0.422, h * 0.812);
+        nearCtx.lineTo(w * 0.415, h * 0.962);
+        nearCtx.lineTo(w * 0.324, h * 0.952);
+        nearCtx.closePath();
+        nearCtx.fill();
+
+        nearCtx.beginPath();
+        nearCtx.moveTo(w * 0.576, h * 0.812);
+        nearCtx.lineTo(w * 0.682, h * 0.838);
+        nearCtx.lineTo(w * 0.674, h * 0.952);
+        nearCtx.lineTo(w * 0.583, h * 0.962);
+        nearCtx.closePath();
+        nearCtx.fill();
+
+        // 4. Left gripping hand, thumb & foreground wrist
+        nearCtx.beginPath();
+        nearCtx.moveTo(w * 0.228, h * 1.000);
+        nearCtx.lineTo(w * 0.240, h * 0.865);
+        nearCtx.lineTo(w * 0.272, h * 0.785);
+        nearCtx.lineTo(w * 0.302, h * 0.758);
+        nearCtx.lineTo(w * 0.356, h * 0.802);
+        nearCtx.lineTo(w * 0.348, h * 0.875);
+        nearCtx.lineTo(w * 0.326, h * 1.000);
+        nearCtx.closePath();
+        nearCtx.fill();
+
+        // 5. Right gripping hand, thumb & foreground wrist
+        nearCtx.beginPath();
+        nearCtx.moveTo(w * 0.672, h * 1.000);
+        nearCtx.lineTo(w * 0.650, h * 0.875);
+        nearCtx.lineTo(w * 0.640, h * 0.802);
+        nearCtx.lineTo(w * 0.694, h * 0.758);
+        nearCtx.lineTo(w * 0.728, h * 0.785);
+        nearCtx.lineTo(w * 0.754, h * 0.865);
+        nearCtx.lineTo(w * 0.764, h * 1.000);
+        nearCtx.closePath();
+        nearCtx.fill();
+
+        nearCtx.restore();
+
+        // --- TRIFOCAL UPPER DASHBOARD DECK MASK (Only the flat shelf behind the steering wheel, above gauges & GPS) ---
+        // Keeps the steering wheel arch, 55 / 1.6 gauges, right GPS display, and hands 100% CLEAR while softening
+        // only the intermediate-to-distance dashboard deck right behind the top of the wheel.
+        if (arguments.length >= 5 && arguments[4]) {
+          const dashCtx = arguments[4];
+          dashCtx.clearRect(0, 0, w, h);
+          dashCtx.save();
+          dashCtx.filter = 'blur(5px)';
+          dashCtx.fillStyle = '#ffffff';
+          dashCtx.beginPath();
+          dashCtx.moveTo(w * 0.255, h * 0.562);
+          dashCtx.lineTo(w * 0.405, h * 0.554);
+          dashCtx.lineTo(w * 0.600, h * 0.542);
+          dashCtx.lineTo(w * 1.000, h * 0.556);
+          dashCtx.lineTo(w * 1.000, h * 0.680);
+          dashCtx.lineTo(w * 0.640, h * 0.665);
+          dashCtx.lineTo(w * 0.365, h * 0.665);
+          dashCtx.lineTo(w * 0.235, h * 0.685);
+          dashCtx.closePath();
+          dashCtx.fill();
+
+          // Punch out the foreground steering wheel arch so the wheel rim stays 100% crisp in front of the blurred dash shelf
+          dashCtx.globalCompositeOperation = 'destination-out';
+          dashCtx.strokeStyle = '#ffffff';
+          dashCtx.lineWidth = w * 0.036;
+          dashCtx.beginPath();
+          dashCtx.ellipse(w * 0.499, h * 0.902, w * 0.191, h * 0.340, 0, 0, Math.PI * 2);
+          dashCtx.stroke();
+          dashCtx.restore();
+        }
       },
-      // Highway lamp corridors & taillight anchors aligned to Makati City Night Driving loop
+      // Highway lamp corridors & 3-lane sedan taillight anchors aligned to 1080p Frame 0 fallback
       lights: [
-        { x: 0.352, y: 0.168, size: 0.88, kind: 'lamp', rgb: '255,214,150' },
-        { x: 0.398, y: 0.285, size: 0.62, kind: 'lamp', rgb: '255,214,150' },
-        { x: 0.622, y: 0.172, size: 0.88, kind: 'lamp', rgb: '255,214,150' },
-        { x: 0.580, y: 0.285, size: 0.62, kind: 'lamp', rgb: '255,214,150' },
-        { x: 0.484, y: 0.456, size: 0.76, kind: 'taillight', rgb: '255,62,72' },
-        { x: 0.515, y: 0.456, size: 0.76, kind: 'taillight', rgb: '255,62,72' },
-        { x: 0.571, y: 0.456, size: 0.74, kind: 'taillight', rgb: '255,62,72' },
-        { x: 0.604, y: 0.456, size: 0.74, kind: 'taillight', rgb: '255,62,72' }
+        { x: 0.420, y: 0.100, size: 0.90, kind: 'lamp', rgb: '255,222,166' },
+        { x: 0.448, y: 0.150, size: 0.74, kind: 'lamp', rgb: '255,222,166' },
+        { x: 0.462, y: 0.180, size: 0.60, kind: 'lamp', rgb: '255,220,162' },
+        { x: 0.618, y: 0.100, size: 0.90, kind: 'lamp', rgb: '255,222,166' },
+        { x: 0.595, y: 0.150, size: 0.74, kind: 'lamp', rgb: '255,222,166' },
+        { x: 0.580, y: 0.180, size: 0.60, kind: 'lamp', rgb: '255,220,162' },
+        { x: 0.664, y: 0.228, size: 0.52, kind: 'lamp', rgb: '120,255,200' },
+        { x: 0.690, y: 0.228, size: 0.52, kind: 'lamp', rgb: '120,255,200' },
+        { x: 0.332, y: 0.365, size: 0.70, kind: 'taillight', rgb: '255,62,68' },
+        { x: 0.388, y: 0.365, size: 0.70, kind: 'taillight', rgb: '255,62,68' },
+        { x: 0.468, y: 0.405, size: 0.86, kind: 'taillight', rgb: '255,58,64' },
+        { x: 0.578, y: 0.405, size: 0.86, kind: 'taillight', rgb: '255,58,64' },
+        { x: 0.673, y: 0.365, size: 0.76, kind: 'taillight', rgb: '255,62,68' },
+        { x: 0.737, y: 0.365, size: 0.76, kind: 'taillight', rgb: '255,62,68' }
       ]
     },
 
@@ -123,7 +243,7 @@
       id: 'reading-desk',
       label: 'Reading & Digital Desk',
       src: 'assets/img/simulator/scene-reading-desk.jpg?v=2.0',
-      videoSrc: 'assets/video/simulator-reading-desk.mp4?v=1.0',
+      videoSrc: 'assets/video/simulator-reading-desk.mp4?v=2.0',
       isNight: false,
       swayAmp: 0.005,
       zoomBase: 1.015,
@@ -178,8 +298,8 @@
       id: 'daytime-outdoors',
       label: 'Daytime Outdoors',
       src: 'assets/img/simulator/scene-daytime-outdoors.jpg?v=2.0',
-      videoSrc: 'assets/video/simulator-daytime-outdoors.mp4?v=2.0',
-      videoLoop: [0.4, 4.9],
+      videoSrc: 'assets/video/simulator-daytime-outdoors.mp4?v=3.0',
+      // clip is pre-trimmed to the 4.5 s where the map is in hand (loops natively)
       isNight: false,
       swayAmp: 0.006,
       zoomBase: 1.016,
@@ -362,7 +482,8 @@
       rangeTag: 'Increased Range of Focus',
       category: 'Non-Diffractive EDoF • 1.5 D Extended Range',
       contactValue: 'RayOne EMV — Enhanced Monovision IOL',
-      blur: { dist: 0, mid: 0.3, near: 5.8 },
+      blur: { dist: 0, mid: 1.25, near: 5.0 },
+      dashShelfBlur: 2.6,
       contrast: 1.02,
       saturate: 1.02,
       haloType: 'edof-low',
@@ -377,13 +498,15 @@
       rangeTag: 'Full Range of Focus',
       category: 'Diffractive Trifocal • 16-Ring Splitting',
       contactValue: 'RayOne Trifocal / Trifocal Toric IOL',
-      blur: { dist: 0.2, mid: 0.25, near: 0.3 },
-      contrast: 0.96,
-      saturate: 0.98,
+      blur: { dist: 0.05, mid: 0.06, near: 0.06 },
+      dashShelfBlur: 4.2,
+      contrast: 0.89,
+      saturate: 0.86,
+      contrastVeil: 0.105,
       haloType: 'diffractive-rings',
-      haloLabel: 'Concentric Rings (Diffractive photic effect)',
-      scores: { dist: 'Clear', mid: 'Clear', near: 'Sharp', night: 'Ring Halos' },
-      summary: 'A full range of focus diffractive IOL offering vision across all distances while introducing characteristic night halo rings around bright lights.'
+      haloLabel: 'Concentric Rings + Slight Contrast Loss (Diffractive)',
+      scores: { dist: 'Clear', mid: 'Clear', near: 'Clear', night: 'Ring Halos' },
+      summary: 'A full range of focus diffractive IOL offering sharp vision at distance, dashboard displays, and near, while introducing characteristic circular night halos and slight light-greyish contrast reduction.'
     },
     galaxy: {
       id: 'galaxy',
@@ -393,13 +516,13 @@
       category: 'Spiral Full-Range IOL • 0% Light Loss',
       contactValue: 'RayOne Galaxy — Spiral Full-Range IOL',
       toricContactValue: 'Galaxy Toric — Spiral Astigmatic IOL',
-      blur: { dist: 0, mid: 0.1, near: 0.2 },
-      contrast: 1.03,
+      blur: { dist: 0, mid: 0, near: 0 },
+      contrast: 1.04,
       saturate: 1.03,
       haloType: 'spiral-minimal',
       haloLabel: 'Minimized (Spiral 0% light loss)',
-      scores: { dist: 'Crisp', mid: 'Seamless', near: 'Clear', night: 'Minimal Halo' },
-      summary: 'AI-designed non-diffractive spiral optic providing continuous full range of focus from distance to near with minimized night halos.'
+      scores: { dist: 'Crisp', mid: 'Seamless', near: 'Crisp', night: 'Minimal Halo' },
+      summary: 'AI-designed non-diffractive spiral optic providing continuous full range of focus from distance to near with deep contrast and minimized night halos.'
     }
   };
 
@@ -449,6 +572,10 @@
   let videoTmpCanvas = null;
   let videoRawCanvas = null;
   let videoBlurCanvas = null;
+  let psfSrcCanvas = null;
+  let psfLampCanvas = null;
+  let psfTailCanvas = null;
+  let psfOutCanvas = null;
   let lastVideoComposeNow = 0;
   let carCacheA = {};
   let carCacheB = {};
@@ -474,7 +601,7 @@
     if (!videoSideB) videoSideB = createOffscreen(VIDEO_W, VIDEO_H);
     if (!videoTmpCanvas) videoTmpCanvas = createOffscreen(VIDEO_W, VIDEO_H);
     if (!videoRawCanvas) videoRawCanvas = createOffscreen(VIDEO_W, VIDEO_H);
-    if (!videoBlurCanvas) videoBlurCanvas = createOffscreen(640, 360);
+    if (!videoBlurCanvas) videoBlurCanvas = createOffscreen(800, 450);
   }
 
   // Baked once (not per frame): steering wheel emblem region
@@ -671,8 +798,15 @@
         if (!maskCache.has(scene.id)) {
           const mid = createOffscreen(CACHE_W, CACHE_H);
           const near = createOffscreen(CACHE_W, CACHE_H);
-          scene.buildMasks(mid.getContext('2d'), near.getContext('2d'), CACHE_W, CACHE_H);
-          maskCache.set(scene.id, { mid, near });
+          const dashShelf = scene.id === 'night-driving' ? createOffscreen(CACHE_W, CACHE_H) : null;
+          scene.buildMasks(
+            mid.getContext('2d'),
+            near.getContext('2d'),
+            CACHE_W,
+            CACHE_H,
+            dashShelf ? dashShelf.getContext('2d') : null
+          );
+          maskCache.set(scene.id, { mid, near, dashShelf });
           if (typeof scene.buildHeldMasks === 'function') {
             const hMid = createOffscreen(CACHE_W, CACHE_H);
             const hNear = createOffscreen(CACHE_W, CACHE_H);
@@ -703,9 +837,9 @@
   const DEFOCUS_CURVES = {
     // [defocus D, logMAR]
     monofocal: [[0, 0.04], [0.5, 0.17], [1.0, 0.33], [1.5, 0.47], [2.0, 0.60], [2.5, 0.74], [3.0, 0.88], [4.0, 1.0]],
-    emv:       [[0, 0.04], [0.5, 0.09], [1.0, 0.16], [1.5, 0.26], [2.0, 0.42], [2.5, 0.58], [3.0, 0.74], [4.0, 0.95]],
-    trifocal:  [[0, 0.06], [0.67, 0.22], [1.33, 0.10], [2.0, 0.22], [2.67, 0.11], [3.3, 0.30], [4.0, 0.52]],
-    galaxy:    [[0, 0.06], [1.0, 0.08], [2.0, 0.11], [2.67, 0.14], [3.3, 0.20], [4.0, 0.36]]
+    emv:       [[0, 0.10], [0.5, 0.11], [1.0, 0.13], [1.5, 0.175], [2.0, 0.31], [2.5, 0.46], [3.0, 0.64], [4.0, 0.88]],
+    trifocal:  [[0, 0.05], [0.67, 0.16], [1.33, 0.06], [1.5, 0.06], [2.0, 0.15], [2.5, 0.06], [2.67, 0.065], [3.3, 0.24], [4.0, 0.46]],
+    galaxy:    [[0, 0.04], [1.0, 0.045], [1.5, 0.05], [2.0, 0.055], [2.5, 0.055], [3.3, 0.14], [4.0, 0.30]]
   };
 
   function interpCurve(curve, x) {
@@ -805,8 +939,10 @@
       label: displayLabel,
       shortName,
       blur: modeled ? modeled.blur : { ...lens.blur },
+      dashShelfBlur: lens.dashShelfBlur || 0,
       astigmatism: 0,
       haze: 0,
+      contrastVeil: lens.contrastVeil || 0,
       sepia: 0,
       saturate: lens.saturate,
       contrast: lens.contrast,
@@ -835,7 +971,13 @@
     // Optical blur is authored for a 1280 px wide frame; scale it for larger (HQ) frames so the look stays identical
     const wsc = w / 1280;
     blurPx *= wsc;
-    const useHalfBlur = (blurPx >= 1.4 || astigAmt > 0.05) && w >= 1000 && videoBlurCanvas;
+    if (blurPx <= 0.35 && astigAmt <= 0.05 && sepia === 0 && Math.abs(contrast - 1) <= 0.04 && Math.abs(saturate - 1) <= 0.04) {
+      targetCtx.filter = 'none';
+      targetCtx.globalAlpha = 1;
+      targetCtx.drawImage(img, 0, 0, w, h);
+      return;
+    }
+    const useHalfBlur = (blurPx >= 1.8 || astigAmt > 0.05) && videoBlurCanvas;
     if (useHalfBlur) {
       const bw = videoBlurCanvas.width;
       const bh = videoBlurCanvas.height;
@@ -880,7 +1022,6 @@
       targetCtx.filter = 'none';
       targetCtx.globalAlpha = 1;
       targetCtx.imageSmoothingEnabled = true;
-      targetCtx.imageSmoothingQuality = 'high';
       targetCtx.drawImage(videoBlurCanvas, 0, 0, bw, bh, 0, 0, w, h);
       return;
     }
@@ -963,6 +1104,17 @@
       ctx.drawImage(tmp, 0, 0);
     }
 
+    // 3b. Trifocal upper dashboard deck softening (flat shelf right behind top of steering wheel only — keeps
+    //     steering wheel rim, MEDIQ hub, 55 / 1.6 gauges, GPS screen & hands 100% crisp and clear!)
+    if (profile.dashShelfBlur > 0.35 && masks.dashShelf) {
+      buildMaskedPlane(
+        tmpCtx, masks.dashShelf, img, w, h,
+        profile.dashShelfBlur, profile.astigmatism,
+        profile.contrast, profile.saturate, profile.sepia
+      );
+      ctx.drawImage(tmp, 0, 0);
+    }
+
     // 4. Cataract forward-scatter (Stiles–Holladay veiling glare): bright regions bleed light over the whole field,
     //    plus a warm brunescent tint. Implemented as a large-radius bloom of the frame itself (screen blend).
     if (profile.haze > 0.01) {
@@ -991,9 +1143,175 @@
       ctx.restore();
     }
 
+    // 4b. Diffractive light-splitting contrast reduction (Trifocal cool-neutral light-greyish veil):
+    //     Lifts deep blacks across cabin, dashboard & night sky without blurring sharp details.
+    if (profile.contrastVeil > 0.005) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = `rgba(176, 184, 194, ${(profile.contrastVeil * 0.88).toFixed(3)})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(196, 202, 210, ${(profile.contrastVeil * 0.36).toFixed(3)})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    // 4c. Pixel-locked 2D Optical Ring PSF Convolution for Night Driving (Trifocal prominent rings & Galaxy slight minimal halo):
+    //     Convolves every blazing overhead lamp bulb & all 6 crimson-red sedan taillights directly from the
+    //     exact current video frame — 100% fixed to every light source (0ms lag, zero jumping, zero flickering!).
+    if (scene.id === 'night-driving') {
+      const psfMode = (profile.haloType === 'diffractive-rings' || profile.haloType === 'diffractive-astig')
+        ? 'trifocal'
+        : (profile.haloType === 'spiral-minimal' ? 'galaxy' : null);
+      if (psfMode) {
+        const haloLayer = renderNightOpticalHalos(img, psfMode);
+        if (haloLayer) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(haloLayer, 0, 0, haloLayer.width, haloLayer.height, 0, 0, w, h);
+          ctx.restore();
+        }
+      }
+    }
+
     if (clipRect && clipRect.w > 0) {
       ctx.restore();
     }
+  }
+
+  function renderNightOpticalHalos(srcImg, mode) {
+    const PW = 320;
+    const PH = 180;
+    if (!psfSrcCanvas) {
+      psfSrcCanvas = createOffscreen(PW, PH);
+      psfLampCanvas = createOffscreen(PW, PH);
+      psfTailCanvas = createOffscreen(PW, PH);
+      psfOutCanvas = createOffscreen(PW, PH);
+    }
+    const sCtx = psfSrcCanvas.getContext('2d', { willReadFrequently: true });
+    sCtx.drawImage(srcImg, 0, 0, PW, PH);
+    const scanH = Math.ceil(PH * 0.45);
+    let srcData;
+    try { srcData = sCtx.getImageData(0, 0, PW, scanH).data; } catch (e) { return null; }
+
+    const lCtx = psfLampCanvas.getContext('2d');
+    const tCtx = psfTailCanvas.getContext('2d');
+    const lampImg = lCtx.createImageData(PW, PH);
+    const tailImg = tCtx.createImageData(PW, PH);
+    const ld = lampImg.data;
+    const td = tailImg.data;
+
+    const lampMaxY = Math.floor(PH * 0.27);
+    const tailMinY = Math.floor(PH * 0.34);
+    const tailMaxY = Math.floor(PH * 0.44);
+    const xMin = Math.floor(PW * 0.25);
+    const xMax = Math.floor(PW * 0.78);
+
+    // 1. Overhead streetlamp bulbs & green highway signals (smooth continuous ramp + sky contrast filter)
+    for (let y = 5; y < lampMaxY; y += 1) {
+      const persp = 0.56 + 0.44 * Math.max(0, 1 - y / lampMaxY);
+      for (let x = xMin; x < xMax; x += 1) {
+        const idx = (y * PW + x) * 4;
+        const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        const isGreen = g >= 200 && (g - r) >= 48 && b >= 115;
+        const tw = (r >= 224 && g >= 188 && luma >= 214) ? Math.min(1, (luma - 210) / 40) : 0;
+        const tg = isGreen ? Math.min(1, (g - 196) / 55) : 0;
+        if (tw <= 0 && tg <= 0) continue;
+
+        let alpha = 0;
+        if (tw > 0) {
+          const jL = (y * PW + (x - 5)) * 4;
+          const jR = (y * PW + (x + 5)) * 4;
+          const jU = ((y - 5) * PW + x) * 4;
+          const jD = ((y + 5) * PW + x) * 4;
+          const bg = (
+            (0.299 * srcData[jL] + 0.587 * srcData[jL + 1] + 0.114 * srcData[jL + 2]) +
+            (0.299 * srcData[jR] + 0.587 * srcData[jR + 1] + 0.114 * srcData[jR + 2]) +
+            (0.299 * srcData[jU] + 0.587 * srcData[jU + 1] + 0.114 * srcData[jU + 2]) +
+            (0.299 * srcData[jD] + 0.587 * srcData[jD + 1] + 0.114 * srcData[jD + 2])
+          ) * 0.25;
+          const cw = Math.min(1, Math.max(0, (luma - bg - 44) / 56));
+          alpha = tw * cw * persp;
+        }
+        if (tg > alpha) {
+          ld[idx] = 125;
+          ld[idx + 1] = 255;
+          ld[idx + 2] = 210;
+          ld[idx + 3] = Math.round(tg * 0.85 * 255);
+        } else if (alpha > 0.02) {
+          ld[idx] = 248;
+          ld[idx + 1] = 242;
+          ld[idx + 2] = 224;
+          ld[idx + 3] = Math.round(alpha * 255);
+        }
+      }
+    }
+
+    // 2. All 6 crimson/burgundy sedan taillights across ALL 3 cars (pureRed rejects orange asphalt & white paint,
+    //    while catching both blazing crimson LEDs AND darker burgundy/white-core housings on silver & white cars!)
+    for (let y = tailMinY; y < tailMaxY; y += 1) {
+      for (let x = xMin; x < xMax; x += 1) {
+        const idx = (y * PW + x) * 4;
+        const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
+        if (r < 105) continue;
+        // Subtract yellow/orange component (g - b) so warm orange asphalt = 0 while true red/burgundy taillights peak!
+        const pureRed = (r - g) - Math.max(0, g - b) * 1.15;
+        if (pureRed <= 24) continue;
+        const t = Math.min(1, (pureRed - 24) / 44);
+        td[idx] = 255;
+        td[idx + 1] = 62;
+        td[idx + 2] = 50;
+        td[idx + 3] = Math.round(Math.pow(t, 0.85) * 255);
+      }
+    }
+
+    lCtx.putImageData(lampImg, 0, 0);
+    tCtx.putImageData(tailImg, 0, 0);
+
+    // 3. True 2D Optical Ring PSF Convolution (24 circular ring taps -> exact pixel-locked halos with 0 drift!)
+    const oCtx = psfOutCanvas.getContext('2d');
+    oCtx.globalCompositeOperation = 'source-over';
+    oCtx.globalAlpha = 1;
+    oCtx.filter = 'none';
+    oCtx.clearRect(0, 0, PW, PH);
+    oCtx.globalCompositeOperation = 'lighter';
+
+    const isGalaxy = mode === 'galaxy';
+    const TAPS = 24;
+
+    // Streetlamps: Trifocal = wide clearly visible circular diffraction ring; Galaxy = tight subtle minimal spiral halo
+    oCtx.filter = isGalaxy ? 'blur(2.4px)' : 'blur(3.2px)';
+    oCtx.globalAlpha = isGalaxy ? 0.22 : 0.34;
+    oCtx.drawImage(psfLampCanvas, 0, 0);
+
+    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.85px)';
+    oCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
+    const R_LAMP = isGalaxy ? 4.4 : 7.6;
+    for (let k = 0; k < TAPS; k += 1) {
+      const a = (k / TAPS) * Math.PI * 2;
+      oCtx.drawImage(psfLampCanvas, Math.cos(a) * R_LAMP, Math.sin(a) * R_LAMP);
+    }
+
+    // Crimson taillights: Trifocal = pronounced red circular halo ring; Galaxy = tight gentle slight crimson halo
+    oCtx.filter = isGalaxy ? 'blur(2.4px)' : 'blur(3.2px)';
+    oCtx.globalAlpha = isGalaxy ? 0.22 : 0.32;
+    oCtx.drawImage(psfTailCanvas, 0, 0);
+
+    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.8px)';
+    oCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
+    const R_TAIL = isGalaxy ? 4.2 : 7.2;
+    for (let k = 0; k < TAPS; k += 1) {
+      const a = (k / TAPS) * Math.PI * 2;
+      oCtx.drawImage(psfTailCanvas, Math.cos(a) * R_TAIL, Math.sin(a) * R_TAIL);
+    }
+
+    oCtx.filter = 'none';
+    oCtx.globalAlpha = 1;
+    oCtx.globalCompositeOperation = 'source-over';
+    return psfOutCanvas;
   }
 
   function filterOpticalSprite(img, profile, blurPx) {
@@ -1316,7 +1634,7 @@
   // -------------------------------------------------------------------------
   // 6. REAL-TIME PHOTIC PHENOMENA & HALO RENDERER (60fps additive lighting)
   // -------------------------------------------------------------------------
-  function drawPhoticEffects(ctx, scene, profile, w, h, motionX, motionY, zoom, timeSec, extraLights, lightsOverride) {
+  function drawPhoticEffects(ctx, scene, profile, drawX, drawY, drawW, drawH, timeSec, extraLights, lightsOverride) {
     const type = profile.haloType;
     if (!type || type === 'none') return;
     const baseLights = lightsOverride || scene.lights || [];
@@ -1325,7 +1643,8 @@
       : baseLights;
     if (!allLights.length) return;
 
-    const pulse = state.motionEnabled ? (0.94 + 0.06 * Math.sin(timeSec * 2.1)) : 1.0;
+    // Keep optical halos completely steady & fixed to light sources (zero artificial pulsing/wobble)
+    const pulse = 1.0;
 
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
@@ -1334,11 +1653,11 @@
       const L = allLights[i];
       const lAlpha = L.alpha !== undefined ? L.alpha : 1.0;
       if (lAlpha <= 0.02) continue;
-      // Align point light strictly with subtle camera pan/zoom transform
-      const cx = (w * 0.5) + ((L.x - 0.5) * w * zoom) + motionX;
-      const cy = (h * 0.5) + ((L.y - 0.5) * h * zoom) + motionY;
+      // Align point light strictly to the aspect-preserved full-page frame rect
+      const cx = drawX + L.x * drawW;
+      const cy = drawY + L.y * drawH;
       // Larger scotopic pupil at night widens photic phenomena; small daytime pupil narrows them
-      const baseR = Math.max(24, w * 0.048 * L.size * (scene.isNight ? 1.18 : 0.92));
+      const baseR = Math.max(24, drawW * 0.048 * L.size * (scene.isNight ? 1.18 : 0.92));
       const pAlpha = pulse * lAlpha;
 
       if (type === 'cataract-veil' || type === 'cataract-astigmatism') {
@@ -1384,64 +1703,48 @@
         ctx.restore();
       }
 
-      if ((type === 'diffractive-rings' || type === 'diffractive-astig') && L.kind !== 'glint') {
-        // 100% Natural Photorealistic Optical Halos (zero stroked lines/circles)
-        const haloR = Math.max(22, w * 0.044 * L.size) * pulse;
+      if ((type === 'diffractive-rings' || type === 'diffractive-astig') && L.kind !== 'glint' && scene.id !== 'night-driving') {
+        // Authentic Rayner-style Trifocal diffractive halos: compact delicate circular halo discs centered strictly on each light
+        const isTail = L.kind === 'taillight';
+        const haloR = Math.max(12, w * (isTail ? 0.032 : 0.026) * L.size) * pulse;
+        const ringRgb = isTail ? '255,66,54' : '244,238,220';
+        const coreRgb = isTail ? '255,214,192' : '255,252,242';
 
-        // Pass 1: Smooth multi-stop diffused halo wave around the point light
+        // Pass 1: Translucent circular halo orb + crisp delicate outer diffraction ring
         const hg = ctx.createRadialGradient(cx, cy, 0, cx, cy, haloR);
-        hg.addColorStop(0.00, `rgba(255, 255, 255, ${(0.36 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.18, `rgba(${L.rgb}, ${(0.22 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.30, `rgba(${L.rgb}, ${(0.04 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.42, `rgba(${L.rgb}, ${(0.22 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.54, `rgba(${L.rgb}, ${(0.05 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.68, `rgba(${L.rgb}, ${(0.13 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(0.86, `rgba(${L.rgb}, ${(0.04 * pAlpha).toFixed(3)})`);
-        hg.addColorStop(1.00, `rgba(${L.rgb}, 0)`);
+        hg.addColorStop(0.00, `rgba(${coreRgb}, ${(isTail ? 0.48 : 0.44) * pAlpha})`);
+        hg.addColorStop(0.18, `rgba(${ringRgb}, ${(isTail ? 0.36 : 0.22) * pAlpha})`);
+        hg.addColorStop(0.42, `rgba(${ringRgb}, ${(isTail ? 0.18 : 0.11) * pAlpha})`);
+        hg.addColorStop(0.62, `rgba(${ringRgb}, ${(isTail ? 0.12 : 0.08) * pAlpha})`);
+        hg.addColorStop(0.76, `rgba(${ringRgb}, ${(isTail ? 0.30 : 0.24) * pAlpha})`);
+        hg.addColorStop(0.86, `rgba(${ringRgb}, ${(isTail ? 0.36 : 0.28) * pAlpha})`);
+        hg.addColorStop(0.94, `rgba(${ringRgb}, ${(isTail ? 0.10 : 0.07) * pAlpha})`);
+        hg.addColorStop(1.00, `rgba(${ringRgb}, 0)`);
         ctx.fillStyle = hg;
         ctx.beginPath();
         ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Pass 2: Subtle warm/cool chromatic dispersion band inside outer optical fringe
-        const cg = ctx.createRadialGradient(cx, cy, haloR * 0.36, cx, cy, haloR * 0.84);
-        cg.addColorStop(0.00, 'rgba(255, 210, 160, 0)');
-        cg.addColorStop(0.42, `rgba(255, 200, 145, ${(0.07 * pAlpha).toFixed(3)})`);
-        cg.addColorStop(0.75, `rgba(${L.rgb}, ${(0.06 * pAlpha).toFixed(3)})`);
-        cg.addColorStop(1.00, `rgba(${L.rgb}, 0)`);
+        // Pass 2: Subtle ambient diffractive glow skirt
+        const cg = ctx.createRadialGradient(cx, cy, haloR * 0.28, cx, cy, haloR * 1.22);
+        cg.addColorStop(0.00, `rgba(${ringRgb}, ${(isTail ? 0.13 : 0.08) * pAlpha})`);
+        cg.addColorStop(0.55, `rgba(${ringRgb}, ${(isTail ? 0.08 : 0.05) * pAlpha})`);
+        cg.addColorStop(1.00, `rgba(${ringRgb}, 0)`);
         ctx.fillStyle = cg;
         ctx.beginPath();
-        ctx.arc(cx, cy, haloR * 0.84, 0, Math.PI * 2);
+        ctx.arc(cx, cy, haloR * 1.22, 0, Math.PI * 2);
         ctx.fill();
-
-        // Pass 3: Soft feathered organic flare wisps (gradient ellipses, no hard lines)
-        const wispAngles = [0.18, 0.85, 1.52, 2.28, 2.82];
-        const wispAlphas = [0.11, 0.08, 0.10, 0.085, 0.105];
-        for (let k = 0; k < wispAngles.length; k += 1) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(wispAngles[k]);
-          ctx.scale(1.0, 0.06);
-          const wg = ctx.createRadialGradient(0, 0, 0, 0, 0, haloR * 0.92);
-          wg.addColorStop(0.00, `rgba(${L.rgb}, ${(wispAlphas[k] * pAlpha).toFixed(3)})`);
-          wg.addColorStop(0.55, `rgba(${L.rgb}, ${(wispAlphas[k] * 0.35 * pAlpha).toFixed(3)})`);
-          wg.addColorStop(1.00, `rgba(${L.rgb}, 0)`);
-          ctx.fillStyle = wg;
-          ctx.beginPath();
-          ctx.arc(0, 0, haloR * 0.92, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
       } else if (type === 'edof-low' && L.kind !== 'glint') {
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 0.65);
-        g.addColorStop(0, `rgba(${L.rgb}, ${(0.22 * pAlpha).toFixed(3)})`);
-        g.addColorStop(0.55, `rgba(${L.rgb}, ${(0.07 * pAlpha).toFixed(3)})`);
+        // Non-diffractive RayOne EMV: monofocal-grade night comfort with ultra-clean minimal sheen
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 0.44);
+        g.addColorStop(0, `rgba(${L.rgb}, ${(0.16 * pAlpha).toFixed(3)})`);
+        g.addColorStop(0.55, `rgba(${L.rgb}, ${(0.05 * pAlpha).toFixed(3)})`);
         g.addColorStop(1, `rgba(${L.rgb}, 0)`);
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(cx, cy, baseR * 0.65, 0, Math.PI * 2);
+        ctx.arc(cx, cy, baseR * 0.44, 0, Math.PI * 2);
         ctx.fill();
-      } else if (type === 'spiral-minimal' && L.kind !== 'glint') {
+      } else if (type === 'spiral-minimal' && L.kind !== 'glint' && scene.id !== 'night-driving') {
         // Ultra-clean pinpoint micro-sheen (zero diffractive rings, preserved night contrast)
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 0.42);
         g.addColorStop(0, `rgba(${L.rgb}, ${(0.18 * pAlpha).toFixed(3)})`);
@@ -1501,9 +1804,9 @@
 
   // Finds real bright light sources in the live video frame so halos track the video (not the old still plate)
   function detectVideoLights(frame) {
-    const GW = 96;
-    const GH = 54;
-    if (!lightScanCanvas) {
+    const GW = 160;
+    const GH = 90;
+    if (!lightScanCanvas || lightScanCanvas.width !== GW || lightScanCanvas.height !== GH) {
       lightScanCanvas = document.createElement('canvas');
       lightScanCanvas.width = GW;
       lightScanCanvas.height = GH;
@@ -1512,17 +1815,22 @@
     sctx.drawImage(frame, 0, 0, GW, GH);
     let data;
     try { data = sctx.getImageData(0, 0, GW, GH).data; } catch (e) { return []; }
-    const cands = [];
-    for (let y = 1; y < GH * 0.78; y += 1) {
-      for (let x = 1; x < GW - 1; x += 1) {
+    const lampCands = [];
+    const tailCands = [];
+    const lampMaxY = Math.floor(GH * 0.26);
+    const tailScanMinY = Math.floor(GH * 0.355);
+    const tailMaxY = Math.floor(GH * 0.435);
+
+    // Zone 1: Overhead highway streetlamp bulbs & green signals — strict blazing-bulb core + sub-pixel centroid lock!
+    for (let y = 3; y < lampMaxY; y += 1) {
+      for (let x = Math.floor(GW * 0.28); x < Math.floor(GW * 0.77); x += 1) {
         const i = (y * GW + x) * 4;
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
+        const r = data[i], g = data[i + 1], b = data[i + 2];
         const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-        const mx = Math.max(r, g, b);
-        if (luma < 205 && !(mx > 235 && r > 200 && g < 110)) continue;
-        // local maximum within 3x3
+        const isWarmBulb = luma >= 218 && r >= 230 && g >= 195;
+        const isGreenSignal = g >= 205 && (g - r) >= 50 && b >= 120;
+        if (!isWarmBulb && !isGreenSignal) continue;
+        // Strict local 3x3 maximum
         let isMax = true;
         for (let dy = -1; dy <= 1 && isMax; dy += 1) {
           for (let dx = -1; dx <= 1; dx += 1) {
@@ -1533,37 +1841,119 @@
           }
         }
         if (!isMax) continue;
-        cands.push({ x, y, luma, r, g, b });
+        // Ring contrast check (radius 3): only point-light bulbs against dark sky pass (rejects poles & road signs)
+        let ringSum = 0;
+        const offsets = [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2]];
+        for (let o = 0; o < offsets.length; o += 1) {
+          const j = ((y + offsets[o][1]) * GW + (x + offsets[o][0])) * 4;
+          ringSum += 0.299 * data[j] + 0.587 * data[j + 1] + 0.114 * data[j + 2];
+        }
+        const ringAvg = ringSum / offsets.length;
+        if ((luma - ringAvg) < 55 && !isGreenSignal) continue;
+        // Sub-pixel intensity-weighted centroid inside 5x5 core -> zero grid snapping or drift!
+        let sw = 0, sx = 0, sy = 0;
+        for (let dy = -2; dy <= 2; dy += 1) {
+          for (let dx = -2; dx <= 2; dx += 1) {
+            const j = ((y + dy) * GW + (x + dx)) * 4;
+            const l2 = 0.299 * data[j] + 0.587 * data[j + 1] + 0.114 * data[j + 2];
+            const wt = Math.max(0, l2 - 175);
+            if (wt > 0) {
+              const w2 = wt * wt;
+              sw += w2;
+              sx += (x + dx + 0.5) * w2;
+              sy += (y + dy + 0.5) * w2;
+            }
+          }
+        }
+        const cx = sw > 0 ? (sx / sw) : (x + 0.5);
+        const cy = sw > 0 ? (sy / sw) : (y + 0.5);
+        const score = isGreenSignal ? Math.max(luma, g * 1.05) : (luma + (luma - ringAvg) * 0.45);
+        lampCands.push({ x: cx, y: cy, gx: x, gy: y, luma: score, r, g, b, isRedTail: false, isGreenSignal });
       }
     }
-    cands.sort((a, b) => b.luma - a.luma);
-    const out = [];
-    for (let k = 0; k < cands.length && out.length < 14; k += 1) {
-      const c = cands[k];
-      if (out.some((o) => Math.abs(o.gx - c.x) < 4 && Math.abs(o.gy - c.y) < 4)) continue;
-      let cnt = 0;
-      for (let dy = -2; dy <= 2; dy += 1) {
-        for (let dx = -2; dx <= 2; dx += 1) {
-          const xx = c.x + dx;
-          const yy = c.y + dy;
-          if (xx < 0 || yy < 0 || xx >= GW || yy >= GH) continue;
-          const j = (yy * GW + xx) * 4;
-          if (0.299 * data[j] + 0.587 * data[j + 1] + 0.114 * data[j + 2] > 180) cnt += 1;
+
+    // Zone 2: True blazing CRIMSON-RED sedan taillights (y = 0.355..0.435) — rejects warm orange asphalt completely!
+    const redScoreAt = (xx, yy) => {
+      let sumRed = 0;
+      let peakR = 0;
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const j = ((yy + dy) * GW + (xx + dx)) * 4;
+          const rr = data[j], gg = data[j + 1];
+          if (rr > peakR) peakR = rr;
+          sumRed += Math.max(0, rr - gg * 1.35);
         }
       }
-      const m = Math.max(c.r, c.g, c.b, 1);
-      const rgb = `${Math.round(c.r / m * 255)},${Math.round(c.g / m * 255)},${Math.round(c.b / m * 255)}`;
-      const red = c.r > 200 && c.g < 120;
-      out.push({
-        gx: c.x,
-        gy: c.y,
-        x: (c.x + 0.5) / GW,
-        y: (c.y + 0.5) / GH,
-        size: Math.min(1.0, 0.42 + cnt / 25 * 0.7),
-        kind: red ? 'taillight' : 'lamp',
-        rgb
-      });
+      const avgRed = sumRed / 9;
+      return peakR >= 195 && avgRed >= 48 ? (avgRed * 1.8 + peakR * 0.40) : 0;
+    };
+    for (let y = tailScanMinY; y < tailMaxY; y += 1) {
+      for (let x = Math.floor(GW * 0.28); x < Math.floor(GW * 0.77); x += 1) {
+        const s = redScoreAt(x, y);
+        if (s <= 0) continue;
+        let isMax = true;
+        for (let dy = -1; dy <= 1 && isMax; dy += 1) {
+          for (let dx = -1; dx <= 1; dx += 1) {
+            if (!dx && !dy) continue;
+            if (redScoreAt(x + dx, y + dy) > s) { isMax = false; break; }
+          }
+        }
+        if (!isMax) continue;
+        // Sub-pixel crimson-red centroid inside 5x5 around the LED bar -> dead-centered on taillight!
+        let sw = 0, sx = 0, sy = 0;
+        for (let dy = -2; dy <= 2; dy += 1) {
+          for (let dx = -2; dx <= 2; dx += 1) {
+            const j = ((y + dy) * GW + (x + dx)) * 4;
+            const rr = data[j], gg = data[j + 1];
+            const rd = Math.max(0, rr - gg * 1.35);
+            if (rd > 28) {
+              const w2 = rd * rd;
+              sw += w2;
+              sx += (x + dx + 0.5) * w2;
+              sy += (y + dy + 0.5) * w2;
+            }
+          }
+        }
+        const cx = sw > 0 ? (sx / sw) : (x + 0.5);
+        const cy = sw > 0 ? (sy / sw) : (y + 0.5);
+        const i = (y * GW + x) * 4;
+        tailCands.push({ x: cx, y: cy, gx: x, gy: y, luma: s, r: data[i], g: data[i + 1], b: data[i + 2], isRedTail: true });
+      }
     }
+
+    tailCands.sort((a, b) => b.luma - a.luma);
+    lampCands.sort((a, b) => b.luma - a.luma);
+    const out = [];
+    const pushCluster = (list, cap, minDist) => {
+      let added = 0;
+      for (let k = 0; k < list.length && added < cap; k += 1) {
+        const c = list[k];
+        if (out.some((o) => Math.hypot(o.gx - c.x, o.gy - c.y) < minDist)) continue;
+        const m = Math.max(c.r, c.g, c.b, 1);
+        const rgb = c.isRedTail
+          ? '255,54,60'
+          : (c.isGreenSignal
+            ? '120,255,205'
+            : `${Math.round(c.r / m * 255)},${Math.round(c.g / m * 255)},${Math.round(c.b / m * 255)}`);
+        // Perspective depth scaling: upper closer streetlamps & lower closer sedan taillights scale naturally
+        const ny = c.y / GH;
+        const lampScale = Math.max(0.38, Math.min(0.95, 1.06 - ny * 2.65));
+        const tailScale = Math.max(0.60, Math.min(0.96, 0.56 + (ny - 0.355) * 5.0));
+        out.push({
+          gx: c.x,
+          gy: c.y,
+          x: c.x / GW,
+          y: ny,
+          size: c.isRedTail ? tailScale : lampScale,
+          kind: c.isRedTail ? 'taillight' : 'lamp',
+          rgb
+        });
+        added += 1;
+      }
+    };
+    // Track all 6 red sedan taillights + clean receding overhead streetlamp bulbs (0ms lag, sub-pixel locked!)
+    pushCluster(tailCands, 6, 4.8);
+    pushCluster(lampCands, 14, 4.0);
     return out;
   }
   function syncOffscreenCaches(now) {
@@ -1576,7 +1966,13 @@
     const vid = scene.videoSrc ? loadSceneVideo(scene) : null;
     const useVideo = Boolean(vid && vid.readyState >= 2 && vid.videoWidth > 0);
     // Never flash the old still plate while the live video is still buffering
-    if (vid && !useVideo && !vid.__failed) return { loading: true };
+    if (vid && !useVideo && !vid.__failed) {
+      let pct = 0;
+      try {
+        if (vid.duration > 0 && vid.buffered.length) pct = Math.min(99, Math.round((vid.buffered.end(vid.buffered.length - 1) / vid.duration) * 100));
+      } catch (e) { pct = 0; }
+      return { loading: true, pct };
+    }
     if (useVideo && scene.videoLoop) {
       const loopA = scene.videoLoop[0];
       const loopB = scene.videoLoop[1];
@@ -1589,7 +1985,7 @@
 
     if (useVideo) {
       const sigChanged = keySigA !== sigA || (state.compare && keySigB !== sigB);
-      const interval = Math.max(42, Math.min(125, videoComposeEma * 1.5));
+      const interval = Math.max(28, Math.min(85, videoComposeEma * 1.3));
       const vt = vid.currentTime;
       const newVideoFrame = vt !== lastVideoTime;
       const dueForFrame = !lastVideoComposeNow || (state.motionEnabled && newVideoFrame && (now - lastVideoComposeNow) >= interval);
@@ -1597,7 +1993,8 @@
         const t0 = performance.now();
         const rawFrame = stampVideoSourceFrame(scene, vid);
         lastVideoTime = vt;
-        if (scene.id === 'night-driving' && (!lastLightScan || (t0 - lastLightScan) > 110)) {
+        // Run sub-pixel light detection on EVERY composited video frame (0ms lag — halos stay welded to moving lamps & taillights!)
+        if (scene.id === 'night-driving') {
           videoLights = detectVideoLights(rawFrame);
           lastLightScan = t0;
         }
@@ -1678,7 +2075,7 @@
       lctx.font = `500 ${Math.max(12, Math.round(canvas.height * 0.032))}px "Instrument Sans", "Inter", system-ui, sans-serif`;
       lctx.textAlign = 'center';
       lctx.textBaseline = 'middle';
-      lctx.fillText('Loading live driving video…', canvas.width / 2, canvas.height / 2);
+      lctx.fillText(frameSrc.pct > 0 ? `Loading live video… ${frameSrc.pct}%` : 'Loading live video…', canvas.width / 2, canvas.height / 2);
     } else if (canvas && frameSrc) {
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
@@ -1715,7 +2112,7 @@
       if (scene.id === 'reading-desk' && !frameSrc.isVideo) {
         drawDeskPhoneAnimation(ctx, deskCacheA, profA, drawX, drawY, drawW, drawH, timeSec);
       }
-      drawPhoticEffects(ctx, scene, profA, w, h, motionX, motionY, zoom, timeSec, dynLightsA, frameSrc.isVideo ? (frameSrc.lights || []) : null);
+      drawPhoticEffects(ctx, scene, profA, drawX, drawY, drawW, drawH, timeSec, dynLightsA, frameSrc.isVideo ? (frameSrc.lights || []) : null);
       ctx.restore();
 
       // Right Comparison Frame
@@ -1732,7 +2129,7 @@
         if (scene.id === 'reading-desk' && !frameSrc.isVideo) {
           drawDeskPhoneAnimation(ctx, deskCacheB, profB, drawX, drawY, drawW, drawH, timeSec);
         }
-        drawPhoticEffects(ctx, scene, profB, w, h, motionX, motionY, zoom, timeSec, dynLightsB, frameSrc.isVideo ? (frameSrc.lights || []) : null);
+        drawPhoticEffects(ctx, scene, profB, drawX, drawY, drawW, drawH, timeSec, dynLightsB, frameSrc.isVideo ? (frameSrc.lights || []) : null);
         ctx.restore();
       }
     }
@@ -2094,6 +2491,20 @@
 
     window.addEventListener('resize', () => {
       if (state.open) updateBadgeUI();
+    });
+
+    // Prewarm default night-driving video on hover/touch of simulator trigger buttons
+    let prewarmedDefault = false;
+    const prewarmDefaultSimVideo = () => {
+      if (prewarmedDefault) return;
+      prewarmedDefault = true;
+      if (SCENES['night-driving'] && SCENES['night-driving'].videoSrc) {
+        loadSceneVideo(SCENES['night-driving']);
+      }
+    };
+    document.querySelectorAll('[data-sim-lens], [onclick*="openMediqVisionSimulator"]').forEach((btn) => {
+      btn.addEventListener('pointerenter', prewarmDefaultSimVideo, { passive: true, once: true });
+      btn.addEventListener('touchstart', prewarmDefaultSimVideo, { passive: true, once: true });
     });
   }
 

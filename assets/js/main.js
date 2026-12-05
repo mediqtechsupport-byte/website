@@ -453,15 +453,15 @@
       title: 'RayOne Galaxy & Galaxy Toric',
       category: 'Non-Diffractive Full Range',
       badge: "World's First Spiral IOL",
-      model: 'RAO605G · RAO615X · UK CA & CE Certified',
+      model: 'RAO605G · RAO615X · CE Certified',
       image: 'assets/rayner/galaxy.webp',
       modelType: 'galaxy',
-      desc: 'Proprietary AI optical design replaces concentric diffractive rings with a continuous non-diffractive spiral surface. Transmits 100% of incident light directly to the retina with 0% light loss, delivering seamless full-range vision from 33cm to infinity with virtually zero dysphotopsia.',
+      desc: 'Continuous non-diffractive spiral optic transmitting 100% of available light with 0% loss of transmitted light. Engineered to deliver a smooth, continuous full range of vision with minimised dysphotopsia.',
       specs: [
-        { label: 'Optic Design', val: 'Continuous Spiral' },
-        { label: 'Light Efficiency', val: '100% Transmitted (0% Loss)' },
-        { label: 'Delivery Platform', val: 'Lock & Roll 1.65 mm' },
-        { label: 'Dysphotopsia', val: '0.0% Photic Rings' }
+        { label: 'Optic Design', val: 'Non-Diffractive Spiral' },
+        { label: 'Light Transmission', val: '0% Loss of Transmitted Light' },
+        { label: 'Delivery Platform', val: 'Lock & Roll 1.65 mm (~2.2 mm Incision)' },
+        { label: 'Dysphotopsia', val: 'Minimised Dysphotopsia' }
       ],
       actions: {
         simLens: 'galaxy',
@@ -475,15 +475,15 @@
       title: 'RayOne EMV & EMV Toric',
       category: 'Enhanced Monovision (EDOF)',
       badge: 'Controlled Spherical Aberration',
-      model: 'RAO200E · RAO210T · FDA Registered',
+      model: 'RAO200E · RAO210T · CE Certified',
       image: 'assets/rayner/emv.webp',
       modelType: 'emv',
-      desc: 'Developed in partnership with Prof. Graham Barrett. Induces +0.20 µm of controlled positive spherical aberration to complement natural corneal profile. Smoothly extends depth of focus up to 1.5 D in the dominant eye and up to 2.25 D in a 1.0 D blended offset, preserving 100% monofocal contrast.',
+      desc: 'Co-developed with Prof. Graham Barrett. Utilizes controlled positive spherical aberration to smoothly extend depth of focus up to 1.5 D (monocular) with monofocal-level contrast sensitivity and minimised dysphotopsia.',
       specs: [
         { label: 'Optic Design', val: 'Barrett Aberration Profile' },
-        { label: 'Focal Depth', val: 'Up to 2.25 D Blended' },
+        { label: 'Focal Depth', val: 'Up to 1.5 D Range of Vision' },
         { label: 'Delivery Platform', val: 'Lock & Roll Preloaded' },
-        { label: 'Toric Stability', val: '1.83° Mean Rotation' }
+        { label: 'Toric Stability', val: 'Closed-Loop AVH Platform' }
       ],
       actions: {
         simLens: 'emv',
@@ -497,16 +497,16 @@
       num: '03 / 05',
       title: 'RayOne Trifocal & Trifocal Toric',
       category: 'Diffractive Micro-Incision',
-      badge: 'Patented 16-Ring Design',
-      model: 'RAO600T · RAO610T · Micro-Incision',
+      badge: 'Patented 16-Step Design',
+      model: 'RAO603F · RAO613T · CE Certified',
       image: 'assets/rayner/trifocal.jpg',
       modelType: 'trifocal',
-      desc: 'Reduces traditional 30+ diffractive rings to only 16 concentric steps, reducing light scatter and visual photic phenomena by over 40%. Efficiently splits light (50% distance, 20% intermediate at 66 cm, 30% near at 37 cm) through sub-2.0mm micro-incisions.',
+      desc: 'Patented 16-step diffractive profile transmits 89% of available light to the retina with only 11% light loss (split 52% distance, 22% intermediate at +1.75 D, and 26% near at +3.50 D) through a 1.65 mm nozzle.',
       specs: [
-        { label: 'Optic Design', val: '16-Step Diffractive Profile' },
-        { label: 'Light Split', val: '50% Dist / 20% Int / 30% Near' },
-        { label: 'Delivery Platform', val: 'Sub-2.0 mm Micro-Incision' },
-        { label: 'Near Point', val: '37.5 cm Natural Reading' }
+        { label: 'Optic Design', val: '16-Step Diffractive (89% Light)' },
+        { label: 'Light Split', val: '52% Dist / 22% Int / 26% Near' },
+        { label: 'Delivery Platform', val: '1.65 mm Nozzle (~2.2 mm Incision)' },
+        { label: 'Near Addition', val: '+3.50 D Near · +1.75 D Int' }
       ],
       actions: {
         simLens: 'trifocal',
@@ -519,16 +519,16 @@
       num: '04 / 05',
       title: 'RayOne Aspheric & Hydrophobic Monofocal',
       category: 'Standard of Care Monofocal',
-      badge: 'Zero Glistenings · Pure Rayacryl',
-      model: 'RAO100A · RAO100H · Ultra-Pure',
+      badge: 'Aberration-Neutral · Preloaded',
+      model: 'RAO600C · RAO800C · Preloaded',
       image: 'assets/rayner/toric-carton-injector.png',
       modelType: 'galaxy',
-      desc: 'Manufactured with proprietary Rayacryl copolymer boasting ultra-high biocompatibility and Abbe number of 56. Demonstrates zero glistenings over longitudinal clinical surveillance, delivering pristine contrast sensitivity in low-light and mesopic conditions.',
+      desc: 'Aberration-neutral monofocal IOL platform available in glistening-free Rayacryl hydrophilic acrylic (Abbe number 56) and hydrophobic acrylic, delivered preloaded via the Lock & Roll 1.65 mm nozzle.',
       specs: [
-        { label: 'Material', val: 'Rayacryl Ultra-Pure Copolymer' },
-        { label: 'Abbe Number', val: '56 (Lowest Chromatic Blur)' },
+        { label: 'Material', val: 'Hydrophilic (Rayacryl) & Hydrophobic' },
+        { label: 'Abbe Number', val: '56 (Low Chromatic Aberration)' },
         { label: 'Delivery Platform', val: 'Lock & Roll Preloaded' },
-        { label: 'Incision Size', val: '1.65 mm to 1.80 mm' }
+        { label: 'Incision Size', val: '1.65 mm Nozzle (~2.2 mm Incision)' }
       ],
       actions: {
         simLens: 'monofocal',
@@ -541,16 +541,16 @@
       num: '05 / 05',
       title: 'AEON Ophthalmic Solutions',
       category: 'Preservative-Free Ocular Surface',
-      badge: 'Preservative-Free · Cross-Linked HA',
+      badge: 'Preservative-Free · Phosphate-Free',
       model: 'AEON Protect · Protect Plus · Repair',
       image: 'assets/rayner/aeon.jpg',
       modelType: 'aeon',
-      desc: 'Premium preservative-free eye drop formulations engineered specifically for cataract and refractive surgery preparation and post-operative recovery. Utilizes advanced high molecular weight Sodium Hyaluronate (HA) with PEG 400 to accelerate epithelial healing and tear film stabilization.',
+      desc: 'Phosphate-free and preservative-free eye drop formulations engineered for dry eye management and pre- and post-operative ocular surface recovery (0.3% NaHA, Cross-Linked 0.3% NaHA, Vitamins A & E, and NaCl 5%).',
       specs: [
-        { label: 'Formulation', val: '0.30% HA + PEG 400 & Vitamins' },
-        { label: 'Preservative', val: '100% Preservative-Free' },
-        { label: 'Packaging', val: 'Pure Flow Multi-Dose Bottle' },
-        { label: 'Clinical Phase', val: 'Pre- & Post-Operative Corneal' }
+        { label: 'Formulation', val: '0.3% NaHA / Cross-Linked HA / Vit A & E' },
+        { label: 'Preservative', val: 'Phosphate & Preservative Free on Eye' },
+        { label: 'Packaging', val: '10 mL Multi-Dose Bottle' },
+        { label: 'Clinical Phase', val: 'Pre- & Post-Operative Care' }
       ],
       actions: {
         inquiryTopic: 'AEON Preservative-Free Drops',
@@ -564,23 +564,23 @@
     galaxy: {
       image: 'assets/rayner/galaxy.webp',
       badge: "World's First Spiral IOL",
-      pill1: "100% Light Transmission",
-      pill2: "0.0% Photic Dysphotopsia",
-      captionLeft: "RayOne Galaxy · AI-Designed Spiral Intraocular Lens",
+      pill1: "0% Loss of Transmitted Light",
+      pill2: "Minimised Dysphotopsia",
+      captionLeft: "RayOne Galaxy · Spiral Full-Range Intraocular Lens",
       captionRight: "Worthing, UK Engineered · MediQ Pharma"
     },
     emv: {
       image: 'assets/rayner/emv.webp',
       badge: "Barrett Aberration Profile",
-      pill1: "+1.5D Extended Depth of Focus",
-      pill2: "Natural Binocular Fusion",
+      pill1: "Up to 1.5 D Extended Range",
+      pill2: "Natural Binocular Transition",
       captionLeft: "RayOne EMV & EMV Toric · Enhanced Monovision",
       captionRight: "Co-developed with Prof. Graham Barrett"
     },
     toric: {
       image: 'assets/rayner/toric-carton-injector.png',
-      badge: "Sub-2.2mm Lock & Roll",
-      pill1: "1.83° Capsular Rotational Stability",
+      badge: "1.65 mm Nozzle · Lock & Roll",
+      pill1: "Closed-Loop AVH Stability",
       pill2: "Anti-Vaulting Haptics (AVH™)",
       captionLeft: "RayOne Toric & Lock & Roll Preloaded Injector",
       captionRight: "Single-Handed Delivery · Worthing, UK"
@@ -588,10 +588,10 @@
     aeon: {
       image: 'assets/rayner/aeon.jpg',
       badge: "Preservative-Free Ocular Care",
-      pill1: "Cross-Linked CMC Formula",
-      pill2: "Zero Corneal Toxicity · Rapid Healing",
-      captionLeft: "AEON Surgical Tear Protection Drops",
-      captionRight: "Optimized Pre & Post Cataract Biometry"
+      pill1: "0.3% NaHA & Cross-Linked HA",
+      pill2: "Phosphate-Free Multi-Dose 10 mL",
+      captionLeft: "AEON Ophthalmic Tear Protection Drops",
+      captionRight: "Before & After Eye Surgery Support"
     }
   };
 
@@ -1347,7 +1347,7 @@
     };
     // Option C (Formspree endpoint, e.g. 'https://formspree.io/f/your_form_id'):
     const FORMSPREE_URL = '';
-    const topicButtons = Array.from(quoteForm.querySelectorAll('[data-contact-topic]'));
+    const topicButtons = Array.from(document.querySelectorAll('#contact-topic-pills [data-contact-topic]'));
     const subjectHiddenInput = quoteForm.querySelector('#inq-subject');
 
     const cfmModal = document.getElementById('contact-confirmation-modal');
@@ -1386,16 +1386,69 @@
     const activateTopicPill = (btn) => {
       if (!btn) return;
       const val = btn.getAttribute('data-contact-topic') || '';
+      const mode = btn.getAttribute('data-contact-mode') || (val.toLowerCase().includes('partner') ? 'partnership' : 'order');
       if (subjectHiddenInput) subjectHiddenInput.value = val;
+      quoteForm.setAttribute('data-contact-mode', mode);
       topicButtons.forEach((b) => {
         const isSel = b === btn;
         b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
         b.classList.toggle('is-active', isSel);
       });
+
+      const isPartner = mode === 'partnership';
+      const setLabel = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      const setPh = (id, ph) => { const el = document.getElementById(id); if (el) el.placeholder = ph; };
+      setLabel('inq-clinic-label', isPartner ? 'Organization' : 'Hospital or clinic');
+      setPh('inq-clinic', isPartner ? 'Company or practice name' : 'Eye Center or Hospital');
+      setLabel('inq-name-label', isPartner ? 'Your name' : "Doctor's full name");
+      setPh('inq-name', isPartner ? 'Full name' : 'Dr. Juan Dela Cruz');
+      setPh('inq-email', isPartner ? 'you@company.com' : 'doctor@clinic.ph');
+      setLabel('inq-message-label', isPartner ? 'How would you like to work together? (optional)' : 'Special instructions (optional)');
+      setPh('inq-message', isPartner ? 'Distribution, training, referrals' : 'Delivery date, packaging, anything else');
+      setLabel('cnt-submit-label', isPartner ? 'Send partnership inquiry' : 'Send order request');
     };
+
+    const syncRequestSummary = () => {
+      const summaryEl = document.getElementById('inq-summary-value');
+      if (!summaryEl || !productSelect) return;
+      const opt = productSelect.options[productSelect.selectedIndex];
+      summaryEl.textContent = (opt ? opt.textContent : productSelect.value) || 'Other product (describe below)';
+    };
+
+    const syncRequiredCounter = () => {
+      const progressEl = document.getElementById('inq-progress-text');
+      if (!progressEl) return;
+      const requiredIds = ['inq-name', 'inq-clinic', 'inq-email'];
+      const filled = requiredIds.reduce((n, id) => {
+        const v = quoteForm.querySelector('#' + id)?.value.trim();
+        return n + (v ? 1 : 0);
+      }, 0);
+      progressEl.textContent = `${filled} of 3 required details added`;
+    };
+
+    if (productSelect) {
+      productSelect.addEventListener('change', syncRequestSummary);
+      syncRequestSummary();
+    }
+    ['inq-name', 'inq-clinic', 'inq-email'].forEach((id) => {
+      const el = quoteForm.querySelector('#' + id);
+      if (el) el.addEventListener('input', syncRequiredCounter);
+    });
+    syncRequiredCounter();
 
     topicButtons.forEach((btn) => {
       btn.addEventListener('click', () => activateTopicPill(btn));
+    });
+
+    // Ensure external [data-select-inquiry] buttons switch cleanly between Product order and Partnership tabs
+    document.querySelectorAll('[data-select-inquiry]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = (btn.getAttribute('data-select-inquiry') || '').toLowerCase();
+        const targetTopic = val.includes('partner') ? 'Partnership' : 'IOL portfolio';
+        const matchBtn = topicButtons.find((b) => b.getAttribute('data-contact-topic') === targetTopic) || topicButtons[0];
+        if (matchBtn) activateTopicPill(matchBtn);
+        syncRequestSummary();
+      });
     });
 
     const setFeedbackWithMailto = (text, colorClass, mailtoHref, linkLabel) => {
@@ -1466,6 +1519,8 @@
         selectedInquiryTopic = '';
         if (topicButtons.length > 0) activateTopicPill(topicButtons[0]);
         if (productSelect) productSelect.dispatchEvent(new Event('change'));
+        syncRequestSummary();
+        syncRequiredCounter();
       };
 
       // In live user browsers online:
@@ -5068,8 +5123,23 @@ void main() {
     timeScale: 0.750 // Calm, tranquil fluid undulation
   };
 
-  const gl = wavesShaderCanvas.getContext('webgl', { antialias: false });
-  if (gl) {
+  let gl = null;
+  let glChecked = false;
+  let targetX = 0, targetY = 0, targetPresence = 0;
+  let mouseX = 0, mouseY = 0, cursorPresence = 0;
+  let bounds = wavesShaderCanvas.getBoundingClientRect();
+  let lastNow = null;
+  const start = performance.now();
+  let isVisible = false;
+  let rafId = 0;
+  let uni = null;
+
+  function ensureGlInitialized() {
+    if (glChecked) return !!gl;
+    glChecked = true;
+    gl = wavesShaderCanvas.getContext('webgl', { antialias: false });
+    if (!gl) return false;
+
     const compile = (type, src) => {
       const s = gl.createShader(type);
       gl.shaderSource(s, src);
@@ -5093,7 +5163,7 @@ void main() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const uni = {
+    uni = {
       colors: gl.getUniformLocation(program, 'u_colors'),
       scene: gl.getUniformLocation(program, 'u_scene'),
       shape: gl.getUniformLocation(program, 'u_shape'),
@@ -5110,112 +5180,120 @@ void main() {
     gl.uniform4f(uni.finish, UNIFORMS.hue, UNIFORMS.vignette, UNIFORMS.blur, UNIFORMS.grain);
     gl.uniform4f(uni.transform, UNIFORMS.seed, UNIFORMS.rotate, UNIFORMS.drift, UNIFORMS.oklab);
     gl.uniform4f(uni.cursor, 0, UNIFORMS.cursorEffect, UNIFORMS.cursorStrength, UNIFORMS.cursorRadius);
+    gl.viewport(0, 0, wavesShaderCanvas.width, wavesShaderCanvas.height);
+    return true;
+  }
 
-    let targetX = 0, targetY = 0, targetPresence = 0;
-    let mouseX = 0, mouseY = 0, cursorPresence = 0;
-    let bounds = wavesShaderCanvas.getBoundingClientRect();
-    let lastNow = null;
-    const start = performance.now();
-    let isVisible = false;
-    let rafId = 0;
-
-    const resizeShaderCanvas = () => {
-      bounds = wavesShaderCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1);
-      const measuredW = bounds.width > 10 ? bounds.width : window.innerWidth;
-      const measuredH = bounds.height > 10 ? bounds.height : window.innerHeight;
-      const rawW = Math.max(1, Math.round(measuredW * dpr));
-      const rawH = Math.max(1, Math.round(measuredH * dpr));
-      const pixelScale = Math.min(1, Math.sqrt(520000 / Math.max(1, rawW * rawH)));
-      const width = Math.max(1, Math.round(rawW * pixelScale));
-      const height = Math.max(1, Math.round(rawH * pixelScale));
-      if (wavesShaderCanvas.width !== width || wavesShaderCanvas.height !== height) {
-        wavesShaderCanvas.width = width;
-        wavesShaderCanvas.height = height;
-        gl.viewport(0, 0, width, height);
-      }
-    };
-    resizeShaderCanvas();
-    wavesShaderCanvas._resizeWaves = resizeShaderCanvas;
-    window.addEventListener('resize', resizeShaderCanvas, { passive: true });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!isVisible || bounds.width === 0 || bounds.height === 0) return;
-      const inside = e.clientX >= bounds.left && e.clientX <= bounds.right && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
-      if (!inside) {
-        targetPresence = 0;
-        return;
-      }
-      targetX = ((e.clientX - bounds.left) / bounds.width) * 2 - 1;
-      targetY = -(((e.clientY - bounds.top) / bounds.height) * 2 - 1);
-      targetPresence = 1;
-    }, { passive: true });
-
-    const isProductsWaves = canvasId === 'products-waves-shader-canvas';
-    const prodSecEl = isProductsWaves ? document.getElementById('products') : null;
-    let isDocVisible = !document.hidden;
-    let isCoveredBySpiral = !!(prodSecEl && prodSecEl.classList.contains('at-spiral-active'));
-
-    const shouldRenderSilk = () => isVisible && isDocVisible && !isCoveredBySpiral;
-    const syncSilkLoop = () => {
-      if (shouldRenderSilk()) {
-        bounds = wavesShaderCanvas.getBoundingClientRect();
-        if (!rafId) rafId = requestAnimationFrame(renderSilkShader);
-      } else {
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-        lastNow = null;
-      }
-    };
-
-    const renderSilkShader = (now) => {
-      rafId = 0;
-      if (!shouldRenderSilk()) { lastNow = null; return; }
-      if (window.__mediqFastJumping) {
-        rafId = requestAnimationFrame(renderSilkShader);
-        return;
-      }
-      const dt = lastNow === null ? 0.016 : Math.min((now - lastNow) / 1000, 0.1);
-      lastNow = now;
-      const follow = 1 - Math.exp(-20 * dt);
-      mouseX += (targetX - mouseX) * follow;
-      mouseY += (targetY - mouseY) * follow;
-      cursorPresence += (targetPresence - cursorPresence) * follow;
-      gl.uniform4f(uni.scene, wavesShaderCanvas.width, wavesShaderCanvas.height, ((now - start) / 1000) * UNIFORMS.timeScale, UNIFORMS.colorCount);
-      gl.uniform4f(uni.space, UNIFORMS.offsetX, UNIFORMS.offsetY, mouseX, mouseY);
-      gl.uniform4f(uni.cursor, UNIFORMS.cursorEnabled ? cursorPresence : 0, UNIFORMS.cursorEffect, UNIFORMS.cursorStrength, UNIFORMS.cursorRadius);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (shouldRenderSilk()) rafId = requestAnimationFrame(renderSilkShader);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { isVisible = en.isIntersecting; });
-        syncSilkLoop();
-      }, { rootMargin: '160px 0px', threshold: 0.01 });
-      io.observe(wavesShaderCanvas.parentElement || wavesShaderCanvas);
-    } else {
-      isVisible = true;
-      syncSilkLoop();
+  const resizeShaderCanvas = () => {
+    bounds = wavesShaderCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1);
+    const measuredW = bounds.width > 10 ? bounds.width : window.innerWidth;
+    const measuredH = bounds.height > 10 ? bounds.height : window.innerHeight;
+    const rawW = Math.max(1, Math.round(measuredW * dpr));
+    const rawH = Math.max(1, Math.round(measuredH * dpr));
+    const pixelScale = Math.min(1, Math.sqrt(520000 / Math.max(1, rawW * rawH)));
+    const width = Math.max(1, Math.round(rawW * pixelScale));
+    const height = Math.max(1, Math.round(rawH * pixelScale));
+    if (wavesShaderCanvas.width !== width || wavesShaderCanvas.height !== height) {
+      wavesShaderCanvas.width = width;
+      wavesShaderCanvas.height = height;
+      if (gl) gl.viewport(0, 0, width, height);
     }
+  };
+  resizeShaderCanvas();
+  wavesShaderCanvas._resizeWaves = resizeShaderCanvas;
+  window.addEventListener('resize', resizeShaderCanvas, { passive: true });
 
-    document.addEventListener('visibilitychange', () => {
-      isDocVisible = !document.hidden;
-      syncSilkLoop();
-    });
+  window.addEventListener('pointermove', (e) => {
+    if (!isVisible || bounds.width === 0 || bounds.height === 0) return;
+    const inside = e.clientX >= bounds.left && e.clientX <= bounds.right && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
+    if (!inside) {
+      targetPresence = 0;
+      return;
+    }
+    targetX = ((e.clientX - bounds.left) / bounds.width) * 2 - 1;
+    targetY = -(((e.clientY - bounds.top) / bounds.height) * 2 - 1);
+    targetPresence = 1;
+  }, { passive: true });
 
-    if (prodSecEl) {
-      const syncSpiral = () => {
-        isCoveredBySpiral = prodSecEl.classList.contains('at-spiral-active');
-        syncSilkLoop();
-      };
-      window.addEventListener('mediq:products-stage-change', syncSpiral);
-      if (typeof MutationObserver !== 'undefined') {
-        const mo = new MutationObserver(syncSpiral);
-        mo.observe(prodSecEl, { attributes: true, attributeFilter: ['class'] });
+  const isProductsWaves = canvasId === 'products-waves-shader-canvas';
+  const prodSecEl = isProductsWaves ? document.getElementById('products') : null;
+  let isDocVisible = !document.hidden;
+  let isCoveredBySpiral = !!(prodSecEl && prodSecEl.classList.contains('at-spiral-active'));
+  let isSimOpen = document.documentElement.classList.contains('mq-sim-open');
+
+  const shouldRenderSilk = () => isVisible && isDocVisible && !isCoveredBySpiral && !isSimOpen && !window.__mediqSplashActive;
+  const syncSilkLoop = () => {
+    if (shouldRenderSilk()) {
+      if (!ensureGlInitialized()) return;
+      resizeShaderCanvas();
+      bounds = wavesShaderCanvas.getBoundingClientRect();
+      if (!rafId) rafId = requestAnimationFrame(renderSilkShader);
+    } else {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
       }
+      lastNow = null;
+    }
+  };
+
+  const renderSilkShader = (now) => {
+    rafId = 0;
+    if (!shouldRenderSilk() || !gl || !uni) { lastNow = null; return; }
+    if (window.__mediqFastJumping) {
+      rafId = requestAnimationFrame(renderSilkShader);
+      return;
+    }
+    const dt = lastNow === null ? 0.016 : Math.min((now - lastNow) / 1000, 0.1);
+    lastNow = now;
+    const follow = 1 - Math.exp(-20 * dt);
+    mouseX += (targetX - mouseX) * follow;
+    mouseY += (targetY - mouseY) * follow;
+    cursorPresence += (targetPresence - cursorPresence) * follow;
+    gl.uniform4f(uni.scene, wavesShaderCanvas.width, wavesShaderCanvas.height, ((now - start) / 1000) * UNIFORMS.timeScale, UNIFORMS.colorCount);
+    gl.uniform4f(uni.space, UNIFORMS.offsetX, UNIFORMS.offsetY, mouseX, mouseY);
+    gl.uniform4f(uni.cursor, UNIFORMS.cursorEnabled ? cursorPresence : 0, UNIFORMS.cursorEffect, UNIFORMS.cursorStrength, UNIFORMS.cursorRadius);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (shouldRenderSilk()) rafId = requestAnimationFrame(renderSilkShader);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { isVisible = en.isIntersecting; });
+      syncSilkLoop();
+    }, { rootMargin: '160px 0px', threshold: 0.01 });
+    io.observe(wavesShaderCanvas.parentElement || wavesShaderCanvas);
+  } else {
+    isVisible = true;
+    syncSilkLoop();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    isDocVisible = !document.hidden;
+    syncSilkLoop();
+  });
+  window.addEventListener('mediq:splash-complete', syncSilkLoop);
+  if (typeof MutationObserver !== 'undefined') {
+    const simMo = new MutationObserver(() => {
+      const nextSim = document.documentElement.classList.contains('mq-sim-open');
+      if (nextSim !== isSimOpen) {
+        isSimOpen = nextSim;
+        syncSilkLoop();
+      }
+    });
+    simMo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  if (prodSecEl) {
+    const syncSpiral = () => {
+      isCoveredBySpiral = prodSecEl.classList.contains('at-spiral-active');
+      syncSilkLoop();
+    };
+    window.addEventListener('mediq:products-stage-change', syncSpiral);
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(syncSpiral);
+      mo.observe(prodSecEl, { attributes: true, attributeFilter: ['class'] });
     }
   }
 }
@@ -5780,64 +5858,108 @@ function initHeroEyeLifespan() {
   const stageEl = document.getElementById('hero-interactive-stage');
 
   let currentStage = 0;
+  let currentFace = 0;
   let autoTimer = null;
+  let faceTimer = null;
   const INTERVAL = 7200;
+  const FACE_INTERVAL = 4500;
+  const BREATH_SWAP_DELAY = 520;
+  const LEAVE_CLEANUP_MS = 780;
 
-  // Real Google Flow Veo 3.1 Closing-Eye Videos (1:1 aligned head/eyes across Kid, Teen, Adult, Senior)
-  const BLINK_STAGE_VIDEOS = [
-    'assets/video/hero-eye-kid-v6.mp4',
-    'assets/video/hero-eye-teen-v6.mp4',
-    'assets/video/hero-eye-adult-v6.mp4',
-    'assets/video/hero-eye-senior-v6.mp4'
+  // 8-stage Luxury Blinking Portrait Carousel (Teen -> Adult -> Mature -> Senior, alternating Women & Men)
+  const LUXURY_PORTRAIT_CAROUSEL = [
+    { video: 'assets/video/hero-eye-luxury-teen.mp4?v=1.0',       poster: 'assets/img/hero-eye-luxury-teen.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-man-teen.mp4?v=1.0',   poster: 'assets/img/hero-eye-luxury-man-teen.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-adult.mp4?v=1.0',      poster: 'assets/img/hero-eye-luxury-adult.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-man-adult.mp4?v=1.0',  poster: 'assets/img/hero-eye-luxury-man-adult.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-mature.mp4?v=1.0',     poster: 'assets/img/hero-eye-luxury-mature.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-man-mature.mp4?v=1.0', poster: 'assets/img/hero-eye-luxury-man-mature.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-senior.mp4?v=1.0',     poster: 'assets/img/hero-eye-luxury-senior.jpg?v=1.0' },
+    { video: 'assets/video/hero-eye-luxury-man-senior.mp4?v=1.0', poster: 'assets/img/hero-eye-luxury-man-senior.jpg?v=1.0' }
   ];
+
+  // Dynamically expand slide layers inside #hero-eye-lifespan-container from 4 to 8 (zero locked HTML edits)
+  const slideParent = slides[0].parentElement;
+  const allSlides = Array.from(slides);
+  while (allSlides.length < LUXURY_PORTRAIT_CAROUSEL.length && slideParent) {
+    const idx = allSlides.length;
+    const extra = document.createElement('div');
+    extra.className = 'hero-eye-slide absolute inset-0 bg-cover bg-[position:80%_48%] lg:bg-[position:82%_48%] bg-no-repeat opacity-0';
+    extra.setAttribute('data-stage', String(idx));
+    slideParent.appendChild(extra);
+    allSlides.push(extra);
+  }
 
   const reducedMotionBlink = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false };
   let heroBlinkVisible = true;
   let blinkTimers = [];
+  let leaveTimers = [];
 
   function syncHeroVideoFocalPoint() {
-    const pos = window.innerWidth >= 1024 ? '82% 48%' : '80% 48%';
-    slides.forEach((sl) => {
+    const pos = window.innerWidth >= 1024 ? '82% 48%' : '68% 46%';
+    allSlides.forEach((sl) => {
       const vid = sl.querySelector('.hero-eye-video-layer');
       if (vid && vid.style.objectPosition !== pos) {
         vid.style.objectPosition = pos;
       }
+      if (sl.style.backgroundPosition !== pos) {
+        sl.style.backgroundPosition = pos;
+      }
     });
   }
 
-  const blinkSlots = Array.from(slides).map((sl, i) => {
-    const src = BLINK_STAGE_VIDEOS[i];
-    if (!src) return null;
+  const blinkSlots = allSlides.map((sl, i) => {
+    const cfg = LUXURY_PORTRAIT_CAROUSEL[i];
+    if (!cfg) return null;
+    sl.style.backgroundImage = `url('${cfg.poster}')`;
+    sl.classList.remove('is-active', 'is-leaving');
 
     const video = document.createElement('video');
     video.className = 'hero-eye-video-layer absolute inset-0 size-full block pointer-events-none';
     video.style.objectFit = 'cover';
-    video.style.objectPosition = window.innerWidth >= 1024 ? '82% 48%' : '80% 48%';
+    video.style.objectPosition = window.innerWidth >= 1024 ? '82% 48%' : '68% 46%';
     video.style.opacity = '0';
-    video.style.transition = 'opacity 180ms ease';
+    video.style.willChange = 'opacity';
+    video.style.transform = 'translateZ(0)';
+    video.style.backfaceVisibility = 'hidden';
+    video.style.transition = 'opacity 220ms ease';
+    video.defaultMuted = true;
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
+    video.autoplay = false;
     video.preload = 'none';
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
     video.setAttribute('aria-hidden', 'true');
     sl.appendChild(video);
 
-    const slot = { video, src, attached: false, ready: false, pendingCb: null };
+    const slot = { video, src: cfg.video, attached: false, ready: false, pendingCb: null };
     const markReady = () => {
-      if (slot.ready) return;
       slot.ready = true;
       video.style.opacity = '1';
       if (typeof slot.pendingCb === 'function') {
         const cb = slot.pendingCb;
         slot.pendingCb = null;
         cb();
+      } else if (i === currentFace && heroBlinkArmed && heroBlinkVisible && !document.hidden && video.paused) {
+        try { video.currentTime = 0; } catch (_) {}
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     };
 
     video.addEventListener('loadeddata', markReady);
     video.addEventListener('canplay', markReady);
+    video.addEventListener('canplaythrough', markReady);
+    // Keep active playback inside the live blinking window (0s - 4.3s), skipping static 4.5s-6.0s tail
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= 4.35 && !video.paused) {
+        try { video.currentTime = 0; } catch (_) {}
+      }
+    });
     video.addEventListener('error', () => {
       video.style.opacity = '0';
     });
@@ -5854,36 +5976,43 @@ function initHeroEyeLifespan() {
   }
 
   window.addEventListener('resize', syncHeroVideoFocalPoint, { passive: true });
+  syncHeroVideoFocalPoint();
 
   function clearBlinkTimers() {
     blinkTimers.forEach((id) => clearTimeout(id));
     blinkTimers = [];
   }
 
-  function resetBlinkLayers() {
+  function clearLeaveTimers() {
+    leaveTimers.forEach((id) => clearTimeout(id));
+    leaveTimers = [];
+  }
+
+  function pauseAllFaceVideos() {
     clearBlinkTimers();
+    clearLeaveTimers();
     blinkSlots.forEach((slot) => {
       if (!slot) return;
       slot.pendingCb = null;
       slot.video.pause();
-      try { slot.video.currentTime = 0; } catch (_) {}
     });
   }
 
-  function triggerEyeBlink() {
-    const stageAtStart = currentStage;
-    const slot = blinkSlots[stageAtStart];
-    if (!slot || reducedMotionBlink.matches || document.hidden || !heroBlinkVisible) return;
-    ensureBlinkSlotLoaded(stageAtStart);
+  function triggerEyeBlink(faceIdx = currentFace, restartFromZero = false) {
+    const slot = blinkSlots[faceIdx];
+    if (!slot || document.hidden || !heroBlinkVisible) return;
+    ensureBlinkSlotLoaded(faceIdx);
 
     const startPlay = () => {
-      if (currentStage !== stageAtStart || !heroBlinkVisible || document.hidden) return;
+      if (currentFace !== faceIdx || !heroBlinkVisible || document.hidden) return;
+      slot.video.muted = true;
       slot.video.style.opacity = '1';
+      if (restartFromZero || slot.video.currentTime > 3.6) {
+        try { slot.video.currentTime = 0; } catch (_) {}
+      }
       const p = slot.video.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          slot.video.style.opacity = '0';
-        });
+        p.catch(() => {});
       }
     };
 
@@ -5895,32 +6024,134 @@ function initHeroEyeLifespan() {
     startPlay();
   }
 
-  function scheduleStageBlinkTrain(stageIdx) {
-    clearBlinkTimers();
-    if (reducedMotionBlink.matches || currentStage !== stageIdx) return;
-    // Let the slide settle briefly (~120ms) then start continuous seamless Flow clip playback
-    const startId = setTimeout(() => {
-      if (currentStage === stageIdx) triggerEyeBlink();
-    }, 120);
-    // Quietly pre-warm ONLY the next stage so transitions stay instant — but never during the first-load burst:
-    // wait until the current clip has finished downloading, and skip entirely on Data Saver / slow connections.
-    const nextIdx = (stageIdx + 1) % blinkSlots.length;
+  function prewarmUpcomingFace(fromIdx) {
+    const upcoming = (fromIdx + 1) % blinkSlots.length;
     const conn = navigator.connection || {};
     const slowLink = conn.saveData === true || /(^|-)2g$|3g/.test(conn.effectiveType || '');
-    const prewarmId = setTimeout(() => {
-      if (slowLink || !heroBlinkVisible || document.hidden) return;
-      const curSlot = blinkSlots[stageIdx];
-      const curDone = !curSlot || curSlot.video.readyState >= 4 || (curSlot.video.buffered.length && curSlot.video.buffered.end(0) >= (curSlot.video.duration || 0) - 0.5);
-      if (curDone) {
-        ensureBlinkSlotLoaded(nextIdx);
-      } else if (curSlot) {
-        curSlot.video.addEventListener('canplaythrough', () => {
-          if (currentStage === stageIdx && heroBlinkVisible && !document.hidden) ensureBlinkSlotLoaded(nextIdx);
-        }, { once: true });
+    if (slowLink) return;
+    const preId = setTimeout(() => {
+      if (heroBlinkVisible && !document.hidden) {
+        ensureBlinkSlotLoaded(upcoming);
       }
-    }, 4500);
-    blinkTimers.push(startId, prewarmId);
+    }, 900);
+    blinkTimers.push(preId);
   }
+
+  function setFaceSlide(idx, skipVideoStart = false) {
+    const total = blinkSlots.length;
+    const prevFace = currentFace;
+    const nextIdx = (idx + total) % total;
+    currentFace = nextIdx;
+
+    clearBlinkTimers();
+    clearLeaveTimers();
+
+    const beginInhale = () => {
+      if (currentFace !== nextIdx) return;
+
+      allSlides.forEach((sl, i) => {
+        if (i === nextIdx) {
+          sl.classList.remove('is-leaving');
+          sl.classList.add('is-active');
+        } else {
+          sl.classList.remove('is-active', 'is-leaving');
+          const otherSlot = blinkSlots[i];
+          if (otherSlot) {
+            otherSlot.pendingCb = null;
+            otherSlot.video.pause();
+            try { otherSlot.video.currentTime = 0; } catch (_) {}
+          }
+        }
+      });
+
+      if (!skipVideoStart) {
+        triggerEyeBlink(nextIdx, true);
+      }
+      prewarmUpcomingFace(nextIdx);
+    };
+
+    // Initial boot / no transition needed
+    if (skipVideoStart || prevFace === nextIdx) {
+      beginInhale();
+      return;
+    }
+
+    // 1. Pre-load incoming video cleanly paused at t=0 while outgoing portrait exhales into #060f1e velvet shadow
+    const inSlot = blinkSlots[nextIdx];
+    if (inSlot) {
+      ensureBlinkSlotLoaded(nextIdx);
+      inSlot.video.pause();
+      try { inSlot.video.currentTime = 0; } catch (_) {}
+    }
+
+    allSlides.forEach((sl, i) => {
+      if (i === prevFace) {
+        sl.classList.remove('is-active');
+        sl.classList.add('is-leaving');
+        const leaveCleanup = setTimeout(() => {
+          sl.classList.remove('is-leaving');
+          const oldSlot = blinkSlots[i];
+          if (oldSlot && currentFace !== i) {
+            oldSlot.pendingCb = null;
+            oldSlot.video.pause();
+            try { oldSlot.video.currentTime = 0; } catch (_) {}
+          }
+        }, LEAVE_CLEANUP_MS);
+        leaveTimers.push(leaveCleanup);
+      } else if (i !== nextIdx) {
+        sl.classList.remove('is-active', 'is-leaving');
+      }
+    });
+
+    // 2. Once outgoing portrait melts into the dark velvet trough (zero double-eye overlap), start playing incoming video from t=0 and inhale smoothly
+    const swapId = setTimeout(() => {
+      if (currentFace !== nextIdx) return;
+      if (inSlot && (inSlot.ready || inSlot.video.readyState >= 2)) {
+        inSlot.video.muted = true;
+        inSlot.video.style.opacity = '1';
+        try { inSlot.video.currentTime = 0; } catch (_) {}
+        const p = inSlot.video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      beginInhale();
+    }, BREATH_SWAP_DELAY);
+    blinkTimers.push(swapId);
+  }
+
+  // Autoplay unlock safety net: if mobile Safari/Chrome ever deferred initial video.play(), resume on first gesture
+  const unlockHeroBlinkOnGesture = () => {
+    if (heroBlinkArmed && heroBlinkVisible && !document.hidden) {
+      triggerEyeBlink(currentFace);
+    }
+  };
+  window.addEventListener('pointerdown', unlockHeroBlinkOnGesture, { once: true, passive: true });
+  window.addEventListener('touchstart', unlockHeroBlinkOnGesture, { once: true, passive: true });
+
+  function scheduleNextFace() {
+    clearTimeout(faceTimer);
+    faceTimer = null;
+    if (!heroBlinkVisible || document.hidden || !heroBlinkArmed) return;
+    faceTimer = setTimeout(() => {
+      faceTimer = null;
+      if (!heroBlinkVisible || document.hidden || !heroBlinkArmed) return;
+      // Infinite circular loop across all 8 portraits (0 -> 1 -> ... -> 7 -> 0 -> ...)
+      const nextIdx = (currentFace + 1) % blinkSlots.length;
+      setFaceSlide(nextIdx, false);
+      scheduleNextFace();
+    }, FACE_INTERVAL);
+  }
+
+  // Self-healing infinite loop guard: ensures carousel never stops even across scroll/tab edge cases
+  setInterval(() => {
+    if (heroBlinkArmed && heroBlinkVisible && !document.hidden) {
+      if (!faceTimer) scheduleNextFace();
+      if (!autoTimer) scheduleNext();
+      const activeSlot = blinkSlots[currentFace];
+      if (activeSlot && activeSlot.ready && activeSlot.video.paused) {
+        triggerEyeBlink(currentFace, false);
+      }
+    }
+  }, 2500);
 
   let heroBlinkArmed = false;
   const heroSectionEl = document.getElementById('hero');
@@ -5930,10 +6161,13 @@ function initHeroEyeLifespan() {
       heroBlinkVisible = entries.some((en) => en.isIntersecting);
       if (!heroBlinkVisible) {
         clearTimeout(autoTimer);
+        clearTimeout(faceTimer);
         autoTimer = null;
-        resetBlinkLayers();
+        faceTimer = null;
+        pauseAllFaceVideos();
       } else if (!wasVisible && heroBlinkArmed) {
-        scheduleStageBlinkTrain(currentStage);
+        triggerEyeBlink(currentFace);
+        scheduleNextFace();
         scheduleNext();
       }
     }, { rootMargin: '0px', threshold: 0.05 });
@@ -5942,11 +6176,14 @@ function initHeroEyeLifespan() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearTimeout(autoTimer);
+      clearTimeout(faceTimer);
       autoTimer = null;
-      resetBlinkLayers();
-    } else if (heroBlinkVisible && heroBlinkArmed && !autoTimer) {
-      scheduleStageBlinkTrain(currentStage);
-      scheduleNext();
+      faceTimer = null;
+      pauseAllFaceVideos();
+    } else if (heroBlinkVisible && heroBlinkArmed) {
+      triggerEyeBlink(currentFace);
+      if (!faceTimer) scheduleNextFace();
+      if (!autoTimer) scheduleNext();
     }
   });
 
@@ -6008,28 +6245,11 @@ function initHeroEyeLifespan() {
   }
 
   function setStage(idx, animate = true, skipVideoStart = false) {
-    const total = Math.min(slides.length, HERO_CAROUSEL_DATA.length);
+    const total = HERO_CAROUSEL_DATA.length;
     currentStage = (idx + total) % total;
-    resetBlinkLayers();
-
-    slides.forEach((sl, i) => {
-      const isCurrent = (i === currentStage);
-      if (isCurrent) {
-        sl.classList.add('is-active');
-        sl.style.opacity = '1';
-        sl.style.visibility = 'visible';
-        sl.style.zIndex = '2';
-      } else {
-        sl.classList.remove('is-active');
-        sl.style.opacity = '0';
-        sl.style.visibility = 'hidden';
-        sl.style.zIndex = '1';
-      }
-    });
-
     applySlideCopy(HERO_CAROUSEL_DATA[currentStage], animate);
     if (!skipVideoStart) {
-      scheduleStageBlinkTrain(currentStage);
+      triggerEyeBlink(currentFace);
     }
   }
 
@@ -6045,7 +6265,7 @@ function initHeroEyeLifespan() {
     }, INTERVAL);
   }
 
-  // Horizontal drag / swipe support across the hero stage (zero visible UI chrome)
+  // Horizontal drag / swipe support across the hero stage (advances both face carousel and hero copy)
   if (stageEl) {
     let dragStartX = null;
     let dragStartY = null;
@@ -6063,7 +6283,10 @@ function initHeroEyeLifespan() {
       dragStartX = null;
       dragStartY = null;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        setStage(dx < 0 ? currentStage + 1 : currentStage - 1, true);
+        const dir = dx < 0 ? 1 : -1;
+        setFaceSlide(currentFace + dir, false);
+        scheduleNextFace();
+        setStage(currentStage + dir, true);
         scheduleNext();
       }
     }, { passive: true });
@@ -6074,12 +6297,21 @@ function initHeroEyeLifespan() {
     }, { passive: true });
   }
 
-  window.__triggerHeroEyeBlink = () => triggerEyeBlink();
+  window.__triggerHeroEyeBlink = () => triggerEyeBlink(currentFace);
+  window.__setHeroFaceSlide = (idx) => {
+    setFaceSlide(idx, false);
+    scheduleNextFace();
+  };
+  setFaceSlide(0, true);
   setStage(0, false, true);
+  // Pre-buffer Slide 0 during splash so Hero eye video plays smoothly the instant splash clears
+  ensureBlinkSlotLoaded(0);
   window.__mediqOnAfterSplash(() => {
     heroBlinkArmed = true;
     if (heroBlinkVisible && !document.hidden) {
-      scheduleStageBlinkTrain(currentStage);
+      triggerEyeBlink(currentFace, true);
+      prewarmUpcomingFace(currentFace);
+      scheduleNextFace();
       scheduleNext();
     }
   });
@@ -6109,14 +6341,40 @@ function initIrisInteractiveCanvas() {
   let irisVisible = true;
   let irisDocVisible = !document.hidden;
 
+  // Pre-rendered offscreen glow sprites (eliminates expensive per-frame ctx.shadowBlur passes)
+  const glintSprite = document.createElement('canvas');
+  glintSprite.width = 48;
+  glintSprite.height = 48;
+  const gCtx = glintSprite.getContext('2d');
+  if (gCtx) {
+    const gg = gCtx.createRadialGradient(24, 24, 1, 24, 24, 24);
+    gg.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    gg.addColorStop(0.28, 'rgba(220, 242, 255, 0.55)');
+    gg.addColorStop(1, 'rgba(58, 160, 219, 0)');
+    gCtx.fillStyle = gg;
+    gCtx.fillRect(0, 0, 48, 48);
+  }
+  const moteSprite = document.createElement('canvas');
+  moteSprite.width = 24;
+  moteSprite.height = 24;
+  const mCtx = moteSprite.getContext('2d');
+  if (mCtx) {
+    const mg = mCtx.createRadialGradient(12, 12, 0.5, 12, 12, 12);
+    mg.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    mg.addColorStop(0.32, 'rgba(58, 160, 219, 0.55)');
+    mg.addColorStop(1, 'rgba(58, 160, 219, 0)');
+    mCtx.fillStyle = mg;
+    mCtx.fillRect(0, 0, 24, 24);
+  }
+
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;
     const rect = canvas.getBoundingClientRect();
     w = Math.max(1, Math.floor(rect.width));
     h = Math.max(1, Math.floor(rect.height));
-    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
     }
   }
 
@@ -6169,9 +6427,8 @@ function initIrisInteractiveCanvas() {
 
   function render(now) {
     animId = 0;
-    if (!irisVisible || !irisDocVisible) return;
+    if (!irisVisible || !irisDocVisible || window.__mediqSplashActive) return;
     if (document.documentElement.classList.contains('mq-sim-open')) {
-      animId = requestAnimationFrame(render);
       return;
     }
     if (lastIrisTs && now && now - lastIrisTs < 32) {
@@ -6217,22 +6474,10 @@ function initIrisInteractiveCanvas() {
     const gx = cx + Math.cos(glintAngle) * glintDist;
     const gy = cy + Math.sin(glintAngle) * glintDist;
 
-    ctx.save();
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
-    ctx.beginPath();
-    ctx.ellipse(gx, gy, 8, 4, glintAngle + Math.PI / 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Secondary specular droplet
-    ctx.beginPath();
-    ctx.arc(gx + Math.cos(glintAngle) * 9, gy + Math.sin(glintAngle) * 9, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    ctx.drawImage(glintSprite, gx - 16, gy - 16, 32, 32);
+    ctx.drawImage(glintSprite, gx + Math.cos(glintAngle) * 9 - 7, gy + Math.sin(glintAngle) * 9 - 7, 14, 14);
 
     // 3. Floating Photon Energy Motes (Moving kinetic energy around optical zone)
-    ctx.save();
     const numMotes = isHovered ? 14 : 8;
     for (let i = 0; i < numMotes; i++) {
       const moteAngle = t * 0.35 + (i * Math.PI * 2) / numMotes;
@@ -6241,14 +6486,10 @@ function initIrisInteractiveCanvas() {
       const my = cy + Math.sin(moteAngle) * moteDist;
       const mAlpha = 0.4 + 0.4 * Math.sin(t * 1.5 + i);
 
-      ctx.fillStyle = `rgba(255, 255, 255, ${mAlpha})`;
-      ctx.shadowColor = '#3aa0db';
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = mAlpha;
+      ctx.drawImage(moteSprite, mx - 9, my - 9, 18, 18);
     }
-    ctx.restore();
+    ctx.globalAlpha = 1;
 
     // 4. Active Wavefront Shockwave Ripples (From click interactions)
     for (let i = ripples.length - 1; i >= 0; i--) {
@@ -6261,14 +6502,10 @@ function initIrisInteractiveCanvas() {
           ripples.splice(i, 1);
           continue;
         }
-        ctx.save();
         ctx.fillStyle = `rgba(58, 160, 219, ${rp.alpha})`;
-        ctx.shadowColor = '#3aa0db';
-        ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       } else {
         rp.r += 4.5;
         rp.alpha -= 0.016;
@@ -6276,24 +6513,23 @@ function initIrisInteractiveCanvas() {
           ripples.splice(i, 1);
           continue;
         }
-        ctx.save();
         ctx.strokeStyle = `rgba(58, 160, 219, ${rp.alpha * 0.85})`;
         ctx.lineWidth = 2.5;
-        ctx.shadowColor = '#3aa0db';
-        ctx.shadowBlur = 14;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.restore();
       }
     }
 
     ctx.restore();
-    if (irisVisible && irisDocVisible) animId = requestAnimationFrame(render);
+    if (irisVisible && irisDocVisible && !window.__mediqSplashActive && !document.documentElement.classList.contains('mq-sim-open')) {
+      animId = requestAnimationFrame(render);
+    }
   }
 
   const syncIrisLoop = () => {
-    if (irisVisible && irisDocVisible) {
+    const active = irisVisible && irisDocVisible && !window.__mediqSplashActive && !document.documentElement.classList.contains('mq-sim-open');
+    if (active) {
       if (!animId) animId = requestAnimationFrame(render);
     } else if (animId) {
       cancelAnimationFrame(animId);
@@ -6311,6 +6547,10 @@ function initIrisInteractiveCanvas() {
     irisDocVisible = !document.hidden;
     syncIrisLoop();
   });
+  window.addEventListener('mediq:splash-complete', syncIrisLoop);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncIrisLoop).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
   syncIrisLoop();
 }
 
@@ -8644,12 +8884,119 @@ function initIOLScrollStageController() {
       }
       fills[i].style.transform = `scaleX(${clamp(p, 0, 1).toFixed(3)})`;
     }
+
+    syncIolChrome(activeStage, globalProgress);
   }
+
+  const scrollCueBtn = document.getElementById('iol-scroll-cue-btn');
+  const scrollCounterEl = document.getElementById('iol-scroll-counter');
+  const scrollCueTextEl = document.getElementById('iol-scroll-cue-text');
+  const iolVScroll = document.getElementById('iol-vscroll');
+  const iolVScrollTrack = document.getElementById('iol-vscroll-track');
+  const iolVScrollThumb = document.getElementById('iol-vscroll-thumb');
+  let activeIolStageIdx = 0;
+
+  function bindMinimalVScrollbar(scEl, railEl, trackEl, thumbEl) {
+    if (!scEl || !railEl || !trackEl || !thumbEl) return () => {};
+    let dragging = false;
+
+    const sync = (forcedProgress) => {
+      const maxS = Math.max(1, scEl.scrollHeight - scEl.clientHeight);
+      const p = typeof forcedProgress === 'number'
+        ? clamp(forcedProgress, 0, 1)
+        : clamp(scEl.scrollTop / maxS, 0, 1);
+      const trackH = trackEl.clientHeight || 104;
+      const thumbH = Math.max(22, thumbEl.offsetHeight || Math.round(trackH * 0.24));
+      const travel = Math.max(0, trackH - thumbH);
+      thumbEl.style.transform = `translate3d(0, ${(p * travel).toFixed(1)}px, 0)`;
+      railEl.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      railEl.classList.toggle('is-at-end', p >= 0.96);
+    };
+
+    const scrubToClientY = (clientY) => {
+      const rect = trackEl.getBoundingClientRect();
+      if (!rect.height) return;
+      const thumbH = Math.max(22, thumbEl.offsetHeight || Math.round(rect.height * 0.24));
+      const travel = Math.max(1, rect.height - thumbH);
+      const ratio = clamp((clientY - rect.top - thumbH * 0.5) / travel, 0, 1);
+      const maxS = Math.max(0, scEl.scrollHeight - scEl.clientHeight);
+      scEl.scrollTop = ratio * maxS;
+      sync(ratio);
+    };
+
+    railEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      railEl.classList.add('is-dragging');
+      if (railEl.setPointerCapture) {
+        try { railEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      scrubToClientY(e.clientY);
+    });
+
+    railEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      scrubToClientY(e.clientY);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      railEl.classList.remove('is-dragging');
+      if (railEl.releasePointerCapture) {
+        try { railEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    };
+    railEl.addEventListener('pointerup', endDrag);
+    railEl.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', () => sync(), { passive: true });
+    return sync;
+  }
+
+  const syncIolVScroll = bindMinimalVScrollbar(scrollContainer, iolVScroll, iolVScrollTrack, iolVScrollThumb);
+
+  function syncIolChrome(activeStage, globalProgress) {
+    activeIolStageIdx = activeStage;
+    if (scrollCounterEl) {
+      scrollCounterEl.textContent = `0${activeStage + 1} / 08`;
+    }
+    const isLast = activeStage >= 7 || globalProgress >= 0.96;
+    if (scrollCueTextEl) {
+      scrollCueTextEl.textContent = isLast ? 'Scroll up for previous' : 'Scroll for more products';
+    }
+    if (scrollCueBtn) {
+      scrollCueBtn.classList.toggle('is-at-end', isLast);
+    }
+    syncIolVScroll(globalProgress);
+  }
+
+  // Also wire the matching minimal vertical scrollbar on Ophthalmic OVDs & Solutions (Slide 2)
+  const medSlideSc = document.getElementById('product-slide-med-supplies');
+  const medVScroll = document.getElementById('med-vscroll');
+  const medVScrollTrack = document.getElementById('med-vscroll-track');
+  const medVScrollThumb = document.getElementById('med-vscroll-thumb');
+  if (medSlideSc && medVScroll && medVScrollTrack && medVScrollThumb) {
+    const syncMedVScroll = bindMinimalVScrollbar(medSlideSc, medVScroll, medVScrollTrack, medVScrollThumb);
+    medSlideSc.addEventListener('scroll', () => syncMedVScroll(), { passive: true });
+    setTimeout(() => syncMedVScroll(), 150);
+  }
+
+  if (scrollCueBtn) {
+    scrollCueBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextIdx = activeIolStageIdx < 7 ? activeIolStageIdx + 1 : 0;
+      if (typeof window.jumpIolStage === 'function') window.jumpIolStage(nextIdx);
+    });
+  }
+
 
   scrollContainer.addEventListener('scroll', updateScroll, { passive: true });
   window.__updateIOLScroll = updateScroll;
   setTimeout(updateScroll, 100);
 
+  let iolJumpRaf = 0;
   window.jumpIolStage = function (stageIdx) {
     resetMobileIolView();
     if (window.MediqIolInjector3D && typeof window.MediqIolInjector3D.unmount === 'function') {
@@ -8664,10 +9011,34 @@ function initIOLScrollStageController() {
     const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight;
     const clampedIdx = clamp(stageIdx, 0, STAGE_SCROLL_TARGETS.length - 1);
     const target = maxScroll * STAGE_SCROLL_TARGETS[clampedIdx];
-    scrollContainer.scrollTo({ top: target, behavior: 'smooth' });
-    if (Math.abs(scrollContainer.scrollTop - target) < 2) {
+    const startTop = scrollContainer.scrollTop;
+    const delta = target - startTop;
+    if (iolJumpRaf) cancelAnimationFrame(iolJumpRaf);
+    if (Math.abs(delta) < 2) {
+      scrollContainer.scrollTop = target;
       updateScroll();
+      return;
     }
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      scrollContainer.scrollTop = target;
+      updateScroll();
+      return;
+    }
+    const startTime = performance.now();
+    const duration = 380;
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      scrollContainer.scrollTop = startTop + delta * eased;
+      updateScroll();
+      if (t < 1) {
+        iolJumpRaf = requestAnimationFrame(step);
+      } else {
+        iolJumpRaf = 0;
+      }
+    };
+    iolJumpRaf = requestAnimationFrame(step);
   };
 }
 
@@ -9131,11 +9502,19 @@ function initProductsDeckController() {
       prodSec.classList.add('mediq-subpage-active-host');
     }
 
+    const instantReturnToOverview = currentIndex === 0 && prevIdx >= 1;
     slides.forEach((slide, i) => {
+      if (instantReturnToOverview && i === 0) {
+        slide.style.transition = 'none';
+      }
       slide.classList.remove('opacity-100', 'pointer-events-auto', 'translate-x-0', 'z-10', 'opacity-0', 'pointer-events-none', '-translate-x-12', 'translate-x-12', 'z-0');
       if (i === currentIndex) {
         slide.classList.add('opacity-100', 'pointer-events-auto', 'translate-x-0', 'z-10');
         slide.scrollTop = 0;
+        if (instantReturnToOverview && i === 0) {
+          void slide.offsetWidth;
+          slide.style.transition = '';
+        }
         if (currentIndex >= 3 && typeof window.__triggerLotticiStagger === 'function') {
           window.__triggerLotticiStagger(slide);
         }

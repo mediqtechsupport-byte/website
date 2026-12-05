@@ -2867,33 +2867,49 @@ void main() {
     }
   }
 
-  // Lazy-boot WebGL hologram when user approaches #brands (zero startup shader stall on Home page open)
+  // Lazy-boot WebGL hologram only when #brands-aller-silhouette-stage is visible & near viewport
   function scheduleBrandsAllerInit() {
-    const brandsSec = document.getElementById('brands') || document.getElementById('brands-aller-silhouette-stage');
-    if (!brandsSec) return;
+    const stage = document.getElementById('brands-aller-silhouette-stage');
+    const brandsSec = document.getElementById('brands') || stage;
+    if (!brandsSec || !stage) return;
     let booted = false;
+    const isStageRenderable = () => {
+      try {
+        return getComputedStyle(stage).display !== 'none' && getComputedStyle(brandsSec).display !== 'none';
+      } catch (_) {
+        return true;
+      }
+    };
     const launch = () => {
-      if (booted) return;
+      if (booted || !isStageRenderable()) return;
       booted = true;
       initBrandsAllerSilhouette();
     };
-    const rect = brandsSec.getBoundingClientRect();
-    if (rect.bottom > -650 && rect.top < (window.innerHeight || 900) + 650) {
-      launch();
-      return;
-    }
+    const tryCheck = () => {
+      if (booted || !isStageRenderable()) return false;
+      const rect = brandsSec.getBoundingClientRect();
+      if (rect.bottom > -180 && rect.top < (window.innerHeight || 900) + 180) {
+        launch();
+        return true;
+      }
+      return false;
+    };
+    if (tryCheck()) return;
     if ('IntersectionObserver' in window) {
       const bootIo = new IntersectionObserver(
         (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
+          if (entries.some((e) => e.isIntersecting) && isStageRenderable()) {
             bootIo.disconnect();
             launch();
           }
         },
-        { rootMargin: '650px 0px', threshold: 0.01 }
+        { rootMargin: '180px 0px', threshold: 0.01 }
       );
       bootIo.observe(brandsSec);
-    } else {
+      window.addEventListener('resize', () => {
+        if (!booted && tryCheck()) bootIo.disconnect();
+      }, { passive: true });
+    } else if (isStageRenderable()) {
       launch();
     }
   }

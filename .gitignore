@@ -47,3 +47,6 @@ scratch/test_lock.mjs
 
 # Original Rayner brand asset downloads (not deployed)
 brand-assets/
+
+# Separate Employee Forms Portal repository
+Forms/

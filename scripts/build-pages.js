@@ -63,6 +63,31 @@ for (const name of ROOT_HTML_FILES) {
 
 copyDirClean(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'), stats);
 
+const cfHeaders = [
+  '/assets/video/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/assets/img/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/assets/models/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/assets/js/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/assets/css/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/index.html',
+  '  Cache-Control: public, max-age=0, must-revalidate',
+  '',
+  '/',
+  '  Cache-Control: public, max-age=0, must-revalidate',
+  '',
+].join('\n');
+fs.writeFileSync(path.join(OUT_DIR, '_headers'), cfHeaders, 'utf8');
+
 console.log(`Cloudflare Pages build ready in dist-cf/: ${stats.count} files, ${(stats.bytes / 1048576).toFixed(2)} MB`);
 console.log(`Largest output file: ${stats.maxFile} (${(stats.maxBytes / 1048576).toFixed(2)} MB)`);
 if (stats.skippedLarge.length) {

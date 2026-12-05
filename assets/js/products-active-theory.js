@@ -80,7 +80,7 @@
           title: 'RAYONE EMV',
           emboss: 'RAYONE EMV OPTIC',
           subtitle: 'Have you experienced up to 1.5 D extended range of vision with a natural binocular transition?',
-          desc: 'PATENTED POSITIVE SPHERICAL ABERRATION OPTIC DESIGNED WITH PROF. GRAHAM BARrett TO EXTEND DEPTH OF FOCUS WITH MINIMAL DYSPHOTOPSIA.',
+          desc: 'PATENTED POSITIVE SPHERICAL ABERRATION OPTIC DESIGNED WITH PROF. GRAHAM BARRETT TO EXTEND DEPTH OF FOCUS WITH MINIMISED DYSPHOTOPSIA.',
           badge: 'Up to 1.5 D Range · Preloaded',
           packshot: 'assets/img/packshots/authentic_emv.png',
           accent: '#d81b76',
@@ -192,91 +192,91 @@
       ],
       items: [
         {
-          id: 'ophteis-bio-30',
-          code: 'OPH-30',
+          id: 'ophteis-adaptive-pro',
+          code: 'OVD-AP',
           brand: 'OPHTEIS OVD',
-          kicker: '2026 / RAYNER UK / 3.0% SODIUM HYALURONATE / OVD',
-          title: 'OPHTEIS\nBIO 3.0',
-          emboss: 'OPHTEIS BIO 3.0',
-          subtitle: 'High-viscosity cohesive space maintenance and superior capsulorhexis control.',
-          desc: 'ULTRA-PURE BIO-FERMENTED 3.0% SODIUM HYALURONATE OVD ENGINEERED FOR ANTERIOR CHAMBER STABILITY AND RAPID POST-IOL ASPIRATION.',
-          badge: '3.0% NaHA · 85,000 mPa·s',
-          packshot: 'assets/img/packshots/ophteis_cohesive_clean.png',
-          accent: '#3aa3c0',
+          kicker: 'RAYNER UK / NaHA WITH 4% SORBITOL / ADAPTIVE OVD',
+          title: 'OPHTEIS\nADAPTIVE PRO',
+          emboss: 'ADAPTIVE PRO',
+          subtitle: 'Bio-engineered sodium hyaluronate viscoelastic with Sorbitol antioxidant for free-radical scavenging.',
+          desc: 'SODIUM HYALURONATE VISCOELASTIC WITH 4% SORBITOL DESIGNED TO PROTECT CORNEAL ENDOTHELIAL CELLS ACROSS EVERY PHASE OF CATARACT SURGERY.',
+          badge: 'NaHA + 4% Sorbitol · Adaptive',
+          packshot: 'assets/img/packshots/ophteis_adaptive_clean.png',
+          accent: '#967eb8',
           tags: ['all', 'ovd'],
-          keywords: ['ophteis', 'bio 3.0', 'ovd', 'viscoelastic', 'cohesive'],
+          keywords: ['ophteis', 'adaptive', 'fr pro', 'sorbitol', 'ovd', 'viscoelastic'],
           detailSlide: 2,
           medStage: 0,
           ophteisIdx: 0
         },
         {
-          id: 'ophteis-bio-18',
-          code: 'OPH-18',
+          id: 'ophteis-cohesive',
+          code: 'OVD-CO',
           brand: 'OPHTEIS OVD',
-          kicker: '2026 / RAYNER UK / 1.8% SODIUM HYALURONATE / OVD',
-          title: 'OPHTEIS\nBIO 1.8',
-          emboss: 'OPHTEIS BIO 1.8',
-          subtitle: 'Versatile cohesive OVD balancing chamber maintenance and smooth preloaded IOL injection.',
-          desc: 'BALANCED RHEOLOGICAL PROFILE FOR ROUTINE AND COMPLEX PHACOEMULSIFICATION WITH ZERO ANIMAL-DERIVED PROTEINS.',
-          badge: '1.8% NaHA · 60,000 mPa·s',
-          packshot: 'assets/img/packshots/ophteis_adaptive_clean.png',
-          accent: '#967eb8',
+          kicker: 'RAYNER UK / COHESIVE OVD / 1.1 ML SYRINGE',
+          title: 'OPHTEIS\nCOHESIVE',
+          emboss: 'OPHTEIS COHESIVE',
+          subtitle: 'High molecular weight sodium hyaluronate viscoelastic for chamber depth and capsulorhexis control.',
+          desc: 'COHESIVE SODIUM HYALURONATE SOLUTION ENGINEERED FOR ANTERIOR CHAMBER MAINTENANCE AND RAPID BOLUS ASPIRATION.',
+          badge: '1.1 mL Syringe · Cohesive',
+          packshot: 'assets/img/packshots/ophteis_cohesive_clean.png',
+          accent: '#3aa3c0',
           tags: ['all', 'ovd'],
-          keywords: ['ophteis', '1.8', 'ovd', 'routine'],
+          keywords: ['ophteis', 'cohesive', 'ovd', 'viscoelastic', '1.1'],
           detailSlide: 2,
           medStage: 0,
           ophteisIdx: 1
         },
         {
-          id: 'ophteis-max',
-          code: 'OPH-MAX',
+          id: 'ophteis-dispersive',
+          code: 'OVD-DI',
           brand: 'OPHTEIS OVD',
-          kicker: '2026 / RAYNER UK / 2.0% HPMC DISPERSIVE / OVD',
-          title: 'OPHTEIS\nMAX HPMC',
+          kicker: 'RAYNER UK / DISPERSIVE OVD / ENDOTHELIAL SHIELD',
+          title: 'OPHTEIS\nDISPERSIVE',
           emboss: 'ENDOTHELIAL SHIELD',
           subtitle: 'Persistent dispersive endothelial coating shield during ultrasonic phacoemulsification.',
-          desc: 'DISPERSIVE 2.0% HPMC FORMULATION THAT ADHERES TO CORNEAL ENDOTHELIAL CELLS TO MINIMIZE ULTRASONIC TURBULENCE TRAUMA.',
-          badge: '2.0% HPMC · Endothelial Shield',
+          desc: 'DISPERSIVE FORMULATION THAT ADHERES TO CORNEAL ENDOTHELIAL CELLS TO SHIELD INTRAOCULAR TISSUES FROM ULTRASONIC TURBULENCE.',
+          badge: 'Dispersive · Endothelial Shield',
           packshot: 'assets/img/packshots/ophteis_dispersive_clean.png',
           accent: '#eba63e',
           tags: ['all', 'ovd', 'dispersive'],
-          keywords: ['max', 'hpmc', 'dispersive', 'endothelial'],
+          keywords: ['ophteis', 'dispersive', 'ovd', 'endothelial'],
           detailSlide: 2,
           medStage: 0,
-          ophteisIdx: 3
-        },
-        {
-          id: 'aeon-protect-plus',
-          code: 'AEON-PP',
-          brand: 'AEON™ EYE CARE',
-          kicker: '2026 / RAYNER UK / 0.30% CROSS-LINKED HA + PEG / DROPS',
-          title: 'AEON\nPROTECT PLUS',
-          emboss: 'AEON PROTECT+',
-          subtitle: 'Extended corneal residence time for pre- and post-cataract ocular surface optimization.',
-          desc: 'PRESERVATIVE-FREE 0.30% CROSS-LINKED SODIUM HYALURONATE + PEG 400 ENGINEERED FOR POST-SURGICAL TEAR FILM RECOVERY.',
-          badge: '0.30% Cross-Linked HA · PF',
-          packshot: 'assets/img/packshots/aeon_protect_plus.png',
-          accent: '#e8c644',
-          tags: ['all', 'aeon', 'dryeye'],
-          keywords: ['aeon', 'protect plus', 'cross-linked', 'post-op', 'drops'],
-          detailSlide: 2,
-          medStage: 1,
-          aeonIdx: 0
+          ophteisIdx: 2
         },
         {
           id: 'aeon-protect',
           code: 'AEON-PR',
           brand: 'AEON™ EYE CARE',
-          kicker: '2026 / RAYNER UK / 0.15% HA + VITAMINS A & E / DROPS',
+          kicker: 'RAYNER UK / 0.3% NaHA + SCO™ / 10 ML PF',
           title: 'AEON\nPROTECT',
-          emboss: 'VITAMIN A + E',
-          subtitle: 'Pre-surgical tear film stabilization to improve biometry & topography accuracy.',
-          desc: 'ISOTONIC OPHTHALMIC SOLUTION ENRICHED WITH VITAMIN A AND VITAMIN E TO RESTORE MUCIN AND LIPID LAYER INTEGRITY.',
-          badge: '0.15% HA + Vit A/E · Biometry',
+          emboss: 'AEON PROTECT',
+          subtitle: 'Lubricating artificial tear drops formulated for the relief of mild to moderate dry eye.',
+          desc: '0.3% SODIUM HYALURONATE WITH SCO™ (STABILISED OXYCHLORO COMPLEX) — PHOSPHATE FREE AND PRESERVATIVE FREE ON THE EYE (10 ML).',
+          badge: '0.3% NaHA + SCO™ · 10 mL PF',
           packshot: 'assets/img/packshots/aeon_protect.png',
           accent: '#00a986',
-          tags: ['all', 'aeon'],
-          keywords: ['aeon', 'protect', 'vitamin', 'biometry'],
+          tags: ['all', 'aeon', 'dryeye'],
+          keywords: ['aeon', 'protect', 'dry eye', 'lubricating', 'drops'],
+          detailSlide: 2,
+          medStage: 1,
+          aeonIdx: 0
+        },
+        {
+          id: 'aeon-protect-plus',
+          code: 'AEON-PP',
+          brand: 'AEON™ EYE CARE',
+          kicker: 'RAYNER UK / 0.3% CROSS-LINKED NaHA / PERI-OPERATIVE',
+          title: 'AEON\nPROTECT PLUS',
+          emboss: 'AEON PROTECT+',
+          subtitle: 'Cross-linked 0.3% sodium hyaluronate drops for before and after eye surgery.',
+          desc: 'PRESERVATIVE-FREE AND PHOSPHATE-FREE 0.3% CROSS-LINKED SODIUM HYALURONATE DESIGNED FOR MODERATE TO SEVERE DRY EYE (10 ML).',
+          badge: '0.3% Cross-Linked NaHA · PF',
+          packshot: 'assets/img/packshots/aeon_protect_plus.png',
+          accent: '#e8c644',
+          tags: ['all', 'aeon', 'dryeye'],
+          keywords: ['aeon', 'protect plus', 'cross-linked', 'post-op', 'drops'],
           detailSlide: 2,
           medStage: 1,
           aeonIdx: 1
@@ -285,16 +285,16 @@
           id: 'aeon-repair',
           code: 'AEON-RP',
           brand: 'AEON™ EYE CARE',
-          kicker: '2026 / RAYNER UK / EPITHELIAL REGENERATION / DROPS',
+          kicker: 'RAYNER UK / 0.15% NaHA + VITAMINS A & E / POST-OP',
           title: 'AEON\nREPAIR',
-          emboss: 'CORNEAL REPAIR',
-          subtitle: 'Intensive post-refractive & corneal epithelial recovery matrix with Vitamin B12.',
-          desc: 'HIGH-POTENCY REGENERATIVE MATRIX ACCELERATING CORNEAL RE-EPITHELIALIZATION AND NEURO-SENSORY RECOVERY.',
-          badge: '0.20% HA + B12 · Regenerative',
+          emboss: 'VITAMINS A & E',
+          subtitle: 'Post-surgical ocular surface recovery drops enhanced with Vitamins A and E.',
+          desc: '0.15% SODIUM HYALURONATE ENRICHED WITH ANTIOXIDANT VITAMINS A & E FOR POST-SURGICAL OCULAR SURFACE HEALING — PHOSPHATE & PRESERVATIVE FREE (10 ML).',
+          badge: '0.15% NaHA + Vit A & E · PF',
           packshot: 'assets/img/packshots/aeon_repair.png',
           accent: '#8e67b9',
           tags: ['all', 'aeon', 'dryeye'],
-          keywords: ['aeon', 'repair', 'b12', 'epithelial'],
+          keywords: ['aeon', 'repair', 'vitamin', 'vitamins a e', 'post-op'],
           detailSlide: 2,
           medStage: 1,
           aeonIdx: 2
@@ -400,12 +400,12 @@
           id: 'cat-rayone-compendium',
           code: 'DOC-01',
           brand: 'CLINICAL COMPENDIUM',
-          kicker: '2026 / RAYNER UK / 18-PAGE TECHNICAL DOSSIER / PDF',
+          kicker: 'RAYNER UK / 12-PAGE PLATFORM BROCHURE / PDF',
           title: 'RAYONE IOL\nCOMPENDIUM',
-          emboss: 'COMPENDIUM 26',
-          subtitle: 'Complete A-constants, diopter ranges, MTF curves, and injector preparation guide.',
-          desc: '18-PAGE CLINICAL BROCHURE COVERING RAYONE EMV, TRIFOCAL, TRIFOCAL TORIC, ASPHERIC, HYDROPHOBIC, AND SULCOFLEX.',
-          badge: '18-Page Interactive Brochure',
+          emboss: 'COMPENDIUM',
+          subtitle: 'Platform overview covering RayOne optic geometry, diopter ranges, and preloaded injector workflow.',
+          desc: '12-PAGE RAYONE PLATFORM BROCHURE COVERING RAYONE EMV, TRIFOCAL, TRIFOCAL TORIC, ASPHERIC, HYDROPHOBIC, AND SULCOFLEX.',
+          badge: '12-Page Platform Brochure',
           packshot: 'assets/img/packshots/authentic_emv.png',
           accent: '#d81b76',
           tags: ['all', 'iol-cat'],
@@ -646,6 +646,7 @@
   let vdpr = 1;
 
   function resizeCanvases() {
+    if (!host || host.classList.contains('is-hidden')) return;
     vdpr = 1;
     vw = host.clientWidth || prodSec.clientWidth || window.innerWidth;
     vh = host.clientHeight || (prodSec.clientHeight - 128) || (window.innerHeight - 128);
@@ -656,7 +657,6 @@
       bgDustCanvas.style.height = vh + 'px';
     }
   }
-  resizeCanvases();
   window.addEventListener('resize', resizeCanvases, { passive: true });
 
   const DUST_COUNT = 52;
@@ -949,17 +949,17 @@
     'rayone-aspheric': { value: '1.65', unit: 'mm', detail: 'wave', preset: 'plum' },
     'rayone-emv-toric': { value: '1.5', unit: 'D', detail: 'ring', preset: 'orange' },
     'sulcoflex-aspheric': { value: '6.5', unit: 'mm', detail: 'cross', labels: ['Sulcus', 'Aspheric', '10°'], preset: 'aubergine' },
-    'ophteis-bio-30': { value: '3.0', unit: '%', detail: 'slider', labels: ['Cohesive', '85k mPa·s'], preset: 'cerulean' },
-    'ophteis-bio-18': { value: '1.8', unit: '%', detail: 'ring', preset: 'lavender' },
-    'ophteis-max': { value: '2.0', unit: '%', detail: 'cross', labels: ['HPMC', 'Cell', 'Shield'], preset: 'marigold' },
-    'aeon-protect-plus': { value: '0.30', unit: '%', detail: 'wave', preset: 'gold' },
-    'aeon-protect': { value: '0.15', unit: '%', detail: 'slider', labels: ['Vit A', 'Vit E'], preset: 'emerald' },
-    'aeon-repair': { value: '0.20', unit: '%', detail: 'ring', preset: 'amethyst' },
+    'ophteis-adaptive-pro': { value: '4.0', unit: '%', detail: 'slider', labels: ['Sorbitol', 'Adaptive'], preset: 'lavender' },
+    'ophteis-cohesive': { value: '1.1', unit: 'ml', detail: 'ring', preset: 'cerulean' },
+    'ophteis-dispersive': { value: '02', unit: '', detail: 'cross', labels: ['Coat', 'Shield', 'Phaco'], preset: 'marigold' },
+    'aeon-protect': { value: '0.3', unit: '%', detail: 'slider', labels: ['NaHA', 'SCO™ PF'], preset: 'emerald' },
+    'aeon-protect-plus': { value: '0.3', unit: '%', detail: 'wave', preset: 'gold' },
+    'aeon-repair': { value: '0.15', unit: '%', detail: 'ring', preset: 'amethyst' },
     'future-medical-devices': { value: '01', unit: '', detail: 'slider', labels: ['Devices', 'Surgical'], preset: 'magenta' },
     'future-pharmaceuticals': { value: '02', unit: '', detail: 'cross', labels: ['FDA', 'Pipeline', 'PH'], preset: 'gold' },
     'future-diagnostics': { value: '03', unit: '', detail: 'ring', preset: 'cobalt' },
     'future-hospital-equipment': { value: '04', unit: '', detail: 'wave', preset: 'plum' },
-    'cat-rayone-compendium': { value: '18', unit: 'p', detail: 'slider', labels: ['A-Const', 'MTF'], preset: 'magenta' },
+    'cat-rayone-compendium': { value: '12', unit: 'p', detail: 'slider', labels: ['RayOne', 'Brochure'], preset: 'magenta' },
     'cat-emv-monograph': { value: '1.5', unit: 'D', detail: 'cross', labels: ['Defocus', 'EMV', 'Study'], preset: 'cerulean' },
     'cat-ophteis-dossier': { value: '03', unit: '', detail: 'ring', preset: 'cerulean' },
     'cat-aeon-protocol': { value: '04', unit: '', detail: 'wave', preset: 'gold' }
@@ -973,11 +973,13 @@
     const p = presets[pKey] || presets.cyan || {};
     const titleLines = item.title.includes('\n') ? item.title : item.title.replace(/\s+/, '\n');
     const shortBadge = (item.badge || '').split('·')[0].trim();
+    const has3dBox = item.detailSlide === 1 || item.detailSlide === 2;
     return {
       title: titleLines,
       value: spec.value || String(idx + 1).padStart(2, '0'),
       unit: spec.unit !== undefined ? spec.unit : '',
       footer: 'Explore more →',
+      ctaPrimary: item.openBrochure ? 'Open Brochure' : (has3dBox ? 'Explore 3D Box' : 'Inquire'),
       codeTag: item.code || '',
       image: item.packshot || '',
       mesh: p.mesh,
@@ -998,7 +1000,7 @@
     }
     const cleanTitle = (it.title || '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
     const codePart = it.code ? ` (${it.code})` : '';
-    const preferredTopic = activeSubpage === 1 ? 'IOL portfolio' : 'Hospital supply';
+    const preferredTopic = 'IOL portfolio';
     const topicBtn = document.querySelector(`#contact-topic-pills button[data-contact-topic="${preferredTopic}"]`);
     if (topicBtn) topicBtn.click();
     const prodSel = document.getElementById('inq-product');
@@ -1172,24 +1174,23 @@
     }
   }
 
+  let stageActivatedAt = 0;
+
   function enterDetailMode(item) {
     if (!item) return;
-    detailMode = true;
-    box3dMode = false;
-    activeDetailItem = item;
-
-    if (warpCtrl) warpCtrl.setPaused(true);
-    stopDust();
-    host.style.setProperty('--at-stage-accent', item.accent || '#e11d48');
-    host.style.setProperty('--at-stage-glow', `${item.accent || '#e11d48'}33`);
-    host.classList.add('is-detail-mode');
-    host.classList.remove('is-3d-box-mode');
-    prodSec.classList.add('at-spiral-active');
-    if (backSpiralBtn) backSpiralBtn.classList.remove('is-hidden');
-    notifyProductsStageChange();
-
-    renderCenteredDetailShowcase(item);
-    renderDetailChatBrief(item);
+    if (performance.now() - stageActivatedAt < 380) return;
+    if (item.openBrochure) {
+      const openBtn = document.getElementById('open-brochure-modal');
+      if (openBtn) openBtn.click();
+      return;
+    }
+    const has3dBox = item.detailSlide === 1 || item.detailSlide === 2;
+    if (has3dBox) {
+      activeDetailItem = item;
+      enter3dBoxInspectMode(item);
+      return;
+    }
+    openProductInquiry(item);
   }
 
   // Optional deeper zoom into the full 360° rotatable 3D box stage on Slides 1 & 2
@@ -1337,11 +1338,12 @@
   }
 
   function schedulePrewarm() {
-    preloadAllCatalogPackshots();
+    // Only preload packshot images on scroll approach; defer heavy WebGL2 shader compile + texSubImage3D
+    // until user explicitly opens a Products catalog subpage so scrolling past #about -> #products stays 60fps.
     if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => prewarmWarpStage(), { timeout: 2200 });
+      window.requestIdleCallback(() => preloadAllCatalogPackshots(), { timeout: 2200 });
     } else {
-      setTimeout(prewarmWarpStage, 1200);
+      setTimeout(preloadAllCatalogPackshots, 800);
     }
   }
 
@@ -1362,6 +1364,7 @@
     if (
       idx >= 1 &&
       idx !== 3 &&
+      idx !== 4 &&
       idx === activeSubpage &&
       currentFilter === 'all' &&
       !detailMode &&
@@ -1373,7 +1376,7 @@
       return;
     }
     activeSubpage = idx;
-    if (idx >= 1 && idx !== 3 && CATALOG[idx]) {
+    if (idx >= 1 && idx !== 3 && idx !== 4 && CATALOG[idx]) {
       const cat = CATALOG[idx];
       currentFilter = 'all';
       visibleItems = cat.items.slice();
@@ -1383,6 +1386,7 @@
 
       prodSec.classList.add('at-spiral-active');
       host.classList.remove('is-hidden', 'is-detail-mode', 'is-3d-box-mode');
+      stageActivatedAt = performance.now();
       if (detailDrawerEl) detailDrawerEl.classList.add('is-hidden');
       if (backSpiralBtn) backSpiralBtn.classList.add('is-hidden');
       if (kickerEl) kickerEl.textContent = cat.subpageTitle;
@@ -1393,15 +1397,17 @@
         if (counterTotEl) counterTotEl.textContent = String(visibleItems.length).padStart(2, '0');
         warpCtrl.setPaused(false);
         if (typeof warpCtrl.replayIntro === 'function') warpCtrl.replayIntro(0);
+      } else if (warpCtrl) {
+        prewarmedSubpage = 0;
+        buildHelixCards(visibleItems, 0);
       } else {
         prewarmedSubpage = 0;
-        // Let the slide-switch transition paint first, then build the heavy WebGL card textures
         const seq = helixBuildSeq;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
           if (seq === helixBuildSeq && activeSubpage === idx && !detailMode) {
             buildHelixCards(visibleItems, 0);
           }
-        }));
+        });
       }
       renderSpiralChatMenu(idx);
       kickDust();

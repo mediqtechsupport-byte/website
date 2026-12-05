@@ -1,0 +1,160 @@
+'use strict';
+
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const PORT = Number(process.argv[2] || process.env.PORT || 8000);
+const HOST = '0.0.0.0';
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.pdf': 'application/pdf',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function isCacheableStaticAsset(urlPath, ext) {
+  if (ext === '.woff2' || ext === '.woff') return true;
+  return (
+    urlPath.startsWith('/assets/video/') ||
+    urlPath.startsWith('/assets/img/') ||
+    urlPath.startsWith('/assets/models/')
+  );
+}
+
+function getCacheControl(urlPath, ext) {
+  if (isCacheableStaticAsset(urlPath, ext)) {
+    return 'public, max-age=86400';
+  }
+  if (ext === '.html' || ext === '.js' || ext === '.css' || ext === '.json') {
+    return 'no-cache';
+  }
+  return 'no-cache';
+}
+
+const server = http.createServer((req, res) => {
+  const method = (req.method || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    res.end();
+    return;
+  }
+
+  let pathname = '/';
+  try {
+    pathname = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch (_) {
+    res.writeHead(400);
+    res.end('Bad Request');
+    return;
+  }
+
+  if (pathname === '/') pathname = '/index.html';
+
+  const relPath = pathname.replace(/^\/+/, '');
+  let filePath = path.resolve(ROOT, relPath);
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  let stat;
+  try {
+    stat = fs.statSync(filePath);
+    if (stat.isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+      stat = fs.statSync(filePath);
+    }
+  } catch (_) {
+    res.writeHead(404);
+    res.end('Not Found');
+    return;
+  }
+
+  const ext = path.extname(filePath).toLowerCase();
+  const mime = MIME_TYPES[ext] || 'application/octet-stream';
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  const lastModified = stat.mtime.toUTCString();
+  const cacheControl = getCacheControl(pathname, ext);
+
+  const baseHeaders = {
+    'Content-Type': mime,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': cacheControl,
+    'ETag': etag,
+    'Last-Modified': lastModified,
+    'Access-Control-Allow-Origin': '*',
+  };
+
+  if (req.headers['if-none-match'] === etag && !req.headers.range) {
+    res.writeHead(304, baseHeaders);
+    res.end();
+    return;
+  }
+
+  const rangeHeader = req.headers.range;
+  if (rangeHeader && /^bytes=/i.test(rangeHeader)) {
+    const m = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+    if (!m || (!m[1] && !m[2])) {
+      res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+
+    let start = m[1] ? parseInt(m[1], 10) : Math.max(0, stat.size - parseInt(m[2], 10));
+    let end = m[1] && m[2] ? parseInt(m[2], 10) : stat.size - 1;
+    if (isNaN(start) || isNaN(end) || start > end || start >= stat.size) {
+      res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+    end = Math.min(end, stat.size - 1);
+
+    const chunkLen = end - start + 1;
+    res.writeHead(206, {
+      ...baseHeaders,
+      'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+      'Content-Length': chunkLen,
+    });
+    if (method === 'HEAD') {
+      res.end();
+      return;
+    }
+    fs.createReadStream(filePath, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    ...baseHeaders,
+    'Content-Length': stat.size,
+  });
+  if (method === 'HEAD') {
+    res.end();
+    return;
+  }
+  fs.createReadStream(filePath).pipe(res);
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`MEDIQ caching dev server listening at http://127.0.0.1:${PORT}/`);
+});

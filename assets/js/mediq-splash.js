@@ -397,8 +397,20 @@
       } catch (_) {}
     }
 
+    var isRepeatLoad = false;
+    try {
+      isRepeatLoad = sessionStorage.getItem('mq_splash_seen') === '1';
+      sessionStorage.setItem('mq_splash_seen', '1');
+    } catch (_) {}
+    var fastRepeat = isRepeatLoad && !splashEl.__forceFullReplay && debugFrac === null;
+
+    var loadMs = fastRepeat ? 340 : TOTAL_LOAD_MS;
+    var holdMs = fastRepeat ? 50 : HOLD_MS;
+    var clearMsBase = fastRepeat ? 180 : CLEAR_OPTICS_MS;
+    var veilMsBase = fastRepeat ? 220 : VEIL_FADE_MS;
+
     var simMs = 0;
-    var exitStartMs = TOTAL_LOAD_MS + HOLD_MS;
+    var exitStartMs = loadMs + holdMs;
 
     /**
      * Step 4A: Fade MEDIQ wordmark + WebGL Spiral IOL ring, haptics, dust completely to 0%
@@ -408,18 +420,19 @@
       if (done || clearingOptics) return;
       clearingOptics = true;
       clearStartSimMs = simMs;
-      clearDurationMs = fast ? FAST_CLEAR_MS : CLEAR_OPTICS_MS;
-      veilDurationMs = fast ? FAST_VEIL_MS : VEIL_FADE_MS;
+      var useFast = !!(fast || fastRepeat);
+      clearDurationMs = useFast ? FAST_CLEAR_MS : clearMsBase;
+      veilDurationMs = useFast ? (fastRepeat ? 220 : FAST_VEIL_MS) : veilMsBase;
       clearTimeout(safetyTimer);
       try {
         window.dispatchEvent(new CustomEvent('mediq:splash-clearing'));
       } catch (_) {}
 
-      if (fast) {
+      if (useFast) {
         splashEl.classList.add('pl-exit-fast');
       }
       if (reticleWrap) {
-        reticleWrap.style.transition = fast
+        reticleWrap.style.transition = useFast
           ? 'opacity 0.18s cubic-bezier(0.37, 0, 0.63, 1), transform 0.22s cubic-bezier(0.37, 0, 0.63, 1)'
           : 'opacity 0.48s cubic-bezier(0.37, 0, 0.63, 1), transform 0.52s cubic-bezier(0.37, 0, 0.63, 1)';
       }
@@ -470,10 +483,10 @@
 
     function renderFrame(elapsedMs, dtSec, opticFade) {
       var timeSec = elapsedMs * 0.001;
-      var loadFrac = clamp01(elapsedMs / TOTAL_LOAD_MS);
+      var loadFrac = clamp01(elapsedMs / loadMs);
       var loadEase = easeOutCubic(loadFrac);
       var focusEase = easeOutCubic(clamp01((loadFrac - 0.03) / 0.72));
-      var pulseRaw = clamp01((elapsedMs - (TOTAL_LOAD_MS - 140)) / (HOLD_MS + 620));
+      var pulseRaw = clamp01((elapsedMs - (loadMs - 140)) / (holdMs + 620));
       var pulseEase = easeOutExpo(pulseRaw);
 
       var damp = 1 - Math.exp(-7.0 * dtSec);
@@ -508,7 +521,7 @@
       }
 
       if (logoSheen) {
-        var sheenP = clamp01((elapsedMs - (TOTAL_LOAD_MS - 420)) / 620);
+        var sheenP = clamp01((elapsedMs - (loadMs - 420)) / 620);
         if (sheenP > 0 && sheenP < 1) {
           logoSheen.style.opacity = (Math.sin(sheenP * Math.PI) * 0.56).toFixed(3);
           logoSheen.style.transform = 'translate3d(' + (-125 + sheenP * 250).toFixed(1) + '%,0,0) skewX(-22deg)';
@@ -593,6 +606,7 @@
     holder.innerHTML = splashTemplateHtml;
     var fresh = holder.firstElementChild;
     if (fresh && document.body) {
+      fresh.__forceFullReplay = true;
       document.body.insertBefore(fresh, document.body.firstChild);
       runSplash(fresh);
     }

@@ -406,63 +406,83 @@
     const lines = (card.title || '').split('\n');
     lines.slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 17, 37 + i * 14));
 
-    if (card.codeTag) {
+    // Top-right CTA label ("Explore more ->", replacing the product code number)
+    const topRightLabel = card.footer || 'Explore more →';
+    if (topRightLabel) {
       ctx.save();
-      ctx.font = fontStr(500, 7.2, '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace');
-      ctx.fillStyle = rgba(ink, isLight ? 0.66 : 0.56);
+      ctx.font = fontStr(500, sizeForCap(ctx, 500, family, 7.0, 'H'), family);
+      ctx.fillStyle = rgba(ink, isLight ? 0.78 : 0.78);
       ctx.textAlign = 'right';
-      ctx.fillText(card.codeTag, CW - 16, 35);
+      ctx.fillText(topRightLabel, CW - 16, 36);
       ctx.restore();
     }
 
-    if (card.footer) {
-      ctx.font = fontStr(400, small, family);
-      ctx.fillStyle = rgba(ink, 0.88);
-      ctx.fillText(card.footer, 17, 295);
-    }
+    // Bottom pill CTAs: "Explore 3D Box" (primary left) + "Inquire" (secondary right)
+    const pillY = 278;
+    const pillH = 24;
+    const pillR = 12;
+    const pillFontSize = sizeForCap(ctx, 500, family, 6.5, 'H');
 
-    // Bottom-right "Inquire" frosted pill CTA
-    const inqX = 169;
-    const inqY = 281;
-    const inqW = 70;
-    const inqH = 21;
-    const inqR = 10.5;
+    // Left pill: Explore 3D Box / Open Brochure / Inquire (uniform 50% transparent pill)
+    const p1X = 15;
+    const p1W = 136;
     ctx.save();
-    ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.14)';
-    ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.28)' : 'rgba(255, 255, 255, 0.34)';
+    ctx.fillStyle = isLight ? 'rgba(10, 22, 48, 0.50)' : 'rgba(10, 22, 48, 0.50)';
+    ctx.strokeStyle = 'rgba(114, 197, 248, 0.36)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     if (ctx.roundRect) {
-      ctx.roundRect(inqX, inqY, inqW, inqH, inqR);
+      ctx.roundRect(p1X, pillY, p1W, pillH, pillR);
     } else {
-      ctx.rect(inqX, inqY, inqW, inqH);
+      ctx.rect(p1X, pillY, p1W, pillH);
     }
     ctx.fill();
     ctx.stroke();
-    const inqSize = sizeForCap(ctx, 500, family, 6.8, 'H');
-    ctx.font = fontStr(500, inqSize, family);
-    ctx.fillStyle = rgba(ink, 0.96);
+    ctx.font = fontStr(500, pillFontSize, family);
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.96)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Inquire', inqX + inqW / 2, inqY + inqH / 2 + 0.5);
+    ctx.fillText(card.ctaPrimary || 'Explore 3D Box', p1X + p1W / 2, pillY + pillH / 2 + 0.5);
+    ctx.restore();
+
+    // Right pill: "Inquire" (uniform 50% transparent pill)
+    const inqX = 157;
+    const inqW = 84;
+    ctx.save();
+    ctx.fillStyle = isLight ? 'rgba(10, 22, 48, 0.50)' : 'rgba(10, 22, 48, 0.50)';
+    ctx.strokeStyle = 'rgba(114, 197, 248, 0.36)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(inqX, pillY, inqW, pillH, pillR);
+    } else {
+      ctx.rect(inqX, pillY, inqW, pillH);
+    }
+    ctx.fill();
+    ctx.stroke();
+    ctx.font = fontStr(500, pillFontSize, family);
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.96)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Inquire', inqX + inqW / 2, pillY + pillH / 2 + 0.5);
     ctx.restore();
 
     // Center Showcase: Product Box Packshot (front box on card center; replaces numeral + slider graphic)
     const boxImg = card._imgEl;
     if (boxImg && boxImg.complete && boxImg.naturalWidth > 0) {
       const boxCx = CW * 0.5;
-      const boxCy = 166;
+      const boxCy = 158;
       if (!isLight) {
         const halo = ctx.createRadialGradient(boxCx, boxCy, 8, boxCx, boxCy, 108);
         halo.addColorStop(0, rgba(accent, 0.28));
         halo.addColorStop(0.55, rgba(accent, 0.08));
         halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = halo;
-        ctx.fillRect(10, 62, CW - 20, 212);
+        ctx.fillRect(10, 56, CW - 20, 210);
       }
 
-      const maxW = 214;
-      const maxH = 174;
+      const maxW = 212;
+      const maxH = 166;
       const sc = Math.min(maxW / boxImg.naturalWidth, maxH / boxImg.naturalHeight);
       const dw = boxImg.naturalWidth * sc;
       const dh = boxImg.naturalHeight * sc;
@@ -1199,7 +1219,7 @@ void main(){
 
     function resize() {
       const r = container.getBoundingClientRect();
-      const baseDpr = window.innerWidth < 1024 ? 3.0 : 2.0;
+      const baseDpr = 2.0;
       let dpr = Math.min(window.devicePixelRatio || 1, baseDpr);
       const cssW = r.width || window.innerWidth;
       const cssH = r.height || (window.innerHeight - 128);
@@ -1216,8 +1236,8 @@ void main(){
         restDrawn = false;
       }
       unit = Math.min(W / (cssW < 640 ? 468 : 720), H / 440);
-      const maxTex = (window.devicePixelRatio || 1) >= 1.5 ? 1280 : 1024;
-      const want = Math.min(maxTex, Math.max(768, Math.round(CW * unit * 1.35)));
+      const maxTex = window.innerWidth < 1024 ? 768 : ((window.devicePixelRatio || 1) >= 1.5 ? 1280 : 1024);
+      const want = Math.min(maxTex, Math.max(window.innerWidth < 1024 ? 512 : 768, Math.round(CW * unit * 1.35)));
       if (list.length && (want !== texW || !lastUploadedSignature)) paintAll(want);
     }
 
@@ -1536,11 +1556,11 @@ void main(){
           const realIdx = mod(Math.round(L.P), realCount);
           const item = rawCards[realIdx];
           const v = (e.clientY - r.top - r.height / 2) / Math.max(0.01, unitCss);
-          if (u >= 20 && u <= 135 && v >= 98 && v <= 165 && item && options.onInquireClick) {
+          if (u >= 26 && u <= 126 && v >= 104 && v <= 156 && item && options.onInquireClick) {
             options.onInquireClick(item, realIdx);
             return;
           }
-          // Otherwise open product detail showcase!
+          // Otherwise open 3D box / brochure / inquiry directly
           if (item && options.onFrontClick) {
             options.onFrontClick(item, realIdx);
           }

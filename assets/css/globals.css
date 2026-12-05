@@ -21,10 +21,71 @@
   --radius-control-md: 18px;
   --radius-control-lg: 20px;
   --radius-control-xl: 24px;
+  --button-py-sm: 0.5rem;
+  --button-px-sm: 1rem;
+  --button-text-sm: 0.875rem;
+  --button-leading-sm: 1.25rem;
+  --button-radius-sm: var(--radius-md);
+  --button-py-md: 0.75rem;
+  --button-px-md: 1.5rem;
+  --button-text-md: 0.875rem;
+  --button-leading-md: 1.25rem;
+  --button-radius-md: var(--radius-lg);
+  --button-py-lg: 1rem;
+  --button-px-lg: 2rem;
+  --button-text-lg: 1rem;
+  --button-leading-lg: 1.5rem;
+  --button-radius-lg: var(--radius-xl);
 }
 
 @keyframes ax-fade-in {
   from {
     opacity: 0;
   }
+}
+
+@keyframes mask-button-in {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes mask-button-out {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+.animate-mask-nature-in {
+  animation: mask-button-in 520ms steps(22) forwards;
+}
+
+.animate-mask-nature-out {
+  animation: mask-button-out 450ms steps(22) forwards;
+}
+
+.animate-mask-urban-in {
+  animation: mask-button-in 560ms steps(29) forwards;
+}
+
+.animate-mask-urban-out {
+  animation: mask-button-out 480ms steps(29) forwards;
+}
+
+.animate-mask-forest-in {
+  animation: mask-button-in 760ms steps(70) forwards;
+}
+
+.animate-mask-forest-out {
+  animation: mask-button-out 620ms steps(70) forwards;
 }

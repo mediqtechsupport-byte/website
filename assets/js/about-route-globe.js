@@ -27,6 +27,7 @@
   // Expose geographic dot & island data for the Brands & Partners Wireframe Dotted Globe
   window.MEDIQ_WORLD_DOTS = WORLD_DOTS;
   window.MEDIQ_PH_ISLANDS = PH_ISLANDS;
+  window.MEDIQ_WORLD_DOTS = WORLD_DOTS;
 
   // 5. Global Healthcare Innovation Partners (Northern & Southern Corridors)
   var GLOBAL_HUBS = [

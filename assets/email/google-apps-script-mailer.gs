@@ -143,10 +143,132 @@ function buildSenderConfirmationHtml_(data) {
   );
 }
 
+function buildStaffInviteHtml_(data) {
+  var fullName = escapeHtml_(data.full_name || 'Team Member');
+  var recipientEmail = escapeHtml_(data.to || '');
+  var roleLabel = escapeHtml_(data.role_label || 'Employee Portal');
+  var department = escapeHtml_(data.department || 'Operations');
+  var position = escapeHtml_(data.position || 'Staff');
+  var invitedByName = escapeHtml_(data.invited_by_name || 'MEDIQ Admin');
+  var invitedByRole = escapeHtml_(String(data.invited_by_role || 'ADMIN').toUpperCase());
+  var acceptUrl = escapeHtml_(data.accept_url || '');
+  var refId = escapeHtml_(data.reference || 'INV-MEDIQ');
+  var ts = escapeHtml_(data.submitted_at || Utilities.formatDate(new Date(), 'Asia/Manila', 'MMM dd, yyyy \u00b7 h:mm a'));
+
+  return (
+    '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#eef3f9;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;color:#0f172a;">' +
+    '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#eef3f9;padding:28px 16px;"><tr><td align="center">' +
+    '<table role="presentation" width="580" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #d9e3f0;">' +
+      '<tr><td style="background:#05132e;padding:28px 34px 30px;">' +
+        '<table width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:24px;"><tr>' +
+          '<td align="left" valign="middle">' +
+            '<table cellspacing="0" cellpadding="0" border="0"><tr>' +
+              '<td valign="middle" style="padding-right:10px;"><span style="display:inline-block;width:9px;height:9px;border-radius:999px;background:#34d399;"></span></td>' +
+              '<td valign="middle"><img src="cid:mediqLogo" alt="MEDIQ PHARMA" height="22" style="display:block;height:22px;width:auto;border:0;" /></td>' +
+            '</tr></table>' +
+          '</td>' +
+          '<td align="right" valign="middle" style="font-size:12px;color:#93c5fd;">' + ts + '</td>' +
+        '</tr></table>' +
+        '<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#6ee7b7;">STAFF PORTAL INVITATION</p>' +
+        '<h1 style="margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:700;color:#ffffff;">You&#39;re invited to MEDIQ Digital Forms, ' + fullName + '</h1>' +
+        '<p style="margin:0 0 22px;font-size:14.5px;line-height:1.45;color:#cbd5e1;">Invited by ' + invitedByName + ' &bull; MEDIQ Paperless Forms &amp; Approval Portal</p>' +
+        '<table cellspacing="0" cellpadding="0" border="0"><tr>' +
+          '<td valign="middle" style="padding-right:10px;"><span style="display:inline-block;padding:6px 15px;border-radius:999px;background:#38a3f1;color:#041022;font-size:12px;font-weight:700;">' + roleLabel + '</span></td>' +
+          '<td valign="middle"><span style="display:inline-block;padding:5px 15px;border-radius:999px;border:1px solid #1e604e;background:#0a2a24;color:#a7f3d0;font-size:12px;font-family:monospace;">' + refId + '</span></td>' +
+        '</tr></table>' +
+      '</td></tr>' +
+      '<tr><td style="padding:30px 34px 28px;background:#ffffff;">' +
+        '<p style="margin:0 0 22px;font-size:14px;line-height:1.65;color:#334155;">You have been invited to join the <strong>MEDIQ Pharma and Medical Supplies Distribution Inc.</strong> Paperless Digital Forms Portal. Review your assigned workspace details below and click <strong>Accept Invitation</strong> to set your private password.</p>' +
+        '<table width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;margin-bottom:20px;"><tr>' +
+          '<td width="50%" valign="top" style="padding:14px 12px 14px 0;"><p style="margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;">ASSIGNED PORTAL</p><p style="margin:0;font-size:14px;font-weight:600;color:#0a1d40;">' + roleLabel + '</p></td>' +
+          '<td width="50%" valign="top" style="padding:14px 0 14px 12px;"><p style="margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;">DEPARTMENT &amp; POSITION</p><p style="margin:0;font-size:14px;font-weight:600;color:#0a1d40;">' + department + ' &middot; ' + position + '</p></td>' +
+        '</tr><tr>' +
+          '<td width="50%" valign="top" style="padding:0 12px 14px 0;"><p style="margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;">AUTHORIZED EMAIL</p><p style="margin:0;font-size:13.5px;font-weight:500;color:#0284c7;">' + recipientEmail + '</p></td>' +
+          '<td width="50%" valign="top" style="padding:0 0 14px 12px;"><p style="margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748b;">INVITED BY</p><p style="margin:0;font-size:14px;font-weight:600;color:#0a1d40;">' + invitedByName + '</p></td>' +
+        '</tr></table>' +
+        '<div style="margin:0 0 24px;padding:16px 18px;background:#f0f6fc;border-left:3px solid #38a3f1;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.6;color:#1e293b;">Your account remains inactive until you accept this invitation and create your private password. This activation link is valid for <strong>7 days</strong>.</div>' +
+        '<table cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px;"><tr><td style="border-radius:999px;background:#05132e;">' +
+          '<a href="' + acceptUrl + '" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">Accept Invitation &amp; Activate Account &rarr;</a>' +
+        '</td></tr></table>' +
+        '<p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;">If the button does not open, copy and paste this link into your browser:<br/>' +
+        '<a href="' + acceptUrl + '" style="color:#0284c7;word-break:break-all;">' + acceptUrl + '</a></p>' +
+      '</td></tr>' +
+      '<tr><td style="background:#061634;padding:20px 34px;font-size:12px;line-height:1.6;color:#93c5fd;">' +
+        '<strong style="color:#ffffff;">MEDIQ Pharma Inc.</strong> &middot; Digital Forms &amp; Approval Desk<br/>' +
+        '<span style="color:#94a3b8;">Marikina &ndash; Pasig, Metro Manila &middot; Exclusive Distributor of Rayner UK</span>' +
+      '</td></tr>' +
+    '</table></td></tr></table></body></html>'
+  );
+}
+
 function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     var data = JSON.parse(raw);
+    var logoBlob = getLogoInlineBlob_();
+
+    // Branch 1A: MEDIQ Digital Forms — Form Submission / Stage 1 / Boss Approval Email Alerts
+    if (data.type === 'form_notification' || data.type === 'custom_email') {
+      var notifyTo = String(data.to || '').trim();
+      var notifySubject = String(data.subject || '[MEDIQ Forms] Portal Notification').trim();
+      var notifyHtml = String(data.htmlBody || '');
+      var notifyPlain = String(data.plainBody || 'You have a new update in MEDIQ Digital Forms.');
+      if (!notifyTo || !notifyHtml) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Missing recipient or email content' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      MailApp.sendEmail({
+        to: notifyTo,
+        name: String(data.senderName || MEDIQ_SENDER_NAME),
+        replyTo: MEDIQ_TARGET_EMAIL,
+        subject: notifySubject,
+        body: notifyPlain,
+        htmlBody: notifyHtml,
+        inlineImages: { mediqLogo: logoBlob }
+      });
+
+      return ContentService.createTextOutput(
+        JSON.stringify({ ok: true, mode: 'form_notification', reference: data.reference || '' })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Branch 1B: MEDIQ Digital Forms — Staff / Co-Boss Invitation Email
+    if (data.type === 'staff_invite') {
+      var inviteTo = String(data.to || '').trim();
+      var inviteUrl = String(data.accept_url || '').trim();
+      if (!inviteTo || !inviteUrl) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Missing recipient or acceptance URL' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      var inviteRef = data.reference || ('INV-' + String(Date.now()).slice(-6));
+      data.reference = inviteRef;
+      if (!data.submitted_at) {
+        data.submitted_at = Utilities.formatDate(new Date(), 'Asia/Manila', 'MMM dd, yyyy \u00b7 h:mm a');
+      }
+      var inviteSubject = data.subject || ('[MEDIQ Portal Invitation] Accept Your ' + (data.role_label || 'Staff') + ' Access');
+      var plainFallback = data.plainBody || (
+        'Hi ' + (data.full_name || 'Team Member') + ',\n\n' +
+        'You have been invited to join MEDIQ Pharma Digital Forms as ' + (data.role_label || 'Employee Portal') + '.\n' +
+        'Accept your invitation and set your password here:\n' + inviteUrl + '\n\n' +
+        'MEDIQ Pharma Inc.'
+      );
+
+      MailApp.sendEmail({
+        to: inviteTo,
+        name: MEDIQ_SENDER_NAME,
+        replyTo: MEDIQ_TARGET_EMAIL,
+        subject: inviteSubject,
+        body: plainFallback,
+        htmlBody: buildStaffInviteHtml_(data),
+        inlineImages: { mediqLogo: logoBlob }
+      });
+
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, mode: 'staff_invite', reference: inviteRef }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Branch 2: Main Website Contact Inquiry & Auto-Responder (unchanged)
     var senderEmail = data.email_address || data.email;
     var senderName = data.contact_name || data.name;
     if (!senderEmail || !senderName) {
@@ -154,7 +276,6 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    var logoBlob = getLogoInlineBlob_();
     var refId = data.reference || data.referenceId || ('MQ-' + String(Date.now()).slice(-6));
     data.reference = refId;
     if (!data.submitted_at && !data.submittedAt) {
