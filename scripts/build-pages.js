@@ -7,11 +7,19 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'dist-cf');
 const MAX_CF_FILE_BYTES = 24 * 1024 * 1024; // Safety margin below Cloudflare Pages' 25 MiB cap
 
-// Public surface area strictly limited to production website entrypoint + robots.txt
+// Public surface area strictly limited to production website pages, favicons, SEO & legal files.
 // Internal previews (vision-hero.html, mediq-inquiry-email-*.html, splash.html) are excluded.
 const ROOT_PUBLIC_FILES = [
   'index.html',
+  'privacy.html',
+  'terms.html',
+  '404.html',
   'robots.txt',
+  'sitemap.xml',
+  'site.webmanifest',
+  'favicon.svg',
+  'favicon.ico',
+  'apple-touch-icon.png',
 ];
 
 const WELL_KNOWN_FILES = [
@@ -80,12 +88,12 @@ copyDirClean(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'), stats);
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.google-analytics.com",
   "media-src 'self' blob:",
-  "connect-src 'self' blob: data: https://raw.githubusercontent.com https://challenges.cloudflare.com",
+  "connect-src 'self' blob: data: https://raw.githubusercontent.com https://challenges.cloudflare.com https://vitals.vercel-insights.com https://www.google-analytics.com https://region1.google-analytics.com",
   "frame-src https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "object-src 'none'",

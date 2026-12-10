@@ -1,8 +1,8 @@
 'use strict';
 
-// Public, non-secret client security configuration for Vercel deployments.
-// Returns ONLY the public Cloudflare Turnstile sitekey (when configured in Vercel env vars)
-// so #quote-form auto-enables Turnstile without ever exposing secrets or backend URLs.
+// Public, non-secret client security & analytics configuration for Vercel deployments.
+// Returns ONLY public identifiers (Turnstile sitekey, optional GA4 measurement ID)
+// so forms & consent-gated analytics activate automatically without exposing secrets.
 
 module.exports = function handler(req, res) {
   const method = String(req.method || 'GET').toUpperCase();
@@ -18,6 +18,7 @@ module.exports = function handler(req, res) {
   }
 
   const siteKey = String(process.env.TURNSTILE_SITEKEY || '').trim();
+  const gaMeasurementId = String(process.env.GA_MEASUREMENT_ID || '').trim();
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   res.statusCode = 200;
   if (method === 'HEAD') {
@@ -27,5 +28,6 @@ module.exports = function handler(req, res) {
   res.end(JSON.stringify({
     turnstileEnabled: siteKey.length > 0 && String(process.env.TURNSTILE_SECRET || '').trim().length > 0,
     turnstileSiteKey: siteKey,
+    gaMeasurementId: /^G-[A-Z0-9]{6,16}$/i.test(gaMeasurementId) ? gaMeasurementId : '',
   }));
 };

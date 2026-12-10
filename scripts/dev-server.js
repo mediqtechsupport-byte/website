@@ -61,6 +61,8 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf',
   '.pdf': 'application/pdf',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 function isCacheableStaticAsset(urlPath, ext) {
@@ -118,6 +120,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/') pathname = '/index.html';
+  else if (pathname === '/privacy') pathname = '/privacy.html';
+  else if (pathname === '/terms') pathname = '/terms.html';
 
   const relPath = pathname.replace(/^\/+/, '');
   let filePath = path.resolve(ROOT, relPath);
@@ -135,8 +139,19 @@ const server = http.createServer((req, res) => {
       stat = fs.statSync(filePath);
     }
   } catch (_) {
-    res.writeHead(404);
-    res.end('Not Found');
+    const notFoundPath = path.join(ROOT, '404.html');
+    if (fs.existsSync(notFoundPath)) {
+      const notFoundHtml = fs.readFileSync(notFoundPath);
+      res.writeHead(404, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-cache',
+        'Content-Length': notFoundHtml.length,
+      });
+      res.end(method === 'HEAD' ? undefined : notFoundHtml);
+    } else {
+      res.writeHead(404);
+      res.end('Not Found');
+    }
     return;
   }
 

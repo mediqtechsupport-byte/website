@@ -3,3 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /assets/email/
 Disallow: /scratch/
+
+Sitemap: https://mediqvision.com/sitemap.xml
