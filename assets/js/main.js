@@ -1332,21 +1332,134 @@
   });
 
   const quoteForm = document.getElementById('quote-form');
+  // Hardened Coming Soon inline notification form handler (validation + honeypot + cooldown)
+  window.handleMediqComingSoonSubmit = function (event, formEl) {
+    if (event) event.preventDefault();
+    if (!formEl || formEl.dataset.submitting === 'true') return false;
+    const now = Date.now();
+    const lastTs = Number(formEl.dataset.lastSubmitTs || '0');
+    if (lastTs && now - lastTs < 10000) return false;
+
+    const hp = formEl.querySelector('input[name="company_website"]');
+    const inp = formEl.querySelector('input[type="email"]');
+    const btn = formEl.querySelector('button[type="submit"]');
+    if (!inp || !btn) return false;
+
+    // Silent honeypot discard for automated bots
+    if (hp && hp.value.trim()) {
+      inp.value = '';
+      btn.textContent = 'Notified';
+      btn.classList.add('is-done');
+      setTimeout(() => {
+        btn.textContent = 'Notify me';
+        btn.classList.remove('is-done');
+      }, 3000);
+      return false;
+    }
+
+    const emailVal = inp.value.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailVal || emailVal.length > 160 || !emailRe.test(emailVal)) {
+      inp.setCustomValidity('Please enter a valid institutional email address.');
+      inp.reportValidity();
+      inp.setCustomValidity('');
+      return false;
+    }
+
+    formEl.dataset.submitting = 'true';
+    formEl.dataset.lastSubmitTs = String(now);
+    inp.value = '';
+    btn.disabled = true;
+    btn.textContent = 'Notified';
+    btn.classList.add('is-done');
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Notify me';
+      btn.classList.remove('is-done');
+      formEl.dataset.submitting = 'false';
+    }, 3000);
+    return false;
+  };
+
   const formFeedback = document.getElementById('form-feedback');
   if (quoteForm && formFeedback) {
     const TARGET_EMAIL = 'mediqtechsupport@gmail.com';
-    // Option A (100% Free Unlimited, sends FROM "MEDIQ Pharma Inc." with inline PNG logo + auto-reply):
-    //   Paste your deployed Google Apps Script Web App URL from assets/email/google-apps-script-mailer.gs.
-    const CUSTOM_MAILER_URL = 'https://script.google.com/macros/s/AKfycbxTjRceXQDTpnc_oEbwVSMH6eHfW2N1xtLaeLEwoNBUqV38dcgbZFMqPG2X0Cp5nbYD/exec';
-    // Option B (EmailJS - matches {{contact_name}}, {{organization}}, {{email_address}}, {{inquiry_topic}}, {{reference}}, {{submitted_at}}, {{message}}):
-    const EMAILJS_CONFIG = {
-      serviceId: '',
-      publicKey: '',
-      adminTemplateId: '',
-      confirmationTemplateId: ''
+    const INQUIRY_API_ENDPOINT = '/api/inquiry';
+    const SECURITY_CONFIG_ENDPOINT = '/api/security-config';
+    const EMAIL_REGEX = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+    const CLIENT_COOLDOWN_MS = 15000;
+
+    let formStartedAt = Date.now();
+    let lastSubmittedAt = 0;
+    let turnstileRequired = false;
+    let turnstileWidgetId = null;
+    let turnstileToken = '';
+
+    const turnstileWrap = document.getElementById('inq-turnstile-wrap');
+    const turnstileMount = document.getElementById('inq-turnstile-widget');
+
+    const resetTurnstileWidget = () => {
+      turnstileToken = '';
+      if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try {
+          window.turnstile.reset(turnstileWidgetId);
+        } catch (_) {}
+      }
     };
-    // Option C (Formspree endpoint, e.g. 'https://formspree.io/f/your_form_id'):
-    const FORMSPREE_URL = '';
+
+    const mountTurnstile = (siteKey) => {
+      if (!siteKey || !turnstileWrap || !turnstileMount) return;
+      turnstileRequired = true;
+      turnstileWrap.classList.remove('hidden');
+
+      const renderWidget = () => {
+        if (!window.turnstile || typeof window.turnstile.render !== 'function') return;
+        if (turnstileWidgetId !== null) return;
+        turnstileWidgetId = window.turnstile.render(turnstileMount, {
+          sitekey: siteKey,
+          theme: 'dark',
+          action: 'contact_inquiry',
+          appearance: 'interaction-only',
+          callback: (token) => {
+            turnstileToken = String(token || '');
+          },
+          'expired-callback': () => {
+            turnstileToken = '';
+          },
+          'error-callback': () => {
+            turnstileToken = '';
+          }
+        });
+      };
+
+      if (window.turnstile && typeof window.turnstile.render === 'function') {
+        renderWidget();
+        return;
+      }
+
+      if (!document.querySelector('script[data-mediq-turnstile="1"]')) {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.setAttribute('data-mediq-turnstile', '1');
+        script.addEventListener('load', renderWidget, { once: true });
+        document.head.appendChild(script);
+      }
+    };
+
+    // Discover public Turnstile sitekey from Vercel serverless config (fails quietly on local static preview)
+    if (typeof fetch === 'function' && window.location.protocol !== 'file:') {
+      fetch(SECURITY_CONFIG_ENDPOINT, { method: 'GET', credentials: 'same-origin' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((cfg) => {
+          if (cfg && cfg.turnstileEnabled && cfg.turnstileSiteKey) {
+            mountTurnstile(cfg.turnstileSiteKey);
+          }
+        })
+        .catch(() => {});
+    }
+
     const topicButtons = Array.from(document.querySelectorAll('#contact-topic-pills [data-contact-topic]'));
     const subjectHiddenInput = quoteForm.querySelector('#inq-subject');
 
@@ -1453,7 +1566,7 @@
 
     const setFeedbackWithMailto = (text, colorClass, mailtoHref, linkLabel) => {
       formFeedback.textContent = text;
-      formFeedback.className = `text-[12px] font-semibold ${colorClass}`;
+      formFeedback.className = `cnt-span-2 text-[12px] font-semibold ${colorClass}`;
       if (mailtoHref && linkLabel) {
         const sep = document.createTextNode(' ');
         const a = document.createElement('a');
@@ -1467,19 +1580,50 @@
 
     quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = quoteForm.querySelector('#inq-name')?.value.trim();
-      const clinic = quoteForm.querySelector('#inq-clinic')?.value.trim();
-      const email = quoteForm.querySelector('#inq-email')?.value.trim();
+      const now = Date.now();
+      const name = quoteForm.querySelector('#inq-name')?.value.trim() || '';
+      const clinic = quoteForm.querySelector('#inq-clinic')?.value.trim() || '';
+      const email = quoteForm.querySelector('#inq-email')?.value.trim() || '';
       const phoneVal = quoteForm.querySelector('#inq-phone')?.value.trim() || '';
       const productVal = productSelect ? productSelect.value.trim() : (quoteForm.querySelector('#inq-product')?.value.trim() || '');
-      const subjectVal = quoteForm.querySelector('#inq-subject')?.value.trim();
+      const subjectVal = quoteForm.querySelector('#inq-subject')?.value.trim() || '';
       const messageVal = quoteForm.querySelector('#inq-message')?.value.trim() || '';
+      const honeypotVal = quoteForm.querySelector('#inq-website')?.value.trim() || '';
       const consent = quoteForm.querySelector('#inq-consent');
       const submitBtn = quoteForm.querySelector('button[type="submit"]');
 
-      if (!name || !clinic || !email) {
+      // Silent bot trap
+      if (honeypotVal) {
+        quoteForm.reset();
+        return;
+      }
+
+      if (lastSubmittedAt && now - lastSubmittedAt < CLIENT_COOLDOWN_MS) {
+        const waitSec = Math.ceil((CLIENT_COOLDOWN_MS - (now - lastSubmittedAt)) / 1000);
+        setFeedbackWithMailto(
+          `Please wait ${waitSec} seconds before submitting another inquiry.`,
+          'text-ray'
+        );
+        return;
+      }
+
+      if (!name || name.length < 2 || !clinic || clinic.length < 2 || !email) {
         setFeedbackWithMailto(
           'Please complete your Full Name, Hospital / Clinic, and Email.',
+          'text-ray'
+        );
+        return;
+      }
+      if (!EMAIL_REGEX.test(email) || email.length > 160) {
+        setFeedbackWithMailto(
+          'Please enter a valid email address.',
+          'text-ray'
+        );
+        return;
+      }
+      if (name.length > 120 || clinic.length > 160 || phoneVal.length > 40 || messageVal.length > 2500) {
+        setFeedbackWithMailto(
+          'One or more fields exceed the allowed character limit.',
           'text-ray'
         );
         return;
@@ -1492,17 +1636,30 @@
         return;
       }
 
+      const activeTurnstileToken =
+        turnstileToken ||
+        (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.getResponse === 'function'
+          ? String(window.turnstile.getResponse(turnstileWidgetId) || '')
+          : '');
+
+      if (turnstileRequired && !activeTurnstileToken) {
+        setFeedbackWithMailto(
+          'Please complete the security check before submitting your inquiry.',
+          'text-ray'
+        );
+        return;
+      }
+
       const selectedTopic = subjectVal || selectedInquiryTopic;
       const selected = productVal
         ? (selectedTopic ? `${selectedTopic} · ${productVal}` : productVal)
         : (selectedTopic || 'General Institutional Inquiry');
-      const referenceId = 'MQ-' + String(Date.now()).slice(-6);
-      const submittedAt = new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' });
+      const fallbackReferenceId = 'MQ-' + String(now).slice(-6);
       const emailSubject = selected
-        ? `[MEDIQ Inquiry] ${name} (${clinic}) — ${selected} [${referenceId}]`
-        : `[MEDIQ Inquiry] ${name} (${clinic}) [${referenceId}]`;
+        ? `[MEDIQ Inquiry] ${name} (${clinic}) — ${selected} [${fallbackReferenceId}]`
+        : `[MEDIQ Inquiry] ${name} (${clinic}) [${fallbackReferenceId}]`;
       const emailBody =
-        `Reference: ${referenceId}\n` +
+        `Reference: ${fallbackReferenceId}\n` +
         `Name: ${name}\n` +
         `Organization / Clinic: ${clinic}\n` +
         `Sender Email: ${email}\n` +
@@ -1517,113 +1674,58 @@
       const resetFormState = () => {
         quoteForm.reset();
         selectedInquiryTopic = '';
+        formStartedAt = Date.now();
+        resetTurnstileWidget();
         if (topicButtons.length > 0) activateTopicPill(topicButtons[0]);
         if (productSelect) productSelect.dispatchEvent(new Event('change'));
         syncRequestSummary();
         syncRequiredCounter();
       };
 
-      // In live user browsers online:
-      //   1. Prefer CUSTOM_MAILER_URL (Google Apps Script) OR EMAILJS_CONFIG (passes exact {{contact_name}}, {{organization}}, {{email_address}}, {{inquiry_topic}}, {{reference}}, {{submitted_at}}, {{message}} template variables)
-      //   2. Fall back to FormSubmit AJAX (_template: table) and always show the on-page MEDIQ Confirmation Receipt Modal.
+      // Submit exclusively to our same-origin hardened Vercel Serverless Function (/api/inquiry)
+      // so backend mail credentials and Apps Script URLs are NEVER exposed in client-side code.
       if (!navigator.webdriver && navigator.onLine && typeof fetch === 'function') {
         if (submitBtn) submitBtn.disabled = true;
-        setFeedbackWithMailto(`Sending inquiry directly to ${TARGET_EMAIL}...`, 'text-sky');
-        const templateParams = {
+        setFeedbackWithMailto('Sending inquiry securely to MEDIQ Support Desk...', 'text-sky');
+
+        const apiPayload = {
           contact_name: name,
           organization: clinic,
           email_address: email,
-          mobile_viber: phoneVal || 'Not provided',
-          product: productVal || 'Not specified',
+          mobile_viber: phoneVal,
+          product: productVal,
           inquiry_topic: selected,
-          reference: referenceId,
-          submitted_at: submittedAt,
-          message:
-            (phoneVal ? `Mobile / Viber: ${phoneVal}\n` : '') +
-            (productVal ? `Product / Lens: ${productVal}\n\n` : '') +
-            (messageVal || '(No additional message provided)'),
-          subject: emailSubject,
-          from_name: 'MEDIQ Pharma Inc.',
-          to_email: TARGET_EMAIL,
-          reply_to: email
+          message: messageVal,
+          consent: true,
+          website_url: honeypotVal,
+          form_started_at: formStartedAt,
+          turnstile_token: activeTurnstileToken
         };
+
         try {
-          let ok = false;
-          if (CUSTOM_MAILER_URL) {
-            const customRes = await fetch(CUSTOM_MAILER_URL, {
-              method: 'POST',
-              redirect: 'follow',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(templateParams)
-            });
-            try {
-              const payload = await customRes.json();
-              ok = customRes.ok && payload && payload.ok !== false;
-            } catch (_) {
-              ok = customRes.ok;
-            }
-          } else if (EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.adminTemplateId) {
-            const sendEjs = (tid, params) => fetch('https://api.emailjs.com/api/v1.0/email/send', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                service_id: EMAILJS_CONFIG.serviceId,
-                template_id: tid,
-                user_id: EMAILJS_CONFIG.publicKey,
-                template_params: params
-              })
-            });
-            const adminRes = await sendEjs(EMAILJS_CONFIG.adminTemplateId, templateParams);
-            ok = adminRes.ok;
-            if (ok && EMAILJS_CONFIG.confirmationTemplateId) {
-              await sendEjs(EMAILJS_CONFIG.confirmationTemplateId, {
-                ...templateParams,
-                to_email: email,
-                reply_to: TARGET_EMAIL
-              }).catch(() => {});
-            }
-          } else if (FORMSPREE_URL) {
-            const fsRes = await fetch(FORMSPREE_URL, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json'
-              },
-              body: JSON.stringify(templateParams)
-            });
-            ok = fsRes.ok;
-          } else {
-            const autoReplyMsg =
-              `Thank you, ${name}, for contacting MEDIQ Pharma and Medical Supplies Distribution Inc. ` +
-              `We have received your ${selected || 'institutional'} inquiry (${referenceId}) for ${clinic} and our team will respond shortly. ` +
-              `Direct assistance: Mobile/Viber +63 945 795 4365 | Telegram t.me/mediqpharma | Email mediqtechsupport@gmail.com`;
-            const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json'
-              },
-              body: JSON.stringify({
-                Reference: `${referenceId} (${submittedAt})`,
-                Contact_Name: name,
-                Organization: clinic,
-                Email_Address: email,
-                Mobile_Viber: phoneVal || 'Not provided',
-                Product_Portfolio: productVal || 'Not specified',
-                Inquiry_Topic: selected,
-                Message: messageVal || '(No additional message provided)',
-                email,
-                _replyto: email,
-                _subject: emailSubject,
-                _template: 'table',
-                _autoresponse: autoReplyMsg
-              })
-            });
-            ok = res.ok;
+          const res = await fetch(INQUIRY_API_ENDPOINT, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              'X-MEDIQ-Requested-With': 'fetch'
+            },
+            body: JSON.stringify(apiPayload)
+          });
+
+          let payload = null;
+          try {
+            payload = await res.json();
+          } catch (_) {
+            payload = null;
           }
-          if (ok) {
+
+          if (res.ok && payload && payload.ok) {
+            const confirmedRef = String(payload.reference || fallbackReferenceId);
+            lastSubmittedAt = Date.now();
             setFeedbackWithMailto(
-              `Confirmed (${referenceId})! Message received by MEDIQ Support Desk.`,
+              `Confirmed (${confirmedRef})! Message received by MEDIQ Support Desk.`,
               'text-emerald-400',
               mailtoHref,
               'Open Mail Copy'
@@ -1634,26 +1736,38 @@
               email,
               topic: selected || 'General Institutional Inquiry',
               message: messageVal,
-              referenceId
+              referenceId: confirmedRef
             });
             resetFormState();
-          } else {
-            throw new Error('Mail dispatch error');
+            return;
           }
-        } catch (_) {
+
+          // Validation, Turnstile, or rate-limit errors: surface clear guidance without wiping form
+          if (res.status === 400 || res.status === 403 || res.status === 429) {
+            resetTurnstileWidget();
+            setFeedbackWithMailto(
+              (payload && payload.error) || 'Unable to verify your submission. Please check your entries and try again.',
+              'text-ray'
+            );
+            return;
+          }
+
+          // Server/deployment unavailable (e.g. static local preview without Vercel runtime): offer clean mailto fallback
+          resetTurnstileWidget();
           setFeedbackWithMailto(
-            `Inquiry prepared for ${TARGET_EMAIL} —`,
+            (payload && payload.error) || `Inquiry prepared for ${TARGET_EMAIL} —`,
             'text-sky',
             mailtoHref,
             'Send in Email App ->'
           );
-          const mailTrigger = document.createElement('a');
-          mailTrigger.href = mailtoHref;
-          mailTrigger.style.display = 'none';
-          document.body.appendChild(mailTrigger);
-          mailTrigger.click();
-          mailTrigger.remove();
-          resetFormState();
+        } catch (_) {
+          resetTurnstileWidget();
+          setFeedbackWithMailto(
+            `Unable to reach the inquiry server. Send directly to ${TARGET_EMAIL} —`,
+            'text-sky',
+            mailtoHref,
+            'Send in Email App ->'
+          );
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
@@ -4519,7 +4633,7 @@
             bio.disconnect();
             initClinical3DBench();
           }
-        }, { rootMargin: '250px 0px', threshold: 0.01 });
+        }, { rootMargin: '0px', threshold: 0.1 });
         bio.observe(c.closest('section') || c.parentElement || c);
       } else {
         initClinical3DBench();
@@ -4535,7 +4649,7 @@
           bio.disconnect();
           initClinical3DBench();
         }
-      }, { rootMargin: '250px 0px', threshold: 0.01 });
+      }, { rootMargin: '0px', threshold: 0.1 });
       bio.observe(c.closest('section') || c.parentElement || c);
     } else if (c) {
       initClinical3DBench();
@@ -5262,7 +5376,7 @@ void main() {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { isVisible = en.isIntersecting; });
       syncSilkLoop();
-    }, { rootMargin: '160px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px', threshold: 0.05 });
     io.observe(wavesShaderCanvas.parentElement || wavesShaderCanvas);
   } else {
     isVisible = true;
@@ -8021,7 +8135,7 @@ function initAboutDeckController() {
     if (forgeMediaBox && !forgeMediaBox.getAttribute('data-mobile-banner')) {
       forgeMediaBox.setAttribute('data-mobile-banner', 'Who We Are');
     }
-    function mountAboutMobileStepper(mediaBox, totalCount, onPrev, onNext) {
+    function mountAboutMobileStepper(mediaBox, totalCount, onPrev, onNext, stickyEl) {
       if (!mediaBox) return { setStage() {} };
       let wrap = mediaBox.querySelector('.abt-mobile-stepper');
       if (!wrap) {
@@ -8058,23 +8172,32 @@ function initAboutDeckController() {
           onNext();
         });
       }
-      if (!mediaBox._abtSwipeBound) {
-        mediaBox._abtSwipeBound = true;
-        let sx = 0, sy = 0;
-        mediaBox.addEventListener('touchstart', (e) => {
+      // Full-stage vertical swipe assist on mobile so seniors can swipe ANYWHERE (image OR text cards)
+      const swipeHost = stickyEl || mediaBox;
+      if (swipeHost && !swipeHost._abtSwipeBound) {
+        swipeHost._abtSwipeBound = true;
+        let sx = 0, sy = 0, startInnerTop = 0, innerScroller = null;
+        swipeHost.addEventListener('touchstart', (e) => {
           if (!e.touches || e.touches.length !== 1) return;
           sx = e.touches[0].clientX;
           sy = e.touches[0].clientY;
+          innerScroller = swipeHost.querySelector(':scope > .relative.z-10');
+          startInnerTop = innerScroller ? innerScroller.scrollTop : 0;
         }, { passive: true });
-        mediaBox.addEventListener('touchend', (e) => {
+        swipeHost.addEventListener('touchend', (e) => {
           if (window.innerWidth > 1023 || !e.changedTouches || !e.changedTouches.length) return;
-          if (e.target && e.target.closest && e.target.closest('.abt-mobile-stepper')) return;
+          if (e.target && e.target.closest && e.target.closest('.abt-mobile-stepper, .abt-scroll-dock, button, a')) return;
           const dx = sx - e.changedTouches[0].clientX;
           const dy = sy - e.changedTouches[0].clientY;
-          if (Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx) * 1.25) {
-            if (dy > 0) onNext();
-            else onPrev();
+          if (Math.abs(dy) < 34 || Math.abs(dy) <= Math.abs(dx) * 1.15) return;
+          // Respect inner card scroll only if the user actually scrolled a tall text container mid-gesture
+          if (innerScroller) {
+            const maxInner = Math.max(0, innerScroller.scrollHeight - innerScroller.clientHeight);
+            const movedInner = Math.abs(innerScroller.scrollTop - startInnerTop);
+            if (maxInner > 6 && movedInner > 14) return;
           }
+          if (dy > 0) onNext();
+          else onPrev();
         }, { passive: true });
       }
       return {
@@ -8083,26 +8206,163 @@ function initAboutDeckController() {
         }
       };
     }
+
+    // Minimal Image-2-style bottom guide bar ("01 / 03 | SCROLL FOR OUR MISSION ↓" + clickable progress segments)
+    function mountAboutScrollDock(stickyEl, config) {
+      if (!stickyEl) return { setStage() {} };
+      const { stageTitles, nextSectionLabel, onJump, onPrev, onNext } = config;
+      const total = stageTitles.length;
+      let dock = stickyEl.querySelector('.abt-scroll-dock');
+      if (!dock) {
+        dock = document.createElement('div');
+        dock.className = 'abt-scroll-dock';
+        dock.setAttribute('aria-label', 'Section scroll guide');
+
+        const row = document.createElement('div');
+        row.className = 'abt-scroll-dock__row';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'abt-scroll-prev';
+        prevBtn.setAttribute('aria-label', 'Previous item');
+        prevBtn.title = 'Previous';
+        prevBtn.innerHTML = '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.8V3.7"/><path d="M4.2 7.2 8 3.4l3.8 3.8"/></svg>';
+
+        const cueBtn = document.createElement('button');
+        cueBtn.type = 'button';
+        cueBtn.className = 'abt-scroll-cue';
+        cueBtn.setAttribute('aria-label', 'Advance to next section item');
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'abt-scroll-cue__count';
+        countSpan.textContent = `01 / 0${total}`;
+
+        const sepSpan = document.createElement('span');
+        sepSpan.className = 'abt-scroll-cue__sep';
+        sepSpan.setAttribute('aria-hidden', 'true');
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'abt-scroll-cue__text';
+
+        cueBtn.appendChild(countSpan);
+        cueBtn.appendChild(sepSpan);
+        cueBtn.appendChild(textSpan);
+        cueBtn.insertAdjacentHTML(
+          'beforeend',
+          '<svg class="abt-scroll-cue__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.2v9.1"/><path d="M4.2 8.8 8 12.6l3.8-3.8"/></svg>'
+        );
+
+        row.appendChild(prevBtn);
+        row.appendChild(cueBtn);
+
+        const rail = document.createElement('div');
+        rail.className = 'abt-scroll-rail';
+        rail.setAttribute('role', 'tablist');
+        rail.setAttribute('aria-label', 'Section progress');
+
+        for (let i = 0; i < total; i++) {
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'abt-scroll-rail__item';
+          itemBtn.setAttribute('aria-label', stageTitles[i]);
+          itemBtn.title = `0${i + 1} · ${stageTitles[i]}`;
+          itemBtn.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+          itemBtn.dataset.stageIdx = String(i);
+
+          const track = document.createElement('div');
+          track.className = 'abt-scroll-rail__track';
+          const fill = document.createElement('div');
+          fill.className = 'abt-scroll-rail__fill';
+          track.appendChild(fill);
+          itemBtn.appendChild(track);
+          itemBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onJump(i);
+          });
+          rail.appendChild(itemBtn);
+        }
+
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onPrev();
+        });
+        cueBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onNext();
+        });
+
+        dock.appendChild(row);
+        dock.appendChild(rail);
+
+        const ticker = stickyEl.querySelector('.abt-ticker-strip');
+        if (ticker) stickyEl.insertBefore(dock, ticker);
+        else stickyEl.appendChild(dock);
+      }
+
+      const prevBtn = dock.querySelector('.abt-scroll-prev');
+      const countSpan = dock.querySelector('.abt-scroll-cue__count');
+      const textSpan = dock.querySelector('.abt-scroll-cue__text');
+      const railItems = Array.from(dock.querySelectorAll('.abt-scroll-rail__item'));
+      const railFills = Array.from(dock.querySelectorAll('.abt-scroll-rail__fill'));
+
+      return {
+        setStage(idx) {
+          const safeIdx = Math.max(0, Math.min(total - 1, idx));
+          const isTouch = window.innerWidth <= 1023;
+          if (countSpan) countSpan.textContent = `0${safeIdx + 1} / 0${total}`;
+          if (prevBtn) prevBtn.disabled = safeIdx === 0;
+          if (textSpan) {
+            if (safeIdx < total - 1) {
+              const nextTitle = stageTitles[safeIdx + 1];
+              textSpan.textContent = isTouch ? `Swipe or tap · ${nextTitle}` : `Scroll for ${nextTitle}`;
+            } else {
+              textSpan.textContent = nextSectionLabel || 'Continue';
+            }
+          }
+          railItems.forEach((btn, i) => {
+            btn.setAttribute('aria-current', i === safeIdx ? 'true' : 'false');
+          });
+          railFills.forEach((fill, i) => {
+            fill.style.transform = i <= safeIdx ? 'scaleX(1)' : 'scaleX(0)';
+          });
+        }
+      };
+    }
+
+    const forgeStickyEl = document.getElementById('forge-about-sticky');
+    const forgeOnPrev = () => {
+      const cur = window.__forgeAbtActiveStage || 0;
+      if (cur > 0 && window.jumpForgeAboutStage) {
+        window.jumpForgeAboutStage(cur - 1);
+      } else {
+        subScroll.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    const forgeOnNext = () => {
+      const cur = window.__forgeAbtActiveStage || 0;
+      if (cur < 2 && window.jumpForgeAboutStage) {
+        window.jumpForgeAboutStage(cur + 1);
+      } else if (typeof goToSlide === 'function') {
+        goToSlide(2);
+      }
+    };
     const forgeStepper = mountAboutMobileStepper(
       forgeMediaBox,
       3,
-      () => {
-        const cur = window.__forgeAbtActiveStage || 0;
-        if (cur > 0 && window.jumpForgeAboutStage) {
-          window.jumpForgeAboutStage(cur - 1);
-        } else {
-          subScroll.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      },
-      () => {
-        const cur = window.__forgeAbtActiveStage || 0;
-        if (cur < 2 && window.jumpForgeAboutStage) {
-          window.jumpForgeAboutStage(cur + 1);
-        } else if (typeof goToSlide === 'function') {
-          goToSlide(2);
-        }
-      }
+      forgeOnPrev,
+      forgeOnNext,
+      forgeStickyEl
     );
+    const forgeScrollDock = mountAboutScrollDock(forgeStickyEl, {
+      stageTitles: ['Who We Are', 'Our Mission', 'Our Vision'],
+      nextSectionLabel: 'Next · What We Do',
+      onJump: (i) => { if (window.jumpForgeAboutStage) window.jumpForgeAboutStage(i); },
+      onPrev: forgeOnPrev,
+      onNext: forgeOnNext
+    });
     const forgeNumEl = document.getElementById('forge-abt-num');
     const forgeCatEl = document.getElementById('forge-abt-cat');
     const forgeFrameCatEl = document.getElementById('forge-abt-frame-cat');
@@ -8165,6 +8425,7 @@ function initAboutDeckController() {
         forgeMediaBox.setAttribute('data-mobile-banner', ['Who We Are', 'Our Mission', 'Our Vision'][activeStage] || 'Who We Are');
       }
       forgeStepper.setStage(activeStage);
+      forgeScrollDock.setStage(activeStage);
 
       forgeBgs.forEach((bg, idx) => {
         bg.style.opacity = idx === activeStage ? '1' : '0';
@@ -8212,26 +8473,44 @@ function initAboutDeckController() {
     if (wwdMediaBox && !wwdMediaBox.getAttribute('data-mobile-banner')) {
       wwdMediaBox.setAttribute('data-mobile-banner', 'Strategic importation and distribution');
     }
+    const wwdStickyEl = document.getElementById('wwd-forge-sticky');
+    const wwdOnPrev = () => {
+      const cur = window.__wwdForgeActiveStage || 0;
+      if (cur > 0 && window.jumpWwdForgeStage) {
+        window.jumpWwdForgeStage(cur - 1);
+      } else if (typeof goToSlide === 'function') {
+        goToSlide(1);
+      }
+    };
+    const wwdOnNext = () => {
+      const cur = window.__wwdForgeActiveStage || 0;
+      if (cur < 5 && window.jumpWwdForgeStage) {
+        window.jumpWwdForgeStage(cur + 1);
+      } else if (typeof goToSlide === 'function') {
+        goToSlide(3);
+      }
+    };
     const wwdStepper = mountAboutMobileStepper(
       wwdMediaBox,
       6,
-      () => {
-        const cur = window.__wwdForgeActiveStage || 0;
-        if (cur > 0 && window.jumpWwdForgeStage) {
-          window.jumpWwdForgeStage(cur - 1);
-        } else if (typeof goToSlide === 'function') {
-          goToSlide(1);
-        }
-      },
-      () => {
-        const cur = window.__wwdForgeActiveStage || 0;
-        if (cur < 5 && window.jumpWwdForgeStage) {
-          window.jumpWwdForgeStage(cur + 1);
-        } else if (typeof goToSlide === 'function') {
-          goToSlide(3);
-        }
-      }
+      wwdOnPrev,
+      wwdOnNext,
+      wwdStickyEl
     );
+    const wwdScrollDock = mountAboutScrollDock(wwdStickyEl, {
+      stageTitles: [
+        'Supply Chain',
+        'Product Marketing',
+        'Commercialization',
+        'Quality & Support',
+        'Professional Education',
+        'Continuity & Care'
+      ],
+      nextSectionLabel: 'Next · Our Foundation',
+      onJump: (i) => { if (window.jumpWwdForgeStage) window.jumpWwdForgeStage(i); },
+      onPrev: wwdOnPrev,
+      onNext: wwdOnNext
+    });
     const wwdForgeNumEl = document.getElementById('wwd-forge-num');
     const wwdForgeCatEl = document.getElementById('wwd-forge-cat');
     const wwdForgeFrameCatEl = document.getElementById('wwd-forge-frame-cat');
@@ -8306,6 +8585,7 @@ function initAboutDeckController() {
         wwdMediaBox.setAttribute('data-mobile-banner', wwdTitle);
       }
       wwdStepper.setStage(activeStage);
+      wwdScrollDock.setStage(activeStage);
 
       wwdForgeBgs.forEach((bg, idx) => {
         bg.style.opacity = idx === activeStage ? '1' : '0';
@@ -9456,7 +9736,7 @@ function _disabledProductsSmokeCanvas() {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { isVisible = en.isIntersecting; });
       syncSmokeLoop();
-    }, { rootMargin: '140px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px', threshold: 0.05 });
     io.observe(canvas.parentElement || canvas);
   } else {
     isVisible = true;
@@ -10540,13 +10820,23 @@ function initMedSuppliesMosaicScroll() {
     requestTick();
   };
 
-  // Smooth programmatic jump to Stage 0, 1, or 2
-  window.jumpMedSuppliesStage = function(targetStage) {
+  let explicitStageJumpTs = 0;
+
+  // Smooth (or instant direct-search) programmatic jump to Stage 0, 1, or 2
+  window.jumpMedSuppliesStage = function(targetStage, opts) {
     const stageTargets = [0.0, 0.50, 1.0];
     const nextTarget = stageTargets[targetStage] !== undefined ? stageTargets[targetStage] : 0.0;
+    explicitStageJumpTs = performance.now();
     lastScrollDir = nextTarget >= smoothP ? 1 : -1;
-    lastInputTime = performance.now();
+    lastInputTime = explicitStageJumpTs;
     targetP = nextTarget;
+    if (opts && opts.instant) {
+      smoothP = nextTarget;
+      currentActiveStage = -1;
+      resizeCanvas();
+      renderProgress(nextTarget);
+      return;
+    }
     requestTick();
   };
 
@@ -10569,6 +10859,11 @@ function initMedSuppliesMosaicScroll() {
   });
 
   window.__updateMedSuppliesMosaic = function() {
+    if (performance.now() - explicitStageJumpTs < 300) {
+      resizeCanvas();
+      renderProgress(targetP);
+      return;
+    }
     smoothP = 0;
     targetP = 0;
     currentActiveStage = -1;
@@ -13230,6 +13525,23 @@ if (document.readyState === 'loading') {
   window.grailSnapTo = function(targetElOrY) {
     if (typeof window.__cancelUnlockRestore === 'function') {
       window.__cancelUnlockRestore();
+    }
+    // Cancel any in-flight page veil transition so an orphaned 120ms timer cannot collide with a direct snap
+    if (pageVeilTimer) {
+      clearTimeout(pageVeilTimer);
+      pageVeilTimer = null;
+    }
+    if (pageVeilCleanTimer) {
+      clearTimeout(pageVeilCleanTimer);
+      pageVeilCleanTimer = null;
+    }
+    if (activeEnterStage) {
+      activeEnterStage.classList.remove('mq-web-page-enter-next', 'mq-web-page-enter-prev');
+      activeEnterStage = null;
+    }
+    const veil = document.getElementById('mq-page-veil');
+    if (veil) {
+      veil.classList.remove('is-entering', 'is-sub-pulse');
     }
     measureSections();
     let destY = 0;

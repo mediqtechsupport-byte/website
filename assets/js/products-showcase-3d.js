@@ -97,9 +97,14 @@
       }
     }, true);
 
+    var cardHasWidth = (card.offsetWidth || 0) > 10;
+    function refreshCardWidth() {
+      cardHasWidth = (card.offsetWidth || 0) > 10;
+    }
+    window.addEventListener('resize', refreshCardWidth, { passive: true });
+
     function isSlide0Active() {
-      var rect = card.getBoundingClientRect();
-      return rect.width > 10 && (!slide0 || !slide0.classList.contains('opacity-0'));
+      return cardHasWidth && (!slide0 || !slide0.classList.contains('opacity-0'));
     }
 
     function applyFrame(dt) {
@@ -158,9 +163,10 @@
       var io = new IntersectionObserver(
         function (entries) {
           inView = entries.some(function (en) { return en.isIntersecting; });
+          if (inView) refreshCardWidth();
           sync();
         },
-        { rootMargin: '120px 0px', threshold: 0.04 }
+        { rootMargin: '0px', threshold: 0.12 }
       );
       io.observe(section);
     } else {

@@ -7,15 +7,19 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'dist-cf');
 const MAX_CF_FILE_BYTES = 24 * 1024 * 1024; // Safety margin below Cloudflare Pages' 25 MiB cap
 
-const ROOT_HTML_FILES = [
+// Public surface area strictly limited to production website entrypoint + robots.txt
+// Internal previews (vision-hero.html, mediq-inquiry-email-*.html, splash.html) are excluded.
+const ROOT_PUBLIC_FILES = [
   'index.html',
-  'vision-hero.html',
-  'mediq-inquiry-email-template.html',
-  'mediq-inquiry-email-preview.html',
+  'robots.txt',
+];
+
+const WELL_KNOWN_FILES = [
+  '.well-known/security.txt',
 ];
 
 const SKIP_DIRS = new Set([
-  'email', // Server-side Google Apps Script mailer & templates are not needed in public web root
+  'email', // Server-side Google Apps Script mailer & templates are NEVER copied into public web root
 ]);
 
 function copyDirClean(srcDir, dstDir, stats) {
@@ -52,7 +56,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const stats = { count: 0, bytes: 0, maxBytes: 0, maxFile: '', skippedLarge: [] };
 
-for (const name of ROOT_HTML_FILES) {
+for (const name of ROOT_PUBLIC_FILES) {
   const src = path.join(ROOT, name);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(OUT_DIR, name));
@@ -61,9 +65,48 @@ for (const name of ROOT_HTML_FILES) {
   }
 }
 
+for (const rel of WELL_KNOWN_FILES) {
+  const src = path.join(ROOT, rel);
+  if (fs.existsSync(src)) {
+    const dst = path.join(OUT_DIR, rel);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+    stats.count += 1;
+    stats.bytes += fs.statSync(src).size;
+  }
+}
+
 copyDirClean(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'), stats);
 
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
+  "connect-src 'self' blob: data: https://raw.githubusercontent.com https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join('; ');
+
+// Mirror full security headers into _headers for parity across static hosts (Vercel uses vercel.json)
 const cfHeaders = [
+  '/*',
+  '  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
+  '  X-Content-Type-Options: nosniff',
+  '  X-Frame-Options: DENY',
+  '  Referrer-Policy: strict-origin-when-cross-origin',
+  '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+  '  X-XSS-Protection: 0',
+  '  Cross-Origin-Opener-Policy: same-origin',
+  '  Cross-Origin-Resource-Policy: same-site',
+  `  Content-Security-Policy: ${CSP}`,
+  '',
   '/assets/video/*',
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
@@ -88,7 +131,7 @@ const cfHeaders = [
 ].join('\n');
 fs.writeFileSync(path.join(OUT_DIR, '_headers'), cfHeaders, 'utf8');
 
-console.log(`Cloudflare Pages build ready in dist-cf/: ${stats.count} files, ${(stats.bytes / 1048576).toFixed(2)} MB`);
+console.log(`Static production build ready in dist-cf/: ${stats.count} files, ${(stats.bytes / 1048576).toFixed(2)} MB`);
 console.log(`Largest output file: ${stats.maxFile} (${(stats.maxBytes / 1048576).toFixed(2)} MB)`);
 if (stats.skippedLarge.length) {
   console.log('Skipped >=24MB files:', JSON.stringify(stats.skippedLarge));

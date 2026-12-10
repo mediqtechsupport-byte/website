@@ -677,7 +677,7 @@
           inView = entries.some(function (en) { return en.isIntersecting; });
           sync();
         },
-        { rootMargin: '140px 0px', threshold: 0.02 }
+        { rootMargin: '0px', threshold: 0.05 }
       ).observe(section);
     } else {
       inView = true;
@@ -701,7 +701,7 @@
     document.addEventListener('visibilitychange', sync);
 
     var r0 = section.getBoundingClientRect();
-    inView = r0.bottom > -140 && r0.top < (window.innerHeight || 900) + 140;
+    inView = r0.bottom > 0 && r0.top < (window.innerHeight || 900);
     if (isActive()) {
       markRevealedOnce();
       resize();
@@ -710,7 +710,21 @@
     sync();
   }
 
+  var deferredBootBound = false;
   function whenReady(tries) {
+    // Strictly mobile-only (< 1024px): skip Three.js WebGL/PMREM/map setup completely on desktop
+    if (window.innerWidth > MOBILE_MAX_W) {
+      if (!deferredBootBound) {
+        deferredBootBound = true;
+        window.addEventListener('resize', function onResizeCheck() {
+          if (window.innerWidth <= MOBILE_MAX_W) {
+            window.removeEventListener('resize', onResizeCheck);
+            whenReady(0);
+          }
+        }, { passive: true });
+      }
+      return;
+    }
     if (window.THREE && window.MEDIQ_PH_ISLANDS && window.MEDIQ_WORLD_DOTS) {
       boot();
       return;

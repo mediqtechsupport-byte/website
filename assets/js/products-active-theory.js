@@ -206,7 +206,7 @@
           tags: ['all', 'ovd'],
           keywords: ['ophteis', 'adaptive', 'fr pro', 'sorbitol', 'ovd', 'viscoelastic'],
           detailSlide: 2,
-          medStage: 0,
+          medStage: 1,
           ophteisIdx: 0
         },
         {
@@ -224,7 +224,7 @@
           tags: ['all', 'ovd'],
           keywords: ['ophteis', 'cohesive', 'ovd', 'viscoelastic', '1.1'],
           detailSlide: 2,
-          medStage: 0,
+          medStage: 1,
           ophteisIdx: 1
         },
         {
@@ -242,7 +242,7 @@
           tags: ['all', 'ovd', 'dispersive'],
           keywords: ['ophteis', 'dispersive', 'ovd', 'endothelial'],
           detailSlide: 2,
-          medStage: 0,
+          medStage: 1,
           ophteisIdx: 2
         },
         {
@@ -260,7 +260,7 @@
           tags: ['all', 'aeon', 'dryeye'],
           keywords: ['aeon', 'protect', 'dry eye', 'lubricating', 'drops'],
           detailSlide: 2,
-          medStage: 1,
+          medStage: 2,
           aeonIdx: 0
         },
         {
@@ -278,7 +278,7 @@
           tags: ['all', 'aeon', 'dryeye'],
           keywords: ['aeon', 'protect plus', 'cross-linked', 'post-op', 'drops'],
           detailSlide: 2,
-          medStage: 1,
+          medStage: 2,
           aeonIdx: 1
         },
         {
@@ -296,7 +296,7 @@
           tags: ['all', 'aeon', 'dryeye'],
           keywords: ['aeon', 'repair', 'vitamin', 'vitamins a e', 'post-op'],
           detailSlide: 2,
-          medStage: 1,
+          medStage: 2,
           aeonIdx: 2
         }
       ]
@@ -606,6 +606,7 @@
         <input
           id="at-chat-input"
           type="text"
+          maxlength="120"
           class="at-chat-input"
           placeholder="ASK ME ANYTHING..."
           aria-label="Ask about any MediQ product or filter"
@@ -1114,6 +1115,15 @@
 
   // 4. CENTERED 16:10 LANDSCAPE DETAIL SHOWCASE (00:11 - 00:15 "DAY 1 CLUB" STYLE)
   // ============================================================================
+  function escapeHtmlAttr(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderCenteredDetailShowcase(item) {
     if (!detailDrawerEl || !item) return;
     const has3dBox = item.detailSlide === 1 || item.detailSlide === 2;
@@ -1123,26 +1133,28 @@
       ? 'EXPLORE 3D BOX'
       : 'INQUIRE / REQUEST SPEC';
 
-    const embossWords = (item.emboss || item.title.replace(/\n/g, ' ')).split(' ');
+    const cleanTitle = String(item.title || '').replace(/\n/g, ' ');
+    const embossWords = String(item.emboss || cleanTitle).split(' ');
     const embossRepeated = Array.from({ length: 9 }, (_, i) => embossWords[i % embossWords.length]).join(' ');
+    const safePackshot = /^(?:assets\/|https:\/\/)/.test(String(item.packshot || '')) ? escapeHtmlAttr(item.packshot) : '';
 
     detailDrawerEl.innerHTML = `
       <div class="at-detail-showcase-frame">
         <!-- Giant Matte-Black 3D Embossed Background Letters (00:12 - 00:15 in video) -->
-        <div class="at-detail-embossed-bg" aria-hidden="true">${embossRepeated}</div>
+        <div class="at-detail-embossed-bg" aria-hidden="true">${escapeHtmlAttr(embossRepeated)}</div>
 
         <!-- Center Hero Lockup (Packshot + Giant Display Title + Subtitle + Pill CTA) -->
         <div class="at-detail-hero-center">
           <img
-            src="${item.packshot}"
-            alt="${item.title.replace(/\n/g, ' ')}"
+            src="${safePackshot}"
+            alt="${escapeHtmlAttr(cleanTitle)}"
             class="at-detail-packshot-float"
             draggable="false"
           />
-          <h2 class="at-detail-giant-title">${item.title.replace(/\n/g, ' ')}</h2>
-          <p class="at-detail-sub-question">${item.subtitle}</p>
+          <h2 class="at-detail-giant-title">${escapeHtmlAttr(cleanTitle)}</h2>
+          <p class="at-detail-sub-question">${escapeHtmlAttr(item.subtitle || '')}</p>
           <button type="button" id="at-detail-primary-cta" class="at-detail-prove-btn">
-            <span>${ctaLabel}</span>
+            <span>${escapeHtmlAttr(ctaLabel)}</span>
           </button>
         </div>
 
@@ -1175,10 +1187,12 @@
   }
 
   let stageActivatedAt = 0;
+  let lastBuiltSubpage = 0;
+  let pendingDirectOpen = null;
 
-  function enterDetailMode(item) {
+  function enterDetailMode(item, opts) {
     if (!item) return;
-    if (performance.now() - stageActivatedAt < 380) return;
+    if (!(opts && opts.force) && performance.now() - stageActivatedAt < 380) return;
     if (item.openBrochure) {
       const openBtn = document.getElementById('open-brochure-modal');
       if (openBtn) openBtn.click();
@@ -1207,19 +1221,20 @@
       if (typeof window.jumpIolStage === 'function') window.jumpIolStage(item.iolStage);
     } else if (item.detailSlide === 2) {
       if (typeof item.medStage === 'number' && typeof window.jumpMedSuppliesStage === 'function') {
-        window.jumpMedSuppliesStage(item.medStage);
+        window.jumpMedSuppliesStage(item.medStage, { instant: true });
       }
       if (typeof item.ophteisIdx === 'number' && typeof window.selectOphteisTab === 'function') {
-        setTimeout(() => window.selectOphteisTab(item.ophteisIdx), 60);
+        window.selectOphteisTab(item.ophteisIdx);
       }
       if (typeof item.aeonIdx === 'number' && typeof window.selectAeonTab === 'function') {
-        setTimeout(() => window.selectAeonTab(item.aeonIdx), 60);
+        window.selectAeonTab(item.aeonIdx);
       }
     }
   }
 
   function exitDetailMode(restoreChat = true) {
     if (!detailMode && !box3dMode) return;
+    const prevDetailItem = activeDetailItem;
     detailMode = false;
     box3dMode = false;
     activeDetailItem = null;
@@ -1239,7 +1254,25 @@
       prodSec.classList.add('at-spiral-active');
     }
     if (backSpiralBtn) backSpiralBtn.classList.add('is-hidden');
-    if (warpCtrl) warpCtrl.setPaused(activeSubpage === 0);
+    if (activeSubpage >= 1 && activeSubpage !== 3 && activeSubpage !== 4 && CATALOG[activeSubpage]) {
+      if (!warpCtrl || lastBuiltSubpage !== activeSubpage) {
+        const sub = activeSubpage;
+        const cat = CATALOG[sub];
+        const items = visibleItems && visibleItems.length ? visibleItems : cat.items.slice();
+        const focusIdx = prevDetailItem ? Math.max(0, items.findIndex((it) => it.id === prevDetailItem.id)) : 0;
+        lastBuiltSubpage = sub;
+        requestAnimationFrame(() => {
+          if (activeSubpage === sub && !detailMode && !box3dMode) {
+            resizeCanvases();
+            buildHelixCards(items, focusIdx);
+          }
+        });
+      } else {
+        warpCtrl.setPaused(false);
+      }
+    } else if (warpCtrl) {
+      warpCtrl.setPaused(true);
+    }
     kickDust();
     notifyProductsStageChange();
 
@@ -1338,22 +1371,17 @@
   }
 
   function schedulePrewarm() {
-    // 1. Preload packshots immediately on idle
-    const runPackshots = () => preloadAllCatalogPackshots();
+    // Never compile WebGL2 / upload textures automatically on scroll — keeps About <-> Products <-> Brands at 60fps.
+    // Packshot images preload lazily in the background; WebGL2 prewarms on explicit hover/focus of "View Products".
     if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(runPackshots, { timeout: 1400 });
+      window.requestIdleCallback(() => {
+        if (activeSubpage === 0) preloadAllCatalogPackshots();
+      }, { timeout: 2600 });
     } else {
-      setTimeout(runPackshots, 350);
+      setTimeout(() => {
+        if (activeSubpage === 0) preloadAllCatalogPackshots();
+      }, 900);
     }
-    // 2. Warm up WebGL2 spiral off-critical-path once settled on #products so clicking "View Products" opens with 0ms lag
-    setTimeout(() => {
-      if (activeSubpage !== 0 || warpCtrl) return;
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(() => prewarmWarpStage(), { timeout: 1600 });
-      } else {
-        prewarmWarpStage();
-      }
-    }, 650);
   }
 
   // Instant hover/focus prewarm on "View Products" CTA and Products nav triggers
@@ -1377,12 +1405,12 @@
   if (typeof IntersectionObserver !== 'undefined' && prodSec) {
     let prewarmScheduled = false;
     const preIo = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting) && !prewarmScheduled) {
+      if (entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6) && !prewarmScheduled) {
         prewarmScheduled = true;
         preIo.disconnect();
         schedulePrewarm();
       }
-    }, { rootMargin: '200px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px', threshold: [0.6] });
     preIo.observe(prodSec);
   }
 
@@ -1419,19 +1447,33 @@
       if (kickerEl) kickerEl.textContent = cat.subpageTitle;
 
       resizeCanvases();
+      // If navigating directly to a specific product's 3D box (e.g. from global search),
+      // skip synchronous WebGL2 helix texture compilation and jump straight into the 3D box view.
+      if (pendingDirectOpen && pendingDirectOpen.subpageIdx === idx && pendingDirectOpen.item) {
+        const targetItem = pendingDirectOpen.item;
+        pendingDirectOpen = null;
+        if (warpCtrl) warpCtrl.setPaused(true);
+        renderSpiralChatMenu(idx);
+        enterDetailMode(targetItem, { force: true });
+        return;
+      }
+
       if (idx === 1 && prewarmedSubpage === 1 && warpCtrl) {
         prewarmedSubpage = 0;
+        lastBuiltSubpage = 1;
         if (counterTotEl) counterTotEl.textContent = String(visibleItems.length).padStart(2, '0');
         warpCtrl.setPaused(false);
         if (typeof warpCtrl.replayIntro === 'function') warpCtrl.replayIntro(0);
       } else if (warpCtrl) {
         prewarmedSubpage = 0;
+        lastBuiltSubpage = idx;
         buildHelixCards(visibleItems, 0);
       } else {
         prewarmedSubpage = 0;
+        lastBuiltSubpage = idx;
         const seq = helixBuildSeq;
         requestAnimationFrame(() => {
-          if (seq === helixBuildSeq && activeSubpage === idx && !detailMode) {
+          if (seq === helixBuildSeq && activeSubpage === idx && !detailMode && !box3dMode) {
             buildHelixCards(visibleItems, 0);
           }
         });
@@ -1440,6 +1482,7 @@
       kickDust();
       notifyProductsStageChange();
     } else {
+      pendingDirectOpen = null;
       prodSec.classList.remove('at-spiral-active');
       host.classList.add('is-hidden');
       if (detailDrawerEl) detailDrawerEl.classList.add('is-hidden');
@@ -1453,18 +1496,30 @@
 
   window.__openProductCatalogItem = function(subpageIdx, itemId) {
     const idx = Number(subpageIdx) || 1;
+    const cat = CATALOG[idx];
+    const targetItem = (cat && itemId)
+      ? cat.items.find((it) => it.id === itemId) || null
+      : null;
+
+    if (targetItem) {
+      pendingDirectOpen = { subpageIdx: idx, item: targetItem };
+    } else {
+      pendingDirectOpen = null;
+    }
+
     if (typeof window.goToProductSlide === 'function') {
       window.goToProductSlide(idx);
+    } else {
+      window.__activateProductsActiveTheory(idx);
     }
-    window.__activateProductsActiveTheory(idx);
-    const cat = CATALOG[idx];
-    if (cat && itemId) {
-      const foundIdx = cat.items.findIndex((it) => it.id === itemId);
-      if (foundIdx >= 0) {
-        visibleItems = cat.items.slice();
-        buildHelixCards(visibleItems, foundIdx);
-        setTimeout(() => enterDetailMode(visibleItems[foundIdx]), 120);
-      }
+
+    // If we were already on the same subpage (so goToProductSlide did not re-enter __activate),
+    // jump straight to the requested product without rebuilding the WebGL helix.
+    if (pendingDirectOpen && pendingDirectOpen.item) {
+      const directItem = pendingDirectOpen.item;
+      pendingDirectOpen = null;
+      if (warpCtrl) warpCtrl.setPaused(true);
+      enterDetailMode(directItem, { force: true });
     }
   };
 

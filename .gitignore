@@ -28,6 +28,9 @@ index.html.bak
 dist-preview/
 dist-cf/
 .vercel/
+.env
+.env.local
+.env.*.local
 
 # Local tooling, auth & temporary scratch backups
 .agents/

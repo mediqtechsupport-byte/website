@@ -11854,9 +11854,10 @@
 
             <!-- Ultra-Minimal Inline Notify Bar -->
             <form
-              onsubmit="event.preventDefault(); const inp=this.querySelector('input'); const btn=this.querySelector('button'); inp.value=''; btn.textContent='Notified'; btn.classList.add('is-done'); setTimeout(()=>{btn.textContent='Notify me'; btn.classList.remove('is-done');}, 3000);"
-              class="mq-cs-form">
-              <input type="email" required placeholder="you@institution.com" aria-label="Email address" class="mq-cs-input" />
+              onsubmit="if(window.handleMediqComingSoonSubmit){return window.handleMediqComingSoonSubmit(event, this);} event.preventDefault(); return false;"
+              class="mq-cs-form" novalidate>
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="you@institution.com" aria-label="Email address" class="mq-cs-input" />
               <button type="submit" class="mq-cs-btn">Notify me</button>
             </form>
 
@@ -11911,9 +11912,10 @@
 
             <!-- Ultra-Minimal Inline Notify Bar -->
             <form
-              onsubmit="event.preventDefault(); const inp=this.querySelector('input'); const btn=this.querySelector('button'); inp.value=''; btn.textContent='Notified'; btn.classList.add('is-done'); setTimeout(()=>{btn.textContent='Notify me'; btn.classList.remove('is-done');}, 3000);"
-              class="mq-cs-form">
-              <input type="email" required placeholder="you@institution.com" aria-label="Email address" class="mq-cs-input" />
+              onsubmit="if(window.handleMediqComingSoonSubmit){return window.handleMediqComingSoonSubmit(event, this);} event.preventDefault(); return false;"
+              class="mq-cs-form" novalidate>
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="you@institution.com" aria-label="Email address" class="mq-cs-input" />
               <button type="submit" class="mq-cs-btn">Notify me</button>
             </form>
 
@@ -11986,6 +11988,7 @@
             <input
               id="at-chat-input"
               type="text"
+              maxlength="120"
               class="at-chat-input"
               placeholder="ASK ME ANYTHING..."
               aria-label="Ask about any MediQ product or filter"
@@ -15441,11 +15444,13 @@
 
                 <!-- Right Minimalist Underline Form Column -->
                 <div class="cnt-form-col lg:col-span-7 bg-[#070b15] p-6 sm:p-8 lg:px-10 lg:py-9 min-w-0">
-                  <form id="quote-form" data-contact-mode="order" action="https://formsubmit.co/mediqtechsupport@gmail.com" method="POST" novalidate>
-                    <input type="hidden" name="_subject" value="MEDIQ Pharma — New Website Inquiry" />
-                    <input type="hidden" name="_template" value="table" />
-                    <input type="hidden" name="_autoresponse" value="Thank you for contacting MEDIQ Pharma and Medical Supplies Distribution Inc. We have received your message and our Commercial & Technical Support team will reply shortly. Direct channels: Viber / Mobile +63 945 795 4365 | Telegram t.me/mediqpharma | Email mediqtechsupport@gmail.com" />
+                  <form id="quote-form" data-contact-mode="order" action="/api/inquiry" method="POST" novalidate>
                     <input type="hidden" id="inq-subject" name="subject" value="IOL portfolio" />
+                    <!-- Invisible Honeypot Trap (Anti-Bot) -->
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
+                      <label for="inq-website">Leave this field empty</label>
+                      <input id="inq-website" name="website_url" type="text" tabindex="-1" autocomplete="off" value="" />
+                    </div>
 
                     <!-- Product Selection (Product order mode only) -->
                     <div id="inq-product-wrap" class="cnt-span-2">
@@ -15470,31 +15475,31 @@
                     <!-- Doctor / Your name -->
                     <div id="inq-name-wrap">
                       <label id="inq-name-label" for="inq-name" class="cnt-label">Doctor's full name</label>
-                      <input id="inq-name" name="name" type="text" required placeholder="Dr. Juan Dela Cruz" class="cnt-field" />
+                      <input id="inq-name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Dr. Juan Dela Cruz" class="cnt-field" />
                     </div>
 
                     <!-- Hospital or clinic / Organization -->
                     <div id="inq-clinic-wrap">
                       <label id="inq-clinic-label" for="inq-clinic" class="cnt-label">Hospital or clinic</label>
-                      <input id="inq-clinic" name="clinic" type="text" required placeholder="Eye Center or Hospital" class="cnt-field" />
+                      <input id="inq-clinic" name="clinic" type="text" required maxlength="160" autocomplete="organization" placeholder="Eye Center or Hospital" class="cnt-field" />
                     </div>
 
                     <!-- Email -->
                     <div id="inq-email-wrap">
                       <label id="inq-email-label" for="inq-email" class="cnt-label">Email</label>
-                      <input id="inq-email" name="email" type="email" required placeholder="doctor@clinic.ph" class="cnt-field" />
+                      <input id="inq-email" name="email" type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="doctor@clinic.ph" class="cnt-field" />
                     </div>
 
                     <!-- Mobile / Viber -->
                     <div id="inq-phone-wrap">
                       <label id="inq-phone-label" for="inq-phone" class="cnt-label">Mobile or Viber (optional)</label>
-                      <input id="inq-phone" name="phone" type="tel" placeholder="09XX XXX XXXX" class="cnt-field" />
+                      <input id="inq-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXXX" class="cnt-field" />
                     </div>
 
                     <!-- Special instructions / How would you like to work together -->
                     <div id="inq-message-wrap" class="cnt-span-2">
                       <label id="inq-message-label" for="inq-message" class="cnt-label">Special instructions (optional)</label>
-                      <textarea id="inq-message" name="message" rows="2"
+                      <textarea id="inq-message" name="message" rows="2" maxlength="2500"
                         placeholder="Delivery date, packaging, anything else"
                         class="cnt-field"></textarea>
                     </div>
@@ -15513,6 +15518,11 @@
                           I agree to the <span class="underline underline-offset-2 text-[#dce6f5]">Philippine Data Privacy Act</span> terms for handling this request.
                         </span>
                       </label>
+                    </div>
+
+                    <!-- Cloudflare Turnstile Container (Auto-activates when configured on Vercel) -->
+                    <div id="inq-turnstile-wrap" class="cnt-span-2 hidden">
+                      <div id="inq-turnstile-widget"></div>
                     </div>
 
                     <!-- Action Footer Row -->
@@ -19517,6 +19527,195 @@
       14% { transform: translate3d(0, -2px, 0); }
       28% { transform: translate3d(0, 0, 0); }
     }
+    /* About Subpages Minimal Scroll Guide & Segmented Progress Rail (Matches IOL Image 2 Style) */
+    #about #forge-about-sticky .abt-forge-media-box > button,
+    #about #wwd-forge-sticky .abt-forge-media-box > button {
+      display: none !important;
+    }
+    #about #about-vision-mission-block {
+      height: 230svh !important;
+    }
+    #about #wwd-forge-services-block {
+      height: 360svh !important;
+    }
+    .abt-scroll-dock {
+      position: relative;
+      z-index: 26;
+      flex-shrink: 0;
+      margin: 0 auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: min(86vw, 310px);
+      pointer-events: auto;
+    }
+    .abt-scroll-dock__row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+    .abt-scroll-prev {
+      all: unset;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      color: rgba(213, 221, 232, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 18, 34, 0.55);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+    .abt-scroll-prev:hover:not(:disabled) {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+    .abt-scroll-prev:disabled {
+      opacity: 0.26;
+      cursor: default;
+      pointer-events: none;
+    }
+    .abt-scroll-cue {
+      all: unset;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      background: transparent;
+      border: none;
+      color: rgba(213, 221, 232, 0.72);
+      font-family: "Inter", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .abt-scroll-cue:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .abt-scroll-cue__count {
+      font-variant-numeric: tabular-nums;
+      color: #f5f7fa;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .abt-scroll-cue__sep {
+      width: 1px;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+    .abt-scroll-cue__text {
+      color: rgba(213, 221, 232, 0.78);
+    }
+    .abt-scroll-cue:hover .abt-scroll-cue__text {
+      color: #ffffff;
+    }
+    .abt-scroll-cue__icon {
+      width: 11px;
+      height: 11px;
+      color: rgba(213, 221, 232, 0.85);
+      flex-shrink: 0;
+      animation: sv-scroll-nudge 2.2s ease-in-out infinite;
+      transition: transform 0.22s ease, color 0.2s ease;
+    }
+    .abt-scroll-cue:hover .abt-scroll-cue__icon {
+      color: #ffffff;
+    }
+    .abt-scroll-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .abt-scroll-rail__item {
+      all: unset;
+      box-sizing: border-box;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .abt-scroll-rail__track {
+      position: relative;
+      height: 2px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.16);
+      transition: height 0.2s ease, background-color 0.2s ease;
+    }
+    .abt-scroll-rail__item:hover .abt-scroll-rail__track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .abt-scroll-rail__fill {
+      position: absolute;
+      inset: 0;
+      background: rgba(226, 232, 240, 0.72);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.22s ease-out, background-color 0.2s ease;
+    }
+    .abt-scroll-rail__item[aria-current="true"] .abt-scroll-rail__fill {
+      background: #ffffff;
+    }
+    @media (max-width: 1023px) {
+      #about #about-vision-mission-block {
+        height: 185svh !important;
+      }
+      #about #wwd-forge-services-block {
+        height: 280svh !important;
+      }
+      #about #forge-about-sticky > .relative.z-10,
+      #about #wwd-forge-sticky > .relative.z-10 {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 10px 16px 8px !important;
+      }
+      .abt-scroll-dock {
+        margin: 0 auto 0 !important;
+        padding: 6px 14px 10px !important;
+        width: 100% !important;
+        max-width: 340px !important;
+        background: transparent !important;
+      }
+      .abt-scroll-cue {
+        font-size: 10px !important;
+        letter-spacing: 0.11em !important;
+        gap: 6px !important;
+        padding: 5px 6px !important;
+      }
+      .abt-scroll-prev {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .abt-scroll-rail__item {
+        padding: 7px 0 !important;
+      }
+      .abt-scroll-rail__track {
+        height: 2.5px !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .abt-scroll-cue__icon {
+        animation: none !important;
+      }
+    }
     /* Mobile About Up/Down stage stepper pill (hidden on desktop >= 1024px) */
     .abt-mobile-stepper {
       display: none;
@@ -19553,23 +19752,21 @@
         display: inline-flex;
         align-items: center;
         gap: 0;
-        padding: 2px 3px;
+        padding: 2px 4px;
         border-radius: 9999px;
-        background: transparent;
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        box-shadow: none;
+        background: rgba(7, 11, 20, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
       }
       #about .abt-mobile-stepper .abt-stepper-btn {
         position: relative;
-        width: 28px;
-        height: 24px;
+        width: 32px;
+        height: 26px;
         border-radius: 9999px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        color: rgba(241, 245, 249, 0.9);
+        color: rgba(248, 250, 252, 0.94);
         background: transparent;
         border: 0;
         cursor: pointer;
@@ -23433,14 +23630,14 @@
   <script src="assets/js/iol-injector-3d.js?v=1.00" defer></script>
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
-  <script src="assets/js/main.js?v=388.73" defer></script>
+  <script src="assets/js/main.js?v=388.79" defer></script>
   <script src="assets/js/vision-simulator.js?v=3.8" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
   <script src="assets/js/about-route-globe.js?v=9.07" defer></script>
   <script src="assets/js/about-purpose-mobile.js?v=2.0" defer></script>
   <script src="assets/js/aller-silhouette.js?v=11.60" defer></script>
-  <script src="assets/js/brands-optical-bridge.js?v=2.04" defer></script>
+  <script src="assets/js/brands-optical-bridge.js?v=2.05" defer></script>
   <script src="assets/js/products-showcase-3d.js?v=1.01" defer></script>
   <script>
     window.__toggleBrandsBridgeAcc = function (btn) {
@@ -23468,23 +23665,31 @@
   </script>
   <script src="assets/js/core-values-monument.js?v=16.00" defer></script>
   <script src="assets/js/products-warp-carousel.js?v=1.16" defer></script>
-  <script src="assets/js/products-active-theory.js?v=11.23" defer></script>
+  <script src="assets/js/products-active-theory.js?v=11.28" defer></script>
   <script src="assets/js/services-liquid-text.js?v=1.04" defer></script>
-  <script src="assets/js/news-coverflow.js?v=1.06" defer></script>
+  <script src="assets/js/news-coverflow.js?v=1.07" defer></script>
   <script src="assets/js/services-3d-backdrop.js?v=2.01" defer></script>
   <script src="assets/js/services-book-character.js?v=1.00" defer></script>
-  <script src="assets/js/services-book-carousel.js?v=2.02" defer></script>
-  <script src="assets/js/site-search.js?v=4.01" defer></script>
+  <script src="assets/js/services-book-carousel.js?v=2.03" defer></script>
+  <script src="assets/js/site-search.js?v=4.02" defer></script>
   <script>
     window.handleMediqNewsletterSubmit = function (event, formEl) {
       if (event) event.preventDefault();
       if (!formEl || formEl.dataset.submitting === 'true') return false;
+      var now = Date.now();
+      var lastTs = Number(formEl.dataset.lastSubmitTs || '0');
+      if (lastTs && now - lastTs < 10000) return false;
       var input = formEl.querySelector('input[type="email"]');
       var btn = formEl.querySelector('[data-nl-btn]');
       var overlay = formEl.querySelector('[data-nl-overlay]');
-      if (!input || !input.value.trim()) return false;
+      var val = input ? input.value.trim() : '';
+      if (!val || val.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        if (input && typeof input.reportValidity === 'function') input.reportValidity();
+        return false;
+      }
 
       formEl.dataset.submitting = 'true';
+      formEl.dataset.lastSubmitTs = String(now);
       input.disabled = true;
       if (btn) {
         btn.disabled = true;

@@ -1433,15 +1433,17 @@
   window.__openServiceBookVolume = function (idx) {
     setupCarousel();
     if (!controller) return;
-    const targetIdx = typeof idx === 'number' ? idx : 0;
+    const targetIdx = typeof idx === 'number' ? Math.max(0, Math.min(5, idx)) : 0;
     if (typeof window.goToDeckSlide === 'function') {
-      window.goToDeckSlide('services', 7, true);
+      window.goToDeckSlide('services', targetIdx + 1, true);
     } else {
       document.getElementById('distribution')?.scrollIntoView({ behavior: 'smooth' });
     }
-    setTimeout(() => {
-      if (controller) controller.openBook(targetIdx);
-    }, 90);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (controller) controller.openBook(targetIdx);
+      });
+    });
   };
 
   function lazyBootServicesBookCarousel() {

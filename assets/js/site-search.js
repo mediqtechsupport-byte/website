@@ -16,16 +16,16 @@
 
   const DEFAULT_RECENTS = [
     { id: 'prod-rayone-galaxy', query: 'RayOne Galaxy', category: 'Products' },
-    { id: 'prod-ophteis-30', query: 'Ophteis Bio 3.0', category: 'Products' },
+    { id: 'prod-ophteis-adaptive', query: 'Ophteis Adaptive Pro', category: 'Products' },
     { id: 'srv-shelf', query: 'Services Book Library', category: 'Services' },
   ];
 
   const TRENDING_CONFIG = [
     { itemId: 'prod-rayone-galaxy', label: 'RayOne Galaxy' },
     { itemId: 'prod-rayone-emv', label: 'RayOne EMV' },
-    { itemId: 'prod-ophteis-30', label: 'Ophteis Bio 3.0' },
+    { itemId: 'prod-ophteis-adaptive', label: 'Ophteis Adaptive Pro' },
+    { itemId: 'sec-vision-simulator', label: 'Vision Simulator' },
     { itemId: 'brd-principals', label: 'Rayner UK' },
-    { itemId: 'srv-shelf', label: 'Services Book Library' },
     { itemId: 'cnt-supply', label: 'Hospital Inquiries' },
   ];
 
@@ -95,6 +95,10 @@
   }
 
   function jumpToAbout(idx) {
+    if (!idx) {
+      scrollToId('#about');
+      return;
+    }
     if (typeof window.goToAboutSlide === 'function') {
       window.goToAboutSlide(idx);
     } else {
@@ -103,11 +107,17 @@
   }
 
   function jumpToProduct(subIdx, itemId) {
-    scrollToId('#products');
+    const idx = Number(subIdx) || 0;
+    if (idx === 0) {
+      scrollToId('#products');
+      return;
+    }
     if (typeof window.__openProductCatalogItem === 'function') {
-      window.__openProductCatalogItem(subIdx, itemId || null);
+      window.__openProductCatalogItem(idx, itemId || null);
     } else if (typeof window.goToProductSlide === 'function') {
-      window.goToProductSlide(subIdx);
+      window.goToProductSlide(idx);
+    } else {
+      scrollToId('#products');
     }
   }
 
@@ -125,7 +135,16 @@
       if (typeof window.__goToNewsSlide === 'function') {
         window.__goToNewsSlide(newsId);
       }
-    }, 120);
+    }, 140);
+  }
+
+  function openVisionSimulator() {
+    if (typeof window.openMediqVisionSimulator === 'function') {
+      window.openMediqVisionSimulator('galaxy');
+      return;
+    }
+    const trigger = document.querySelector('[data-sim-lens], [onclick*="openMediqVisionSimulator"]');
+    if (trigger) trigger.click();
   }
 
   function openBrochureViewer() {
@@ -154,8 +173,8 @@
       if (prefillMsg && msgInput && !msgInput.value.trim()) {
         msgInput.value = prefillMsg;
       }
-      if (nameInput) nameInput.focus();
-    }, 320);
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    }, 220);
   }
 
   const ITEMS = [
@@ -171,14 +190,14 @@
       run: () => scrollToId('#hero'),
     },
     {
-      id: 'sec-vision-hero',
-      category: 'Sections',
-      code: 'PAGE',
-      title: 'Vision Hero — Advancing Healthcare',
-      desc: 'Dedicated hero page with glowing breathing eye iris, ECG heartbeat pulse, and floating crosses',
-      tag: 'New Page',
-      keywords: ['vision', 'advancing healthcare', 'empowering better lives', 'iris', 'heartbeat', 'ecg'],
-      run: () => { window.location.href = 'vision-hero.html'; },
+      id: 'sec-vision-simulator',
+      category: 'Products',
+      code: 'SIM',
+      title: 'Vision Simulator — Interactive IOL Comparison',
+      desc: 'Compare RayOne Galaxy, EMV, Trifocal, Monofocal & eye conditions in live scenes',
+      tag: 'Simulator',
+      keywords: ['vision', 'simulator', 'compare', 'cataract', 'astigmatism', 'halo', 'glare', 'optics'],
+      run: openVisionSimulator,
     },
     {
       id: 'sec-about',
@@ -365,24 +384,24 @@
       run: () => jumpToProduct(1, 'rayone-aspheric'),
     },
     {
-      id: 'prod-rayone-hydrophobic',
+      id: 'prod-rayone-emv-toric',
       category: 'Products',
-      code: 'RAO800C',
-      title: 'RayOne Hydrophobic IOL',
-      desc: 'Cross-linked hydrophobic acrylic with Amon-Apple 360° enhanced square edge',
-      tag: 'Anti-PCO',
-      keywords: ['hydrophobic', '800c', 'pco', 'square edge'],
-      run: () => jumpToProduct(1, 'rayone-hydrophobic'),
+      code: 'RAO210T',
+      title: 'RayOne EMV Toric — Astigmatic EDoF IOL',
+      desc: 'Up to 1.5 D extended range of vision with Anti-Vaulting Haptic toric stability',
+      tag: 'EMV Toric',
+      keywords: ['emv toric', 'emv', 'toric', 'astigmatism', 'rao210t', '210t', 'monovision'],
+      run: () => jumpToProduct(1, 'rayone-emv-toric'),
     },
     {
       id: 'prod-sulcoflex',
       category: 'Products',
-      code: '703F',
-      title: 'Sulcoflex Trifocal Supplementary IOL',
-      desc: 'Reversible ciliary sulcus duet optic for pseudophakic multifocal upgrades',
-      tag: 'Duet 6.5mm',
-      keywords: ['sulcoflex', 'sulcus', 'duet', 'supplementary', '703f', 'reversible'],
-      run: () => jumpToProduct(1, 'sulcoflex-trifocal'),
+      code: '653L',
+      title: 'Sulcoflex Aspheric Supplementary IOL',
+      desc: 'Reversible 6.5 mm ciliary sulcus optic for pseudophakic refractive fine-tuning',
+      tag: 'Sulcus 6.5mm',
+      keywords: ['sulcoflex', 'sulcus', 'duet', 'supplementary', '653l', 'aspheric', 'reversible'],
+      run: () => jumpToProduct(1, 'sulcoflex-aspheric'),
     },
     {
       id: 'prod-cat-ovd',
@@ -718,6 +737,12 @@
 
   const ITEM_MAP = Object.create(null);
   ITEMS.forEach((it) => {
+    it._titleL = it.title.toLowerCase();
+    it._codeL = it.code.toLowerCase();
+    it._descL = it.desc.toLowerCase();
+    it._catL = it.category.toLowerCase();
+    it._kwL = (it.keywords || []).join(' ').toLowerCase();
+    it._fullL = `${it._titleL} ${it._codeL} ${it._descL} ${it._catL} ${it._kwL}`;
     ITEM_MAP[it.id] = it;
   });
 
@@ -750,6 +775,15 @@
       if (!Array.isArray(parsed)) return [];
       return parsed
         .filter((r) => r && typeof r.query === 'string' && r.query.trim())
+        .map((r) => {
+          if (r.id === 'prod-ophteis-30') {
+            return { id: 'prod-ophteis-adaptive', query: 'Ophteis Adaptive Pro', category: 'Products' };
+          }
+          if (r.id === 'sec-vision-hero') {
+            return { id: 'sec-vision-simulator', query: 'Vision Simulator', category: 'Products' };
+          }
+          return r;
+        })
         .slice(0, MAX_RECENTS);
     } catch (_) {
       return DEFAULT_RECENTS.slice();
@@ -923,7 +957,7 @@
         color: #ffffff;
       }
 
-      /* Clean flat minimal dropdown panel */
+      /* Clean flat minimal dropdown panel (opaque matte navy — avoids GPU blur stalls over live video/WebGL) */
       #mediq-search-dropdown {
         position: absolute;
         top: calc(100% + 8px);
@@ -931,13 +965,12 @@
         width: min(356px, calc(100vw - 24px));
         z-index: 95;
         border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.11);
-        background: rgba(11, 19, 36, 0.97);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0a1224;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
         overflow: hidden;
-        animation: mqsMenuIn 140ms ease-out;
+        contain: layout paint;
+        animation: mqsMenuIn 120ms ease-out;
       }
 
       @media (max-width: 639px) {
@@ -977,9 +1010,7 @@
         position: fixed;
         inset: 0;
         z-index: 48;
-        background: rgba(2, 7, 18, 0.56);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
+        background: rgba(2, 7, 18, 0.64);
       }
 
       #mediq-search-backdrop[hidden] {
@@ -1270,12 +1301,10 @@
 
     function scoreItem(item, qTokens) {
       if (!qTokens.length) return 1;
-      const titleL = item.title.toLowerCase();
-      const codeL = item.code.toLowerCase();
-      const descL = item.desc.toLowerCase();
-      const catL = item.category.toLowerCase();
-      const kwL = (item.keywords || []).join(' ').toLowerCase();
-      const full = `${titleL} ${codeL} ${descL} ${catL} ${kwL}`;
+      const full = item._fullL;
+      const titleL = item._titleL;
+      const codeL = item._codeL;
+      const kwL = item._kwL;
 
       let score = 0;
       for (let i = 0; i < qTokens.length; i++) {
@@ -1293,21 +1322,28 @@
     function computeFiltered(catFilter) {
       const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const pool = catFilter ? ITEMS.filter((it) => it.category === catFilter) : ITEMS;
-      if (!tokens.length) return pool.slice();
+      if (!tokens.length) return pool.slice(0, 10);
       return pool
         .map((it) => ({ item: it, score: scoreItem(it, tokens) }))
         .filter((r) => r.score > 0)
         .sort((a, b) => b.score - a.score)
+        .slice(0, 10)
         .map((r) => r.item);
     }
 
+    let pendingNavRaf = 0;
     function runItem(item, saveToRecent = true, displayLabel) {
       if (!item) return;
       if (saveToRecent) addRecent(item, displayLabel);
       closeSearch({ blur: true });
-      try {
-        item.run();
-      } catch (_) {}
+      if (pendingNavRaf) cancelAnimationFrame(pendingNavRaf);
+      // Let the closed dropdown paint on frame 0 before running any section/subpage transition
+      pendingNavRaf = requestAnimationFrame(() => {
+        pendingNavRaf = 0;
+        try {
+          item.run();
+        } catch (_) {}
+      });
     }
 
     function runRecent(entry) {
@@ -1447,44 +1483,48 @@
 
       resultsWrap.innerHTML = html;
       syncSelectionDom();
-
-      const clearAllBtn = document.getElementById('mqs-clear-all-recents');
-      if (clearAllBtn) {
-        clearAllBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          clearAllRecents();
-        });
-      }
-
-      resultsWrap.querySelectorAll('[data-mqs-remove-recent]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const idx = Number(btn.getAttribute('data-mqs-remove-recent'));
-          if (!Number.isNaN(idx)) removeRecentAt(idx);
-        });
-      });
-
-      resultsWrap.querySelectorAll('[data-mqs-nav-idx]').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          const next = Number(el.getAttribute('data-mqs-nav-idx'));
-          if (!Number.isNaN(next) && next !== selectedIdx) {
-            selectedIdx = next;
-            syncSelectionDom();
-          }
-        });
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const idx = Number(el.getAttribute('data-mqs-nav-idx'));
-          const act = navActions[idx];
-          if (!act) return;
-          if (act.type === 'recent') runRecent(act.entry);
-          else runItem(act.item, true, act.label);
-        });
-      });
     }
+
+    // Single delegated listeners on resultsWrap (zero per-keystroke listener attach/GC overhead)
+    resultsWrap.addEventListener('mouseover', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-mqs-nav-idx]') : null;
+      if (!target || !resultsWrap.contains(target)) return;
+      const next = Number(target.getAttribute('data-mqs-nav-idx'));
+      if (!Number.isNaN(next) && next !== selectedIdx) {
+        selectedIdx = next;
+        syncSelectionDom();
+      }
+    }, { passive: true });
+
+    resultsWrap.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const clearAll = target.closest('#mqs-clear-all-recents');
+      if (clearAll) {
+        e.preventDefault();
+        e.stopPropagation();
+        clearAllRecents();
+        return;
+      }
+      const removeBtn = target.closest('[data-mqs-remove-recent]');
+      if (removeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = Number(removeBtn.getAttribute('data-mqs-remove-recent'));
+        if (!Number.isNaN(idx)) removeRecentAt(idx);
+        return;
+      }
+      const navBtn = target.closest('[data-mqs-nav-idx]');
+      if (navBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = Number(navBtn.getAttribute('data-mqs-nav-idx'));
+        const act = navActions[idx];
+        if (!act) return;
+        if (act.type === 'recent') runRecent(act.entry);
+        else runItem(act.item, true, act.label);
+      }
+    });
 
     function syncSelectionDom() {
       resultsWrap.querySelectorAll('[data-mqs-nav-row]').forEach((row) => {
@@ -1550,12 +1590,18 @@
       }
     });
 
+    let inputRenderRaf = 0;
     inputEl.addEventListener('input', () => {
       query = inputEl.value;
       selectedIdx = 0;
       if (!isOpen) isOpen = true;
-      renderResults();
       syncControlsState();
+      if (!inputRenderRaf) {
+        inputRenderRaf = requestAnimationFrame(() => {
+          inputRenderRaf = 0;
+          renderResults();
+        });
+      }
     });
 
     clearBtn.addEventListener('click', (e) => {

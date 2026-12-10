@@ -8,6 +8,37 @@ const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 8000);
 const HOST = '0.0.0.0';
 
+// Load optional gitignored .env.local so /api/inquiry can be tested locally identically to Vercel
+let lastEnvMtime = 0;
+function loadLocalEnv() {
+  const envPath = path.join(ROOT, '.env.local');
+  if (!fs.existsSync(envPath)) return;
+  try {
+    const mtime = fs.statSync(envPath).mtimeMs;
+    if (mtime === lastEnvMtime) return;
+    lastEnvMtime = mtime;
+    const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq <= 0) continue;
+      const key = line.slice(0, eq).trim();
+      let val = line.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (key) {
+        process.env[key] = val;
+      }
+    }
+  } catch (_) {}
+}
+loadLocalEnv();
+
+const inquiryHandler = require(path.join(ROOT, 'api', 'inquiry.js'));
+const securityConfigHandler = require(path.join(ROOT, 'api', 'security-config.js'));
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -53,11 +84,6 @@ function getCacheControl(urlPath, ext) {
 
 const server = http.createServer((req, res) => {
   const method = (req.method || 'GET').toUpperCase();
-  if (method !== 'GET' && method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' });
-    res.end();
-    return;
-  }
 
   let pathname = '/';
   try {
@@ -65,6 +91,29 @@ const server = http.createServer((req, res) => {
   } catch (_) {
     res.writeHead(400);
     res.end('Bad Request');
+    return;
+  }
+
+  // Mount Vercel Serverless API routes locally so forms & security config work on 127.0.0.1
+  if (pathname === '/api/inquiry') {
+    loadLocalEnv();
+    Promise.resolve(inquiryHandler(req, res)).catch(() => {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: 'Local API handler error' }));
+      }
+    });
+    return;
+  }
+  if (pathname === '/api/security-config') {
+    loadLocalEnv();
+    securityConfigHandler(req, res);
+    return;
+  }
+
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    res.end();
     return;
   }
 
