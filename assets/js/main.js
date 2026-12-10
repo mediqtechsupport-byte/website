@@ -921,7 +921,8 @@
     }
 
     const syncAboutSmoke = () => {
-      if (isVisible && docVisible) {
+      const simOpen = document.documentElement.classList.contains('mq-sim-open');
+      if (isVisible && docVisible && !simOpen) {
         if (!rafId) rafId = requestAnimationFrame(renderFrame);
       } else if (rafId) {
         cancelAnimationFrame(rafId);
@@ -943,6 +944,7 @@
       docVisible = !document.hidden;
       syncAboutSmoke();
     });
+    window.addEventListener('mediq-sim-toggle', syncAboutSmoke);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initAboutSmokeCanvas);
@@ -994,9 +996,6 @@
     function renderSmoke(now) {
       rafId = 0;
       if (!isVisible || !docVisible || document.documentElement.classList.contains('mq-sim-open')) {
-        if (document.documentElement.classList.contains('mq-sim-open')) {
-          rafId = requestAnimationFrame(renderSmoke);
-        }
         return;
       }
       if (window.__mediqFastJumping || (lastDrawTs && now && now - lastDrawTs < 32)) {
@@ -1021,7 +1020,8 @@
 
     let heroSmokeArmed = false;
     const syncHeroSmoke = () => {
-      if (heroSmokeArmed && isVisible && docVisible) {
+      const simOpen = document.documentElement.classList.contains('mq-sim-open');
+      if (heroSmokeArmed && isVisible && docVisible && !simOpen) {
         if (!rafId) rafId = requestAnimationFrame(renderSmoke);
       } else if (rafId) {
         cancelAnimationFrame(rafId);
@@ -1044,6 +1044,7 @@
       docVisible = !document.hidden;
       syncHeroSmoke();
     });
+    window.addEventListener('mediq-sim-toggle', syncHeroSmoke);
   }
   initHeroSmokeCanvas();
 
@@ -5572,7 +5573,8 @@ if (photonCanvas) {
   let photonRafId = 0;
 
   const syncPhotonLoop = () => {
-    if (photonVisible && photonDocVisible) {
+    const simOpen = document.documentElement.classList.contains('mq-sim-open');
+    if (photonVisible && photonDocVisible && !simOpen) {
       if (!photonRafId) photonRafId = requestAnimationFrame(renderPhotonLines);
     } else if (photonRafId) {
       cancelAnimationFrame(photonRafId);
@@ -5582,7 +5584,7 @@ if (photonCanvas) {
 
   const renderPhotonLines = (now) => {
     photonRafId = 0;
-    if (!photonVisible || !photonDocVisible) return;
+    if (!photonVisible || !photonDocVisible || document.documentElement.classList.contains('mq-sim-open')) return;
     const t = (now - startPhotonTime) / 1000;
 
     pctx.save();
@@ -5666,6 +5668,7 @@ if (photonCanvas) {
     photonDocVisible = !document.hidden;
     syncPhotonLoop();
   });
+  window.addEventListener('mediq-sim-toggle', syncPhotonLoop);
   syncPhotonLoop();
 }
 
@@ -5778,6 +5781,7 @@ if (heroCanvas) {
     opticsDocVisible = !document.hidden;
     syncOpticsLoop();
   });
+  window.addEventListener('mediq-sim-toggle', syncOpticsLoop);
   syncOpticsLoop();
 }
 
@@ -8317,7 +8321,7 @@ function initAboutDeckController() {
           if (textSpan) {
             if (safeIdx < total - 1) {
               const nextTitle = stageTitles[safeIdx + 1];
-              textSpan.textContent = isTouch ? `Swipe or tap · ${nextTitle}` : `Scroll for ${nextTitle}`;
+              textSpan.textContent = isTouch ? nextTitle : `Scroll for ${nextTitle}`;
             } else {
               textSpan.textContent = nextSectionLabel || 'Continue';
             }

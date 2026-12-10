@@ -82,7 +82,7 @@
       id: 'night-driving',
       label: 'Night Driving',
       src: 'assets/img/simulator/scene-night-driving.jpg?v=5.0',
-      videoSrc: 'assets/video/simulator-night-driving.mp4?v=5.0',
+      videoSrc: 'assets/video/simulator-night-driving.mp4?v=5.1',
       isNight: true,
       swayAmp: 0.008,
       zoomBase: 1.022,
@@ -575,7 +575,12 @@
   let psfSrcCanvas = null;
   let psfLampCanvas = null;
   let psfTailCanvas = null;
+  let psfRingCanvas = null;
   let psfOutCanvas = null;
+  let psfLampData = null;
+  let psfTailData = null;
+  let psfCachedKey = '';
+  let psfCachedSrc = null;
   let lastVideoComposeNow = 0;
   let carCacheA = {};
   let carCacheB = {};
@@ -583,6 +588,24 @@
   let deskCacheB = {};
   let keySigA = '';
   let keySigB = '';
+  let needsDisplayRepaint = true;
+  let stageCssW = 0;
+  let stageCssH = 0;
+  let stageResizeObs = null;
+  let pausedPageVideos = [];
+  let cachedProfKey = '';
+  let cachedProfA = null;
+  let cachedProfB = null;
+
+  // Precomputed 24-tap unit circle offsets for zero-trig PSF ring stamping
+  const PSF_TAPS = 24;
+  const PSF_RING_COS = new Float32Array(PSF_TAPS);
+  const PSF_RING_SIN = new Float32Array(PSF_TAPS);
+  for (let k = 0; k < PSF_TAPS; k += 1) {
+    const a = (k / PSF_TAPS) * Math.PI * 2;
+    PSF_RING_COS[k] = Math.cos(a);
+    PSF_RING_SIN[k] = Math.sin(a);
+  }
 
   const els = {};
 
@@ -601,7 +624,48 @@
     if (!videoSideB) videoSideB = createOffscreen(VIDEO_W, VIDEO_H);
     if (!videoTmpCanvas) videoTmpCanvas = createOffscreen(VIDEO_W, VIDEO_H);
     if (!videoRawCanvas) videoRawCanvas = createOffscreen(VIDEO_W, VIDEO_H);
-    if (!videoBlurCanvas) videoBlurCanvas = createOffscreen(800, 450);
+    // 640x360 cuts Gaussian blur pixel fill by 36% with indistinguishable smoothness on blurred planes
+    if (!videoBlurCanvas) videoBlurCanvas = createOffscreen(640, 360);
+  }
+
+  function getCachedProfiles() {
+    const key = `${state.sceneId}|${state.conditionId}|${state.lensAId}|${state.lensBId}|${state.compare ? 1 : 0}`;
+    if (cachedProfKey !== key) {
+      cachedProfA = computeOpticalProfile(state.conditionId, state.lensAId);
+      cachedProfB = state.compare ? computeOpticalProfile(state.conditionId, state.lensBId) : null;
+      cachedProfKey = key;
+    }
+    return { profA: cachedProfA, profB: cachedProfB };
+  }
+
+  function profileUsesVectorLights(scene, prof) {
+    if (!prof || !prof.haloType || prof.haloType === 'none') return false;
+    if (scene.id === 'night-driving' && (prof.haloType === 'diffractive-rings' || prof.haloType === 'spiral-minimal')) {
+      return false;
+    }
+    return true;
+  }
+
+  function pauseBackgroundPageVideos() {
+    pausedPageVideos = [];
+    document.querySelectorAll('video').forEach((v) => {
+      if (els.modal && els.modal.contains(v)) return;
+      if (!v.paused && !v.ended) {
+        pausedPageVideos.push(v);
+        try { v.pause(); } catch (_) {}
+      }
+    });
+  }
+
+  function resumeBackgroundPageVideos() {
+    const list = pausedPageVideos;
+    pausedPageVideos = [];
+    for (let i = 0; i < list.length; i += 1) {
+      const v = list[i];
+      if (v && v.isConnected) {
+        try { v.play().catch(() => {}); } catch (_) {}
+      }
+    }
   }
 
   // Baked once (not per frame): steering wheel emblem region
@@ -709,21 +773,34 @@
     }
   }
 
-  function loadSceneVideo(scene) {
+  function loadSceneVideo(scene, preloadMode) {
     if (!scene || !scene.videoSrc) return null;
-    if (videoCache.has(scene.id)) return videoCache.get(scene.id);
+    if (videoCache.has(scene.id)) {
+      const existing = videoCache.get(scene.id);
+      if (preloadMode === 'auto' && existing.preload !== 'auto') {
+        existing.preload = 'auto';
+      }
+      return existing;
+    }
     const vid = document.createElement('video');
     vid.src = scene.videoSrc;
     vid.muted = true;
     vid.loop = true;
     vid.playsInline = true;
-    vid.preload = 'auto';
+    vid.preload = preloadMode || 'auto';
     vid.setAttribute('playsinline', '');
     vid.setAttribute('muted', '');
-    vid.addEventListener('error', () => { vid.__failed = true; keySigA = ''; keySigB = ''; });
+    vid.addEventListener('error', () => {
+      vid.__failed = true;
+      keySigA = '';
+      keySigB = '';
+      needsDisplayRepaint = true;
+      loadSceneImage(scene.id);
+    });
     vid.addEventListener('loadeddata', () => {
       keySigA = '';
       keySigB = '';
+      needsDisplayRepaint = true;
       if (state.open && state.motionEnabled && state.sceneId === scene.id) {
         vid.play().catch(() => {});
       }
@@ -777,8 +854,33 @@
     return Promise.all(tasks);
   }
 
+  function ensureSceneMasks(sceneId) {
+    const scene = SCENES[sceneId] || SCENES['night-driving'];
+    if (maskCache.has(scene.id)) return maskCache.get(scene.id);
+    const mid = createOffscreen(CACHE_W, CACHE_H);
+    const near = createOffscreen(CACHE_W, CACHE_H);
+    const dashShelf = scene.id === 'night-driving' ? createOffscreen(CACHE_W, CACHE_H) : null;
+    scene.buildMasks(
+      mid.getContext('2d'),
+      near.getContext('2d'),
+      CACHE_W,
+      CACHE_H,
+      dashShelf ? dashShelf.getContext('2d') : null
+    );
+    const masks = { mid, near, dashShelf };
+    maskCache.set(scene.id, masks);
+    if (typeof scene.buildHeldMasks === 'function') {
+      const hMid = createOffscreen(CACHE_W, CACHE_H);
+      const hNear = createOffscreen(CACHE_W, CACHE_H);
+      scene.buildHeldMasks(hMid.getContext('2d'), hNear.getContext('2d'), CACHE_W, CACHE_H);
+      maskCache.set(scene.id + ':held', { mid: hMid, near: hNear });
+    }
+    return masks;
+  }
+
   function loadSceneImage(sceneId) {
     const scene = SCENES[sceneId] || SCENES['night-driving'];
+    ensureSceneMasks(scene.id);
     const trafficPromise = scene.id === 'night-driving' ? loadCarSprites() : Promise.resolve([]);
     const deskPromise = scene.id === 'reading-desk' ? loadDeskPhoneSprites() : Promise.resolve([]);
     const extraPromise = Promise.all([trafficPromise, deskPromise]);
@@ -786,6 +888,7 @@
       return extraPromise.then(() => {
         keySigA = '';
         keySigB = '';
+        needsDisplayRepaint = true;
         return imageCache.get(scene.id);
       });
     }
@@ -795,25 +898,6 @@
       img.decoding = 'async';
       img.onload = () => {
         imageCache.set(scene.id, img);
-        if (!maskCache.has(scene.id)) {
-          const mid = createOffscreen(CACHE_W, CACHE_H);
-          const near = createOffscreen(CACHE_W, CACHE_H);
-          const dashShelf = scene.id === 'night-driving' ? createOffscreen(CACHE_W, CACHE_H) : null;
-          scene.buildMasks(
-            mid.getContext('2d'),
-            near.getContext('2d'),
-            CACHE_W,
-            CACHE_H,
-            dashShelf ? dashShelf.getContext('2d') : null
-          );
-          maskCache.set(scene.id, { mid, near, dashShelf });
-          if (typeof scene.buildHeldMasks === 'function') {
-            const hMid = createOffscreen(CACHE_W, CACHE_H);
-            const hNear = createOffscreen(CACHE_W, CACHE_H);
-            scene.buildHeldMasks(hMid.getContext('2d'), hNear.getContext('2d'), CACHE_W, CACHE_H);
-            maskCache.set(scene.id + ':held', { mid: hMid, near: hNear });
-          }
-        }
         resolve(img);
       };
       img.onerror = reject;
@@ -823,6 +907,7 @@
     return Promise.all([platePromise, extraPromise]).then(([img]) => {
       keySigA = '';
       keySigB = '';
+      needsDisplayRepaint = true;
       return img;
     });
   }
@@ -1063,7 +1148,7 @@
     tmpCtx.globalCompositeOperation = 'source-over';
   }
 
-  function rebuildSideCache(targetCanvas, scene, img, masks, profile, workTmp, clipRect) {
+  function rebuildSideCache(targetCanvas, scene, img, masks, profile, workTmp, clipRect, psfFrameKey) {
     const ctx = targetCanvas.getContext('2d');
     const tmp = workTmp || tmpPlaneCanvas;
     const tmpCtx = tmp.getContext('2d');
@@ -1164,7 +1249,7 @@
         ? 'trifocal'
         : (profile.haloType === 'spiral-minimal' ? 'galaxy' : null);
       if (psfMode) {
-        const haloLayer = renderNightOpticalHalos(img, psfMode);
+        const haloLayer = renderNightOpticalHalos(img, psfMode, psfFrameKey);
         if (haloLayer) {
           ctx.save();
           ctx.globalCompositeOperation = 'screen';
@@ -1181,98 +1266,113 @@
     }
   }
 
-  function renderNightOpticalHalos(srcImg, mode) {
+  function renderNightOpticalHalos(srcImg, mode, frameKey) {
     const PW = 320;
     const PH = 180;
     if (!psfSrcCanvas) {
       psfSrcCanvas = createOffscreen(PW, PH);
       psfLampCanvas = createOffscreen(PW, PH);
       psfTailCanvas = createOffscreen(PW, PH);
+      psfRingCanvas = createOffscreen(PW, PH);
       psfOutCanvas = createOffscreen(PW, PH);
+      psfLampData = psfLampCanvas.getContext('2d').createImageData(PW, PH);
+      psfTailData = psfTailCanvas.getContext('2d').createImageData(PW, PH);
     }
-    const sCtx = psfSrcCanvas.getContext('2d', { willReadFrequently: true });
-    sCtx.drawImage(srcImg, 0, 0, PW, PH);
-    const scanH = Math.ceil(PH * 0.45);
-    let srcData;
-    try { srcData = sCtx.getImageData(0, 0, PW, scanH).data; } catch (e) { return null; }
 
-    const lCtx = psfLampCanvas.getContext('2d');
-    const tCtx = psfTailCanvas.getContext('2d');
-    const lampImg = lCtx.createImageData(PW, PH);
-    const tailImg = tCtx.createImageData(PW, PH);
-    const ld = lampImg.data;
-    const td = tailImg.data;
+    const cacheKey = frameKey || '';
+    if (!cacheKey || psfCachedKey !== cacheKey || psfCachedSrc !== srcImg) {
+      const sCtx = psfSrcCanvas.getContext('2d', { willReadFrequently: true });
+      sCtx.drawImage(srcImg, 0, 0, PW, PH);
+      const scanH = Math.ceil(PH * 0.45);
+      let srcData;
+      try { srcData = sCtx.getImageData(0, 0, PW, scanH).data; } catch (e) { return null; }
 
-    const lampMaxY = Math.floor(PH * 0.27);
-    const tailMinY = Math.floor(PH * 0.34);
-    const tailMaxY = Math.floor(PH * 0.44);
-    const xMin = Math.floor(PW * 0.25);
-    const xMax = Math.floor(PW * 0.78);
+      const lCtx = psfLampCanvas.getContext('2d');
+      const tCtx = psfTailCanvas.getContext('2d');
+      const ld = psfLampData.data;
+      const td = psfTailData.data;
+      // Zero only the active upper scan band (fast memset, zero GC allocation per frame)
+      ld.fill(0, 0, PW * scanH * 4);
+      td.fill(0, 0, PW * scanH * 4);
 
-    // 1. Overhead streetlamp bulbs & green highway signals (smooth continuous ramp + sky contrast filter)
-    for (let y = 5; y < lampMaxY; y += 1) {
-      const persp = 0.56 + 0.44 * Math.max(0, 1 - y / lampMaxY);
-      for (let x = xMin; x < xMax; x += 1) {
-        const idx = (y * PW + x) * 4;
-        const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
-        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-        const isGreen = g >= 200 && (g - r) >= 48 && b >= 115;
-        const tw = (r >= 224 && g >= 188 && luma >= 214) ? Math.min(1, (luma - 210) / 40) : 0;
-        const tg = isGreen ? Math.min(1, (g - 196) / 55) : 0;
-        if (tw <= 0 && tg <= 0) continue;
+      const lampMaxY = Math.floor(PH * 0.27);
+      const tailMinY = Math.floor(PH * 0.34);
+      const tailMaxY = Math.floor(PH * 0.44);
+      const xMin = Math.floor(PW * 0.25);
+      const xMax = Math.floor(PW * 0.78);
 
-        let alpha = 0;
-        if (tw > 0) {
-          const jL = (y * PW + (x - 5)) * 4;
-          const jR = (y * PW + (x + 5)) * 4;
-          const jU = ((y - 5) * PW + x) * 4;
-          const jD = ((y + 5) * PW + x) * 4;
-          const bg = (
-            (0.299 * srcData[jL] + 0.587 * srcData[jL + 1] + 0.114 * srcData[jL + 2]) +
-            (0.299 * srcData[jR] + 0.587 * srcData[jR + 1] + 0.114 * srcData[jR + 2]) +
-            (0.299 * srcData[jU] + 0.587 * srcData[jU + 1] + 0.114 * srcData[jU + 2]) +
-            (0.299 * srcData[jD] + 0.587 * srcData[jD + 1] + 0.114 * srcData[jD + 2])
-          ) * 0.25;
-          const cw = Math.min(1, Math.max(0, (luma - bg - 44) / 56));
-          alpha = tw * cw * persp;
-        }
-        if (tg > alpha) {
-          ld[idx] = 125;
-          ld[idx + 1] = 255;
-          ld[idx + 2] = 210;
-          ld[idx + 3] = Math.round(tg * 0.85 * 255);
-        } else if (alpha > 0.02) {
-          ld[idx] = 248;
-          ld[idx + 1] = 242;
-          ld[idx + 2] = 224;
-          ld[idx + 3] = Math.round(alpha * 255);
+      // 1. Overhead streetlamp bulbs & green highway signals (smooth continuous ramp + sky contrast filter)
+      for (let y = 5; y < lampMaxY; y += 1) {
+        const persp = 0.56 + 0.44 * Math.max(0, 1 - y / lampMaxY);
+        const rowOff = y * PW;
+        for (let x = xMin; x < xMax; x += 1) {
+          const idx = (rowOff + x) * 4;
+          const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
+          const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+          const isGreen = g >= 200 && (g - r) >= 48 && b >= 115;
+          const tw = (r >= 224 && g >= 188 && luma >= 214) ? Math.min(1, (luma - 210) / 40) : 0;
+          const tg = isGreen ? Math.min(1, (g - 196) / 55) : 0;
+          if (tw <= 0 && tg <= 0) continue;
+
+          let alpha = 0;
+          if (tw > 0) {
+            const jL = (rowOff + (x - 5)) * 4;
+            const jR = (rowOff + (x + 5)) * 4;
+            const jU = ((y - 5) * PW + x) * 4;
+            const jD = ((y + 5) * PW + x) * 4;
+            const bg = (
+              (0.299 * srcData[jL] + 0.587 * srcData[jL + 1] + 0.114 * srcData[jL + 2]) +
+              (0.299 * srcData[jR] + 0.587 * srcData[jR + 1] + 0.114 * srcData[jR + 2]) +
+              (0.299 * srcData[jU] + 0.587 * srcData[jU + 1] + 0.114 * srcData[jU + 2]) +
+              (0.299 * srcData[jD] + 0.587 * srcData[jD + 1] + 0.114 * srcData[jD + 2])
+            ) * 0.25;
+            const cw = Math.min(1, Math.max(0, (luma - bg - 44) / 56));
+            alpha = tw * cw * persp;
+          }
+          if (tg > alpha) {
+            ld[idx] = 125;
+            ld[idx + 1] = 255;
+            ld[idx + 2] = 210;
+            ld[idx + 3] = Math.round(tg * 0.85 * 255);
+          } else if (alpha > 0.02) {
+            ld[idx] = 248;
+            ld[idx + 1] = 242;
+            ld[idx + 2] = 224;
+            ld[idx + 3] = Math.round(alpha * 255);
+          }
         }
       }
-    }
 
-    // 2. All 6 crimson/burgundy sedan taillights across ALL 3 cars (pureRed rejects orange asphalt & white paint,
-    //    while catching both blazing crimson LEDs AND darker burgundy/white-core housings on silver & white cars!)
-    for (let y = tailMinY; y < tailMaxY; y += 1) {
-      for (let x = xMin; x < xMax; x += 1) {
-        const idx = (y * PW + x) * 4;
-        const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
-        if (r < 105) continue;
-        // Subtract yellow/orange component (g - b) so warm orange asphalt = 0 while true red/burgundy taillights peak!
-        const pureRed = (r - g) - Math.max(0, g - b) * 1.15;
-        if (pureRed <= 24) continue;
-        const t = Math.min(1, (pureRed - 24) / 44);
-        td[idx] = 255;
-        td[idx + 1] = 62;
-        td[idx + 2] = 50;
-        td[idx + 3] = Math.round(Math.pow(t, 0.85) * 255);
+      // 2. All 6 crimson/burgundy sedan taillights across ALL 3 cars (pureRed rejects orange asphalt & white paint,
+      //    while catching both blazing crimson LEDs AND darker burgundy/white-core housings on silver & white cars!)
+      for (let y = tailMinY; y < tailMaxY; y += 1) {
+        const rowOff = y * PW;
+        for (let x = xMin; x < xMax; x += 1) {
+          const idx = (rowOff + x) * 4;
+          const r = srcData[idx], g = srcData[idx + 1], b = srcData[idx + 2];
+          if (r < 105) continue;
+          // Subtract yellow/orange component (g - b) so warm orange asphalt = 0 while true red/burgundy taillights peak!
+          const pureRed = (r - g) - Math.max(0, g - b) * 1.15;
+          if (pureRed <= 24) continue;
+          const t = Math.min(1, (pureRed - 24) / 44);
+          td[idx] = 255;
+          td[idx + 1] = 62;
+          td[idx + 2] = 50;
+          td[idx + 3] = Math.round(Math.pow(t, 0.85) * 255);
+        }
       }
+
+      lCtx.putImageData(psfLampData, 0, 0, 0, 0, PW, scanH);
+      tCtx.putImageData(psfTailData, 0, 0, 0, 0, PW, scanH);
+      psfCachedKey = cacheKey;
+      psfCachedSrc = srcImg;
     }
 
-    lCtx.putImageData(lampImg, 0, 0);
-    tCtx.putImageData(tailImg, 0, 0);
-
-    // 3. True 2D Optical Ring PSF Convolution (24 circular ring taps -> exact pixel-locked halos with 0 drift!)
+    // 3. True 2D Optical Ring PSF Convolution:
+    //    Linear identity Blur(Sum(shift_k(I))) === Sum(Blur(shift_k(I))) reduces 48 GPU blur passes to 2 passes (24x faster!)
+    //    while producing identical pixel-locked circular diffraction rings with 0 drift.
     const oCtx = psfOutCanvas.getContext('2d');
+    const rCtx = psfRingCanvas.getContext('2d');
     oCtx.globalCompositeOperation = 'source-over';
     oCtx.globalAlpha = 1;
     oCtx.filter = 'none';
@@ -1280,34 +1380,44 @@
     oCtx.globalCompositeOperation = 'lighter';
 
     const isGalaxy = mode === 'galaxy';
-    const TAPS = 24;
 
-    // Streetlamps: Trifocal = wide clearly visible circular diffraction ring; Galaxy = tight subtle minimal spiral halo
+    // Streetlamps: central bloom + single-blur 24-tap ring
     oCtx.filter = isGalaxy ? 'blur(2.4px)' : 'blur(3.2px)';
     oCtx.globalAlpha = isGalaxy ? 0.22 : 0.34;
     oCtx.drawImage(psfLampCanvas, 0, 0);
 
-    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.85px)';
-    oCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
+    rCtx.globalCompositeOperation = 'source-over';
+    rCtx.filter = 'none';
+    rCtx.clearRect(0, 0, PW, PH);
+    rCtx.globalCompositeOperation = 'lighter';
+    rCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
     const R_LAMP = isGalaxy ? 4.4 : 7.6;
-    for (let k = 0; k < TAPS; k += 1) {
-      const a = (k / TAPS) * Math.PI * 2;
-      oCtx.drawImage(psfLampCanvas, Math.cos(a) * R_LAMP, Math.sin(a) * R_LAMP);
+    for (let k = 0; k < PSF_TAPS; k += 1) {
+      rCtx.drawImage(psfLampCanvas, PSF_RING_COS[k] * R_LAMP, PSF_RING_SIN[k] * R_LAMP);
     }
+    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.85px)';
+    oCtx.globalAlpha = 1;
+    oCtx.drawImage(psfRingCanvas, 0, 0);
 
-    // Crimson taillights: Trifocal = pronounced red circular halo ring; Galaxy = tight gentle slight crimson halo
+    // Crimson taillights: central bloom + single-blur 24-tap ring
     oCtx.filter = isGalaxy ? 'blur(2.4px)' : 'blur(3.2px)';
     oCtx.globalAlpha = isGalaxy ? 0.22 : 0.32;
     oCtx.drawImage(psfTailCanvas, 0, 0);
 
-    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.8px)';
-    oCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
+    rCtx.globalCompositeOperation = 'source-over';
+    rCtx.clearRect(0, 0, PW, PH);
+    rCtx.globalCompositeOperation = 'lighter';
+    rCtx.globalAlpha = isGalaxy ? 0.085 : 0.22;
     const R_TAIL = isGalaxy ? 4.2 : 7.2;
-    for (let k = 0; k < TAPS; k += 1) {
-      const a = (k / TAPS) * Math.PI * 2;
-      oCtx.drawImage(psfTailCanvas, Math.cos(a) * R_TAIL, Math.sin(a) * R_TAIL);
+    for (let k = 0; k < PSF_TAPS; k += 1) {
+      rCtx.drawImage(psfTailCanvas, PSF_RING_COS[k] * R_TAIL, PSF_RING_SIN[k] * R_TAIL);
     }
+    oCtx.filter = isGalaxy ? 'blur(1.1px)' : 'blur(0.8px)';
+    oCtx.globalAlpha = 1;
+    oCtx.drawImage(psfRingCanvas, 0, 0);
 
+    rCtx.globalAlpha = 1;
+    rCtx.globalCompositeOperation = 'source-over';
     oCtx.filter = 'none';
     oCtx.globalAlpha = 1;
     oCtx.globalCompositeOperation = 'source-over';
@@ -1813,13 +1923,13 @@
     }
     const sctx = lightScanCanvas.getContext('2d', { willReadFrequently: true });
     sctx.drawImage(frame, 0, 0, GW, GH);
-    let data;
-    try { data = sctx.getImageData(0, 0, GW, GH).data; } catch (e) { return []; }
-    const lampCands = [];
-    const tailCands = [];
     const lampMaxY = Math.floor(GH * 0.26);
     const tailScanMinY = Math.floor(GH * 0.355);
     const tailMaxY = Math.floor(GH * 0.435);
+    let data;
+    try { data = sctx.getImageData(0, 0, GW, Math.min(GH, tailMaxY + 3)).data; } catch (e) { return []; }
+    const lampCands = [];
+    const tailCands = [];
 
     // Zone 1: Overhead highway streetlamp bulbs & green signals — strict blazing-bulb core + sub-pixel centroid lock!
     for (let y = 3; y < lampMaxY; y += 1) {
@@ -1959,11 +2069,10 @@
   function syncOffscreenCaches(now) {
     ensureCanvases();
     const scene = SCENES[state.sceneId] || SCENES['night-driving'];
-    const img = imageCache.get(scene.id);
-    const masks = maskCache.get(scene.id);
-    if (!img || !masks) return null;
+    const masks = ensureSceneMasks(scene.id);
+    if (!masks) return null;
 
-    const vid = scene.videoSrc ? loadSceneVideo(scene) : null;
+    const vid = scene.videoSrc ? loadSceneVideo(scene, 'auto') : null;
     const useVideo = Boolean(vid && vid.readyState >= 2 && vid.videoWidth > 0);
     // Never flash the old still plate while the live video is still buffering
     if (vid && !useVideo && !vid.__failed) {
@@ -1971,7 +2080,7 @@
       try {
         if (vid.duration > 0 && vid.buffered.length) pct = Math.min(99, Math.round((vid.buffered.end(vid.buffered.length - 1) / vid.duration) * 100));
       } catch (e) { pct = 0; }
-      return { loading: true, pct };
+      return { loading: true, pct, didCompose: true };
     }
     if (useVideo && scene.videoLoop) {
       const loopA = scene.videoLoop[0];
@@ -1980,74 +2089,102 @@
     }
     const sigA = `${scene.id}|${state.conditionId}|${state.lensAId}|${useVideo ? 'v' : 'i'}`;
     const sigB = `${scene.id}|${state.conditionId}|${state.lensBId}|${useVideo ? 'v' : 'i'}`;
-    const profA = computeOpticalProfile(state.conditionId, state.lensAId);
-    const profB = state.compare ? computeOpticalProfile(state.conditionId, state.lensBId) : null;
+    const { profA, profB } = getCachedProfiles();
 
     if (useVideo) {
       const sigChanged = keySigA !== sigA || (state.compare && keySigB !== sigB);
-      const interval = Math.max(28, Math.min(85, videoComposeEma * 1.3));
+      const interval = Math.max(16, Math.min(50, videoComposeEma * 1.15));
       const vt = vid.currentTime;
       const newVideoFrame = vt !== lastVideoTime;
       const dueForFrame = !lastVideoComposeNow || (state.motionEnabled && newVideoFrame && (now - lastVideoComposeNow) >= interval);
+      let didCompose = false;
       if (sigChanged || dueForFrame) {
         const t0 = performance.now();
         const rawFrame = stampVideoSourceFrame(scene, vid);
         lastVideoTime = vt;
-        // Run sub-pixel light detection on EVERY composited video frame (0ms lag — halos stay welded to moving lamps & taillights!)
+        // Skip vector light scanning unless at least one active side renders vector photic halos
         if (scene.id === 'night-driving') {
-          videoLights = detectVideoLights(rawFrame);
-          lastLightScan = t0;
+          const needVec = profileUsesVectorLights(scene, profA) || (state.compare && profileUsesVectorLights(scene, profB));
+          if (needVec) {
+            videoLights = detectVideoLights(rawFrame);
+            lastLightScan = t0;
+          } else {
+            videoLights = [];
+          }
         }
-        const splitPx = state.compare ? Math.round(VIDEO_W * state.split) : VIDEO_W;
-        const clipA = state.compare ? { x: 0, w: Math.min(VIDEO_W, splitPx + 6) } : null;
-        const clipB = state.compare
-          ? { x: Math.max(0, splitPx - 6), w: VIDEO_W - Math.max(0, splitPx - 6) }
-          : null;
         const vMasks = getVideoMasks(scene, masks, vt);
-        rebuildSideCache(videoSideA, scene, rawFrame, vMasks, profA, videoTmpCanvas, clipA);
+        const psfKey = `v:${scene.id}:${vt.toFixed(4)}`;
+        // Render full-width offscreen buffers once per video frame so dragging the comparison slider is 100% instant 60fps
+        rebuildSideCache(videoSideA, scene, rawFrame, vMasks, profA, videoTmpCanvas, null, psfKey);
         keySigA = sigA;
         if (state.compare && profB) {
-          rebuildSideCache(videoSideB, scene, rawFrame, vMasks, profB, videoTmpCanvas, clipB);
+          rebuildSideCache(videoSideB, scene, rawFrame, vMasks, profB, videoTmpCanvas, null, psfKey);
           keySigB = sigB;
         }
         lastVideoComposeNow = now || performance.now();
         const cost = performance.now() - t0;
         videoComposeEma = videoComposeEma * 0.8 + cost * 0.2;
+        didCompose = true;
       }
-      return { srcA: videoSideA, srcB: videoSideB, isVideo: true, lights: scene.id === 'night-driving' ? videoLights : [] };
+      return { srcA: videoSideA, srcB: videoSideB, isVideo: true, didCompose, lights: scene.id === 'night-driving' ? videoLights : [] };
     }
 
+    const img = imageCache.get(scene.id);
+    if (!img) {
+      loadSceneImage(scene.id);
+      return { loading: true, pct: 0, didCompose: true };
+    }
+
+    let didCompose = false;
+    const stillPsfKey = `i:${scene.id}`;
     if (keySigA !== sigA) {
-      rebuildSideCache(sideCanvasA, scene, img, masks, profA, tmpPlaneCanvas);
+      rebuildSideCache(sideCanvasA, scene, img, masks, profA, tmpPlaneCanvas, null, stillPsfKey);
       if (scene.id === 'night-driving') rebuildCarSpriteCache(carCacheA, profA);
       if (scene.id === 'reading-desk') rebuildDeskSpriteCache(deskCacheA, profA);
       keySigA = sigA;
+      didCompose = true;
     }
 
     if (state.compare && profB) {
       if (keySigB !== sigB) {
-        rebuildSideCache(sideCanvasB, scene, img, masks, profB, tmpPlaneCanvas);
+        rebuildSideCache(sideCanvasB, scene, img, masks, profB, tmpPlaneCanvas, null, stillPsfKey);
         if (scene.id === 'night-driving') rebuildCarSpriteCache(carCacheB, profB);
         if (scene.id === 'reading-desk') rebuildDeskSpriteCache(deskCacheB, profB);
         keySigB = sigB;
+        didCompose = true;
       }
     }
 
-    return { srcA: sideCanvasA, srcB: sideCanvasB, isVideo: false };
+    return { srcA: sideCanvasA, srcB: sideCanvasB, isVideo: false, didCompose };
+  }
+
+  function updateStageMetrics() {
+    if (!els.stage) return;
+    const rect = els.stage.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      stageCssW = rect.width;
+      stageCssH = rect.height;
+      needsDisplayRepaint = true;
+    }
   }
 
   function resizeStageCanvas() {
     const canvas = els.canvas;
     const stage = els.stage;
-    if (!canvas || !stage) return;
-    const rect = stage.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const targetW = Math.max(320, Math.round(rect.width * dpr));
-    const targetH = Math.max(180, Math.round(rect.height * dpr));
+    if (!canvas || !stage) return false;
+    if (!stageCssW || !stageCssH) updateStageMetrics();
+    if (!stageCssW || !stageCssH) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // Cap display canvas to native 1280x720 HD video dimensions — zero wasted HiDPI upscaling fill
+    const targetW = Math.min(VIDEO_W, Math.max(320, Math.round(stageCssW * dpr)));
+    const targetH = Math.min(VIDEO_H, Math.max(180, Math.round(stageCssH * dpr)));
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
       canvas.height = targetH;
+      needsDisplayRepaint = true;
+      return true;
     }
+    return false;
   }
 
   function drawFrame(now) {
@@ -2076,61 +2213,66 @@
       lctx.textAlign = 'center';
       lctx.textBaseline = 'middle';
       lctx.fillText(frameSrc.pct > 0 ? `Loading live video… ${frameSrc.pct}%` : 'Loading live video…', canvas.width / 2, canvas.height / 2);
+      needsDisplayRepaint = true;
     } else if (canvas && frameSrc) {
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      const w = canvas.width;
-      const h = canvas.height;
-      const scene = SCENES[state.sceneId] || SCENES['night-driving'];
-      const timeSec = state.simTime;
+      // Skip redundant GPU repaints when displaying a steady video frame (or paused still) with no UI/slider changes
+      const animatedStill = !frameSrc.isVideo && state.motionEnabled;
+      if (frameSrc.didCompose || needsDisplayRepaint || animatedStill) {
+        needsDisplayRepaint = false;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'medium';
+        const w = canvas.width;
+        const h = canvas.height;
+        const scene = SCENES[state.sceneId] || SCENES['night-driving'];
+        const timeSec = state.simTime;
 
-      const sway = (state.motionEnabled && !frameSrc.isVideo) ? scene.swayAmp : 0;
-      const zoom = (state.motionEnabled && !frameSrc.isVideo) ? (scene.zoomBase + Math.sin(timeSec * 0.7) * 0.006) : 1.0;
-      const motionX = Math.sin(timeSec * 0.9) * w * sway;
-      const motionY = Math.cos(timeSec * 1.15) * h * (sway * 0.7);
+        const sway = (state.motionEnabled && !frameSrc.isVideo) ? scene.swayAmp : 0;
+        const zoom = (state.motionEnabled && !frameSrc.isVideo) ? (scene.zoomBase + Math.sin(timeSec * 0.7) * 0.006) : 1.0;
+        const motionX = Math.sin(timeSec * 0.9) * w * sway;
+        const motionY = Math.cos(timeSec * 1.15) * h * (sway * 0.7);
 
-      const drawW = w * zoom;
-      const drawH = h * zoom;
-      const drawX = (w - drawW) * 0.5 + motionX;
-      const drawY = (h - drawH) * 0.5 + motionY;
+        const drawW = w * zoom;
+        const drawH = h * zoom;
+        const drawX = (w - drawW) * 0.5 + motionX;
+        const drawY = (h - drawH) * 0.5 + motionY;
 
-      ctx.clearRect(0, 0, w, h);
+        ctx.clearRect(0, 0, w, h);
 
-      const splitX = state.compare ? Math.round(w * state.split) : w;
-      const profA = computeOpticalProfile(state.conditionId, state.lensAId);
+        const splitX = state.compare ? Math.round(w * state.split) : w;
+        const { profA, profB } = getCachedProfiles();
 
-      // Left / Full Frame
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, splitX, h);
-      ctx.clip();
-      ctx.drawImage(frameSrc.srcA, drawX, drawY, drawW, drawH);
-      const dynLightsA = (scene.id === 'night-driving' && !frameSrc.isVideo)
-        ? drawHighwayTraffic(ctx, carCacheA, profA, drawX, drawY, drawW, drawH, timeSec)
-        : null;
-      if (scene.id === 'reading-desk' && !frameSrc.isVideo) {
-        drawDeskPhoneAnimation(ctx, deskCacheA, profA, drawX, drawY, drawW, drawH, timeSec);
-      }
-      drawPhoticEffects(ctx, scene, profA, drawX, drawY, drawW, drawH, timeSec, dynLightsA, frameSrc.isVideo ? (frameSrc.lights || []) : null);
-      ctx.restore();
-
-      // Right Comparison Frame
-      if (state.compare && splitX < w) {
-        const profB = computeOpticalProfile(state.conditionId, state.lensBId);
+        // Left / Full Frame
         ctx.save();
         ctx.beginPath();
-        ctx.rect(splitX, 0, w - splitX, h);
+        ctx.rect(0, 0, splitX, h);
         ctx.clip();
-        ctx.drawImage(frameSrc.srcB, drawX, drawY, drawW, drawH);
-        const dynLightsB = (scene.id === 'night-driving' && !frameSrc.isVideo)
-          ? drawHighwayTraffic(ctx, carCacheB, profB, drawX, drawY, drawW, drawH, timeSec)
+        ctx.drawImage(frameSrc.srcA, drawX, drawY, drawW, drawH);
+        const dynLightsA = (scene.id === 'night-driving' && !frameSrc.isVideo)
+          ? drawHighwayTraffic(ctx, carCacheA, profA, drawX, drawY, drawW, drawH, timeSec)
           : null;
         if (scene.id === 'reading-desk' && !frameSrc.isVideo) {
-          drawDeskPhoneAnimation(ctx, deskCacheB, profB, drawX, drawY, drawW, drawH, timeSec);
+          drawDeskPhoneAnimation(ctx, deskCacheA, profA, drawX, drawY, drawW, drawH, timeSec);
         }
-        drawPhoticEffects(ctx, scene, profB, drawX, drawY, drawW, drawH, timeSec, dynLightsB, frameSrc.isVideo ? (frameSrc.lights || []) : null);
+        drawPhoticEffects(ctx, scene, profA, drawX, drawY, drawW, drawH, timeSec, dynLightsA, frameSrc.isVideo ? (frameSrc.lights || []) : null);
         ctx.restore();
+
+        // Right Comparison Frame
+        if (state.compare && profB && splitX < w) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(splitX, 0, w - splitX, h);
+          ctx.clip();
+          ctx.drawImage(frameSrc.srcB, drawX, drawY, drawW, drawH);
+          const dynLightsB = (scene.id === 'night-driving' && !frameSrc.isVideo)
+            ? drawHighwayTraffic(ctx, carCacheB, profB, drawX, drawY, drawW, drawH, timeSec)
+            : null;
+          if (scene.id === 'reading-desk' && !frameSrc.isVideo) {
+            drawDeskPhoneAnimation(ctx, deskCacheB, profB, drawX, drawY, drawW, drawH, timeSec);
+          }
+          drawPhoticEffects(ctx, scene, profB, drawX, drawY, drawW, drawH, timeSec, dynLightsB, frameSrc.isVideo ? (frameSrc.lights || []) : null);
+          ctx.restore();
+        }
       }
     }
 
@@ -2268,7 +2410,7 @@
     if (!rect.width) return;
     const ratio = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
     state.split = ratio;
-    lastVideoComposeNow = 0;
+    needsDisplayRepaint = true;
     if (els.divider) {
       els.divider.style.left = `${(ratio * 100).toFixed(2)}%`;
       els.divider.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
@@ -2335,11 +2477,18 @@
       if (state.sceneId === 'reading-desk') {
         state.simTime = 0;
       }
-      loadSceneImage(state.sceneId).then(() => {
-        keySigA = '';
-        keySigB = '';
-        syncVideoPlayback();
-      });
+      const nextScene = SCENES[state.sceneId] || SCENES['night-driving'];
+      ensureSceneMasks(nextScene.id);
+      keySigA = '';
+      keySigB = '';
+      lastVideoTime = -1;
+      lastVideoComposeNow = 0;
+      needsDisplayRepaint = true;
+      if (nextScene.videoSrc) {
+        loadSceneVideo(nextScene, 'auto');
+      } else {
+        loadSceneImage(nextScene.id);
+      }
       syncVideoPlayback();
     });
 
@@ -2349,26 +2498,33 @@
       state.lensAId = 'none';
       if (els.lensASelect) els.lensASelect.value = 'none';
       keySigA = '';
+      keySigB = '';
+      needsDisplayRepaint = true;
       updateBadgeUI();
     });
 
     els.lensASelect?.addEventListener('change', (e) => {
       state.lensAId = e.target.value;
+      keySigA = '';
+      needsDisplayRepaint = true;
       updateBadgeUI();
     });
 
     els.lensBSelect?.addEventListener('change', (e) => {
       state.lensBId = e.target.value;
+      keySigB = '';
+      needsDisplayRepaint = true;
       updateBadgeUI();
     });
 
     els.compareToggle?.addEventListener('click', () => {
       state.compare = !state.compare;
-      lastVideoComposeNow = 0;
       if (state.compare && state.lensBId === 'none') {
         state.lensBId = 'galaxy';
         if (els.lensBSelect) els.lensBSelect.value = 'galaxy';
       }
+      if (state.compare) keySigB = '';
+      needsDisplayRepaint = true;
       renderInfoPopover(null);
       updateBadgeUI();
     });
@@ -2433,20 +2589,21 @@
       if (next !== null) {
         e.preventDefault();
         state.split = next;
-        lastVideoComposeNow = 0;
+        needsDisplayRepaint = true;
         updateBadgeUI();
       }
     });
 
     els.motionBtn?.addEventListener('click', () => {
       state.motionEnabled = !state.motionEnabled;
+      needsDisplayRepaint = true;
       syncVideoPlayback();
       updateBadgeUI();
     });
 
     els.resetSplitBtn?.addEventListener('click', () => {
       state.split = 0.5;
-      lastVideoComposeNow = 0;
+      needsDisplayRepaint = true;
       updateBadgeUI();
     });
 
@@ -2489,17 +2646,49 @@
       }
     });
 
+    if ('ResizeObserver' in window && els.stage && !stageResizeObs) {
+      stageResizeObs = new ResizeObserver((entries) => {
+        const cr = entries[0] && entries[0].contentRect;
+        if (cr && cr.width > 0 && cr.height > 0) {
+          stageCssW = cr.width;
+          stageCssH = cr.height;
+          needsDisplayRepaint = true;
+        }
+      });
+      stageResizeObs.observe(els.stage);
+    }
+
     window.addEventListener('resize', () => {
-      if (state.open) updateBadgeUI();
+      if (state.open) {
+        updateStageMetrics();
+        updateBadgeUI();
+      }
     });
+
+    // Quietly prewarm default night-driving masks & offscreen canvases during idle time (0ms lag on first open!)
+    let prewarmedCanvases = false;
+    const prewarmEngineIdle = () => {
+      if (prewarmedCanvases) return;
+      prewarmedCanvases = true;
+      try {
+        ensureCanvases();
+        ensureSceneMasks('night-driving');
+      } catch (_) {}
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(prewarmEngineIdle, { timeout: 3500 });
+    } else {
+      setTimeout(prewarmEngineIdle, 2600);
+    }
 
     // Prewarm default night-driving video on hover/touch of simulator trigger buttons
     let prewarmedDefault = false;
     const prewarmDefaultSimVideo = () => {
+      prewarmEngineIdle();
       if (prewarmedDefault) return;
       prewarmedDefault = true;
       if (SCENES['night-driving'] && SCENES['night-driving'].videoSrc) {
-        loadSceneVideo(SCENES['night-driving']);
+        loadSceneVideo(SCENES['night-driving'], 'auto');
       }
     };
     document.querySelectorAll('[data-sim-lens], [onclick*="openMediqVisionSimulator"]').forEach((btn) => {
@@ -2541,25 +2730,37 @@
 
     keySigA = '';
     keySigB = '';
+    lastVideoTime = -1;
+    lastVideoComposeNow = 0;
+    needsDisplayRepaint = true;
     renderInfoPopover(null);
     updateBadgeUI();
 
+    // Free GPU/H.264 decoder bandwidth by pausing background page videos & rAF loops while fullscreen modal is open
+    pauseBackgroundPageVideos();
     state.open = true;
     els.modal.classList.add('is-open');
     els.modal.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('mq-sim-open');
+    window.dispatchEvent(new CustomEvent('mediq-sim-toggle', { detail: { open: true } }));
 
-    // Start buffering the live video immediately; load active scene plate (masks) in parallel
-    if (SCENES[state.sceneId] && SCENES[state.sceneId].videoSrc) loadSceneVideo(SCENES[state.sceneId]);
-    loadSceneImage(state.sceneId).then(() => {
-      keySigA = '';
-      keySigB = '';
-      syncVideoPlayback();
+    // Start streaming the live video immediately without blocking on fallback still images or unused sprites
+    const activeScene = SCENES[state.sceneId] || SCENES['night-driving'];
+    if (activeScene.videoSrc) {
+      loadSceneVideo(activeScene, 'auto');
+    } else {
+      loadSceneImage(activeScene.id);
+    }
+    syncVideoPlayback();
+
+    // Defer initial canvas/mask warm by 1 frame so the modal fades open with 0ms click-to-paint stutter
+    requestAnimationFrame(() => {
+      if (!state.open) return;
+      updateStageMetrics();
+      ensureCanvases();
+      ensureSceneMasks(activeScene.id);
       startLoop();
     });
-
-    syncVideoPlayback();
-    startLoop();
   };
 
   window.closeMediqVisionSimulator = function () {
@@ -2572,6 +2773,8 @@
     els.modal.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('mq-sim-open');
     stopLoop();
+    resumeBackgroundPageVideos();
+    window.dispatchEvent(new CustomEvent('mediq-sim-toggle', { detail: { open: false } }));
   };
 
   if (document.readyState === 'loading') {

@@ -15923,13 +15923,17 @@
         radial-gradient(circle at 0% 0%, rgba(213, 221, 232, 0.14) 0%, rgba(20, 39, 71, 0.22) 22%, rgba(7, 10, 19, 0) 48%),
         radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.16) 0%, rgba(213, 221, 232, 0.10) 18%, rgba(20, 39, 71, 0.24) 36%, rgba(7, 10, 19, 0) 60%);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s;
     }
 
     #mediq-vision-sim-modal.is-open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
 
     /* Subtle large-scale optical lens curvature backdrop arcs (outer edges only, center stays dark) */
@@ -19728,26 +19732,37 @@
       }
       .abt-scroll-dock {
         margin: 0 auto 0 !important;
-        padding: 6px 14px 10px !important;
-        width: 100% !important;
-        max-width: 340px !important;
+        padding: 2px 8px 6px !important;
+        width: min(58vw, 196px) !important;
+        max-width: 196px !important;
+        gap: 3px !important;
         background: transparent !important;
       }
-      .abt-scroll-cue {
-        font-size: 10px !important;
-        letter-spacing: 0.11em !important;
-        gap: 6px !important;
-        padding: 5px 6px !important;
-      }
       .abt-scroll-prev {
-        width: 28px !important;
-        height: 28px !important;
+        display: none !important;
+      }
+      .abt-scroll-cue {
+        font-size: 9px !important;
+        letter-spacing: 0.1em !important;
+        gap: 5px !important;
+        padding: 2px 4px !important;
+        opacity: 0.76;
+      }
+      .abt-scroll-cue__sep {
+        height: 7px !important;
+      }
+      .abt-scroll-cue__icon {
+        width: 9px !important;
+        height: 9px !important;
+      }
+      .abt-scroll-rail {
+        gap: 4px !important;
       }
       .abt-scroll-rail__item {
-        padding: 7px 0 !important;
+        padding: 4px 0 !important;
       }
       .abt-scroll-rail__track {
-        height: 2.5px !important;
+        height: 1.5px !important;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -23669,8 +23684,8 @@
   <script src="assets/js/iol-injector-3d.js?v=1.00" defer></script>
   <script src="assets/js/foundation-logo-data.js?v=1.00" defer></script>
   <script src="assets/js/foundation-particles-gl.js?v=4.64" defer></script>
-  <script src="assets/js/main.js?v=388.79" defer></script>
-  <script src="assets/js/vision-simulator.js?v=3.8" defer></script>
+  <script src="assets/js/main.js?v=388.81" defer></script>
+  <script src="assets/js/vision-simulator.js?v=3.9" defer></script>
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
   <script src="assets/js/about-route-globe.js?v=9.07" defer></script>
