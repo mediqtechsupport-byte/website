@@ -12,38 +12,45 @@ brand-assets/
 Forms/
 preview-auth/
 user_feedback_frames/
+office-gallery/
+.local-data/
 assets/email/
 
-# Internal docs, previews, backups, and architecture PDFs
-AGENTS.md
-wrangler.jsonc
-vision-hero.html
-mediq-inquiry-email-template.html
-mediq-inquiry-email-preview.html
-splash.html
-index.html.bak
-*.pdf
-*.py
-test_*.js
+# Internal docs, previews, backups, and architecture PDFs (root-only so assets/brochure/*.pdf deploys)
+/AGENTS.md
+/wrangler.jsonc
+/vision-hero.html
+/mediq-inquiry-email-template.html
+/mediq-inquiry-email-preview.html
+/splash.html
+/index.html.bak
+/*.pdf
+/*.py
+/test_*.js
 
-# Local debug images & frame dumps
-box_*.jpg
-box_*.png
-real_*.jpg
-real_*.png
-timeline_*.jpg
-timeline_*.png
-frame_*.png
-im*_test.png
-user_*.jpg
-user_*.png
-band.png
-center.png
-preview_*.png
-temp_crop.png
-test_*.png
+# Root-only local debug images & frame dumps (anchored with / so assets/img/packshots/box_*.png deploys!)
+/box_*.jpg
+/box_*.png
+/real_*.jpg
+/real_*.png
+/timeline_*.jpg
+/timeline_*.png
+/frame_*.png
+/im*_test.png
+/user_*.jpg
+/user_*.png
+/band.png
+/center.png
+/preview_*.png
+/temp_crop.png
+/test_*.png
 
 # Local environment secrets (never upload secrets; configure in Vercel Dashboard)
-.env
-.env.*
-!.env.example
+/.env
+/.env.*
+!/.env.example
+
+# Explicitly preserve all public website images and brochures
+!assets/img/**
+!assets/brochure/**
+assets/email/
