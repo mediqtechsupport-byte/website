@@ -6,7 +6,7 @@
   <title>IOL Products Philippines | Intraocular Lenses &amp; Ophthalmic Portfolio — MEDIQ Pharma Inc.</title>
   <meta name="description" content="Complete catalog of ophthalmic intraocular lens (IOL) products in the Philippines distributed by MEDIQ Pharma Inc.: RayOne Galaxy spiral IOL, RayOne EMV, RayOne Trifocal, RayOne Aspheric, Toric IOLs, Sulcoflex Aspheric, Ophteis OVDs, and AEON eye care." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#070a13" />
+  <meta name="theme-color" content="#060912" />
   <meta name="geo.region" content="PH-00" />
   <meta name="geo.placename" content="Metro Manila, Philippines" />
   <link rel="canonical" href="https://mediqvision.com/iol-products" />
@@ -234,606 +234,381 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070a13;
-      --surface: #0d172b;
-      --border: rgba(255, 255, 255, 0.10);
-      --text: #f5f7fa;
-      --text-2: #a1abbc;
-      --muted: #77859a;
-      --silver: #d5dde8;
-      --accent: #72c5f8;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(ellipse 80% 45% at 50% 0%, #142747 0%, #0b1120 45%, #070a13 100%);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .hdr {
-      border-bottom: 1px solid var(--border);
-      background: #070a13;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .hdr-in {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 14px; }
-    .brand img { height: 22px; width: auto; display: block; }
-    .brand-sep { width: 1px; height: 18px; background: var(--border); }
-    .brand-tag {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-2);
-    }
-    .hdr-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-ghost:hover { text-decoration: none; border-color: rgba(255, 255, 255, 0.44); transform: translateY(-1px); }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #ffffff 0%, #d5dde8 100%);
-      color: #070a13;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.94; }
-    .hdr-mobile-nav { display: none; }
-
-    main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
-    .eyebrow {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.20em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-    h1 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: clamp(32px, 4.8vw, 48px);
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      margin: 0 0 14px;
-    }
-    .lead { font-size: 15.5px; color: var(--silver); margin: 0 0 24px; max-width: 68ch; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-    .iol-card {
-      background: rgba(13, 23, 43, 0.76);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .iol-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .iol-sku {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 4px;
-    }
-    .iol-card h2 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 19px;
-      font-weight: 600;
-      margin: 0;
-      color: var(--text);
-    }
-    .iol-thumb {
-      width: 96px;
-      height: 68px;
-      object-fit: contain;
-      flex-shrink: 0;
-      border-radius: 8px;
-      background: rgba(7, 10, 19, 0.55);
-      padding: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .iol-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      color: var(--silver);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 9999px;
-      padding: 3px 10px;
-    }
-    .iol-card p { font-size: 13.8px; color: var(--text-2); margin: 0; }
-    .iol-specs {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      padding-top: 10px;
-      line-height: 1.55;
-    }
-    .iol-links {
-      margin-top: auto;
-      padding-top: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    .card {
-      background: rgba(13, 23, 43, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 30px;
-      margin-bottom: 20px;
-    }
-    .card h2 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-    .card p, .card li { font-size: 14.5px; color: var(--text-2); margin: 0 0 10px; }
-    .card ul { padding-left: 20px; margin: 8px 0 12px; }
-    strong { color: var(--text); font-weight: 500; }
-
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .metric {
-      background: rgba(7, 10, 19, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .metric-val {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0 0 2px;
-    }
-    .metric-lbl {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
-    th, td {
-      text-align: left;
-      padding: 11px 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      vertical-align: top;
-    }
-    th {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(7, 10, 19, 0.45);
-    }
-    td { color: var(--text-2); }
-    td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
-
-    .cta-box {
-      margin-top: 28px;
-      padding: 28px 30px;
-      border-radius: 16px;
-      border: 1px solid rgba(114, 197, 248, 0.24);
-      background: linear-gradient(135deg, rgba(20, 39, 71, 0.55) 0%, rgba(13, 23, 43, 0.85) 100%);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .ft-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 10px; }
-    @media (max-width: 820px) {
-      .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 780px) {
-      .grid { grid-template-columns: 1fr; }
-      .brand-sep, .brand-tag { display: none; }
-      .card, .cta-box { padding: 22px 20px; }
-      td:first-child { white-space: normal; }
-    }
-    @media (max-width: 640px) {
-      .hdr-in { padding: 11px 16px; gap: 10px; }
-      .brand img { height: 19px; }
-      .hdr-actions { gap: 6px; }
-      .hdr-actions .btn-ghost:not(.btn-back) { display: none; }
-      .hdr-actions .btn-back { padding: 6px 12px; font-size: 11.5px; }
-      .hdr-mobile-nav {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 7px 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
-        background: rgba(7, 10, 19, 0.96);
-        font-size: 11.5px;
-        font-weight: 500;
-      }
-      .hdr-mobile-nav a {
-        color: #8c9bb3;
-        padding: 3px 9px;
-        border-radius: 9999px;
-        white-space: nowrap;
-        transition: color 0.18s ease, background 0.18s ease;
-      }
-      .hdr-mobile-nav a.is-current {
-        color: #f5f7fa;
-        background: rgba(114, 197, 248, 0.14);
-        border: 1px solid rgba(114, 197, 248, 0.28);
-      }
-      .hdr-mobile-nav a:hover { text-decoration: none; color: #ffffff; }
-      .hdr-mobile-nav .sep { color: rgba(255, 255, 255, 0.22); font-size: 10px; }
-      main { padding: 26px 16px 56px; }
-      .eyebrow { font-size: 10px; letter-spacing: 0.14em; margin-bottom: 10px; }
-      h1 { font-size: clamp(25px, 7vw, 34px); line-height: 1.14; margin-bottom: 12px; }
-      .lead { font-size: 14px; line-height: 1.62; margin-bottom: 18px; }
-      .hero-actions { gap: 8px; margin-bottom: 24px; }
-      .hero-actions .btn-primary { width: 100%; justify-content: center; padding: 11px 16px; font-size: 12.8px; }
-      .hero-actions .btn-ghost { flex: 1 1 auto; justify-content: center; padding: 8px 12px; font-size: 12px; }
-      .card { padding: 20px 16px; border-radius: 14px; margin-bottom: 16px; }
-      .card h2 { font-size: 18px; }
-      .iol-card { padding: 18px 16px; gap: 10px; border-radius: 14px; }
-      .iol-thumb { width: 76px; height: 54px; padding: 5px; }
-      .iol-card h2 { font-size: 17px; }
-      .metric { padding: 12px 13px; }
-      .metric-val { font-size: 17px; }
-      .table-wrap { -webkit-overflow-scrolling: touch; }
-      th, td { padding: 9px 10px; font-size: 12.5px; }
-      .cta-box { padding: 20px 16px; gap: 14px; margin-top: 22px; }
-      .cta-box .btn-primary { width: 100%; justify-content: center; padding: 11px 16px; font-size: 12.5px; white-space: normal; text-align: center; }
-      footer { padding: 20px 16px; font-size: 11px; }
-      .ft-links { gap: 10px 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/clinical-dossier.css?v=1.0" />
   <link rel="stylesheet" href="/assets/css/faq-tabs.css?v=1.0" />
 </head>
 <body>
-  <header class="hdr">
-    <div class="hdr-in">
-      <a href="/" class="brand" aria-label="MEDIQ Pharma Home">
+  <header class="cd-hdr">
+    <div class="cd-hdr-in">
+      <a href="/" class="cd-brand" aria-label="MEDIQ Pharma Home">
         <img src="/assets/img/mediq-wordmark.svg?v=1.0" alt="MEDIQ Pharma" />
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-tag">IOL Products &middot; Philippines</span>
+        <span class="cd-brand-sep" aria-hidden="true"></span>
+        <span class="cd-brand-tag">Clinical Reference</span>
       </a>
-      <div class="hdr-actions">
-        <a href="/intraocular-lens-guide" class="btn-ghost">IOL Guide</a>
-        <a href="/rayone-emv" class="btn-ghost">RayOne EMV</a>
-        <a href="/" class="btn-ghost btn-back">&larr; Main Site</a>
-      </div>
+      <nav class="cd-nav-desktop" aria-label="Clinical Reference Navigation">
+        <a href="/iol-products" class="cd-nav-link is-active" aria-current="page">IOL Specifications</a>
+        <a href="/intraocular-lens-guide" class="cd-nav-link">Clinical Guide</a>
+        <a href="/rayone-emv" class="cd-nav-link">RayOne EMV</a>
+      </nav>
+      <a href="/" class="cd-back-link">&larr; Main Site</a>
     </div>
-    <nav class="hdr-mobile-nav" aria-label="IOL Reference Pages">
-      <a href="/iol-products" class="is-current" aria-current="page">IOL Specs</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
+    <nav class="cd-nav-mobile" aria-label="Clinical Reference Sections">
+      <a href="/iol-products" class="is-active" aria-current="page">IOL Specs</a>
       <a href="/intraocular-lens-guide">IOL Guide</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
       <a href="/rayone-emv">RayOne EMV</a>
     </nav>
   </header>
 
-  <main>
-    <p class="eyebrow">Ophthalmic Intraocular Lenses &middot; Nationwide Philippine Supply</p>
-    <h1>Intraocular Lens (IOL) Products in the Philippines</h1>
-    <p class="lead">
-      <strong>MEDIQ Pharma and Medical Supplies Distribution Inc.</strong> supplies precision-engineered UK intraocular lens (IOL) products across Luzon, Visayas, and Mindanao — covering spiral full-range optics, enhanced monofocal (EMV), 16-step diffractive trifocals, aberration-neutral monofocals, toric astigmatism platforms, supplementary sulcus lenses, Ophteis OVDs, and AEON&trade; eye care.
-    </p>
-    <div class="hero-actions">
-      <a href="/#contact" class="btn-primary">Request Institutional IOL Quote &rarr;</a>
-      <a href="/intraocular-lens-guide" class="btn-ghost">What Is an IOL? (Guide)</a>
-      <a href="/rayone-emv" class="btn-ghost">RayOne EMV Clinical Guide (Asia)</a>
-      <a href="/" class="btn-ghost">Interactive Vision Simulator</a>
-    </div>
-
-    <section class="card" aria-label="Core Preloaded Platform Engineering">
-      <h2>Core Single-Piece Preloaded IOL Platform Engineering</h2>
-      <p>
-        Every primary single-piece capsular-bag IOL in MEDIQ's preloaded portfolio is crafted from glistening-free hydrophilic acrylic biomaterial (26% equilibrium water content) paired with closed-loop Anti-Vaulting Haptic (AVH) geometry, an Amon-Apple 360&deg; posterior square edge designed to inhibit posterior capsule opacification (PCO), and a single-use preloaded Lock &amp; Roll injector.
+  <main class="cd-main">
+    <section class="cd-hero" aria-labelledby="page-title">
+      <p class="cd-hero-meta">
+        <span class="cd-hero-dot" aria-hidden="true"></span>
+        For Ophthalmic Professionals &middot; Philippine Surgical Portfolio
       </p>
-      <div class="platform-grid">
-        <div class="metric">
-          <p class="metric-val">6.0 / 12.5 mm</p>
-          <p class="metric-lbl">Optic &amp; Overall Length</p>
+      <h1 class="cd-h1" id="page-title">Intraocular Lens (IOL) Technical Specifications</h1>
+      <p class="cd-lead">
+        UK-engineered preloaded hydrophilic acrylic IOL systems distributed nationwide by <strong>MEDIQ Pharma and Medical Supplies Distribution Inc.</strong> — spanning non-diffractive spiral full-range, enhanced monofocal (EMV), 16-step trifocal, aberration-neutral monofocal, toric, and sulcus platforms.
+      </p>
+      <div class="cd-actions">
+        <a href="/#contact" class="cd-btn-primary">Request IOL Quote &rarr;</a>
+        <a href="/" class="cd-btn-secondary">Vision Simulator</a>
+      </div>
+      <nav class="cd-jump-bar" aria-label="Page Contents">
+        <span class="cd-jump-label">Index</span>
+        <a href="#platform" class="cd-jump-link">Platform Specs</a>
+        <a href="#models" class="cd-jump-link">8 IOL Models</a>
+        <a href="#matrix" class="cd-jump-link">Comparison Matrix</a>
+        <a href="#complementary" class="cd-jump-link">OVDs &amp; Eye Care</a>
+        <a href="#faq" class="cd-jump-link">Clinical FAQs</a>
+      </nav>
+    </section>
+
+    <section class="cd-section" id="platform" aria-labelledby="platform-heading">
+      <div class="cd-section-head">
+        <div>
+          <span class="cd-section-eyebrow">01 &middot; Biomaterial &amp; Delivery Architecture</span>
+          <h2 class="cd-h2" id="platform-heading">Core Single-Piece Preloaded Platform</h2>
         </div>
-        <div class="metric">
-          <p class="metric-val">1.46 &middot; Abbe 56</p>
-          <p class="metric-lbl">Refractive Index &amp; Clarity</p>
+        <span class="cd-section-note">Capsular Bag &middot; Sub-2.2 mm Incision</span>
+      </div>
+      <p>
+        All primary single-piece capsular-bag IOL models share glistening-free hydrophilic acrylic biomaterial (26% equilibrium water content), closed-loop <strong>Anti-Vaulting Haptic (AVH)</strong> geometry, an <strong>Amon-Apple 360&deg; posterior square edge</strong> for PCO inhibition, and a single-use preloaded Lock &amp; Roll injector.
+      </p>
+      <div class="cd-telemetry" role="list" aria-label="Core Platform Specifications">
+        <div class="cd-telemetry-cell" role="listitem">
+          <p class="cd-telemetry-val">6.0 / 12.5 mm</p>
+          <p class="cd-telemetry-lbl">Optic / Overall Dia.</p>
         </div>
-        <div class="metric">
-          <p class="metric-val">1.65 mm Nozzle</p>
-          <p class="metric-lbl">Sub-2.2 mm Micro-Incision</p>
+        <div class="cd-telemetry-cell" role="listitem">
+          <p class="cd-telemetry-val">1.46 &middot; Abbe 56</p>
+          <p class="cd-telemetry-lbl">Refractive Index &amp; Clarity</p>
         </div>
-        <div class="metric">
-          <p class="metric-val">118.6 Optical</p>
-          <p class="metric-lbl">A-Constant (US: 118.0)</p>
+        <div class="cd-telemetry-cell" role="listitem">
+          <p class="cd-telemetry-val">1.65 mm</p>
+          <p class="cd-telemetry-lbl">Preloaded Nozzle Tip</p>
+        </div>
+        <div class="cd-telemetry-cell" role="listitem">
+          <p class="cd-telemetry-val">118.6 / 118.0</p>
+          <p class="cd-telemetry-lbl">A-Constant (Opt / US)</p>
         </div>
       </div>
     </section>
 
-    <section class="grid" aria-label="Complete IOL Product Lineup">
-      <article class="iol-card">
-        <div class="iol-head">
+    <div class="cd-catalog-header" id="models">
+      <div>
+        <span class="cd-section-eyebrow">02 &middot; Model Datasheets</span>
+        <h2 class="cd-h2">Ophthalmic IOL Product Lineup (8 Models)</h2>
+      </div>
+      <span class="cd-section-note">Nationwide Luzon, Visayas &amp; Mindanao Supply</span>
+    </div>
+
+    <section class="cd-iol-grid" aria-label="Complete IOL Product Lineup">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO605G &middot; Spiral Full-Range IOL</p>
-            <h2>RayOne Galaxy</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO605G</span>
+              <span class="cd-class-tag">Spiral Full-Range</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne Galaxy</h3>
+            <span class="cd-iol-highlight">0% Transmitted Light Loss &middot; Non-Diffractive</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/galaxy_carton.png" alt="RayOne Galaxy spiral intraocular lens" width="96" height="68" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/galaxy_carton.png" alt="RayOne Galaxy spiral intraocular lens" width="88" height="62" />
         </div>
-        <span class="iol-badge">0% Light Loss &middot; Non-Diffractive Spiral</span>
-        <p>AI-designed non-diffractive spiral optic providing a smooth, continuous full range of vision from distance to near with minimised dysphotopsia and preserved contrast sensitivity.</p>
-        <div class="iol-specs">
-          Power: +5.0 D to +30.0 D (0.5 D steps) &middot; Optic: 6.0 mm biconvex &middot; Length: 12.5 mm &middot; Delivery: Preloaded sub-2.2 mm incision &middot; A-Constant: 118.6 (optical)
+        <p class="cd-iol-desc">AI-designed non-diffractive spiral optic delivering continuous distance-to-near focus with minimised dysphotopsia and preserved contrast sensitivity.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">Power Range</span><span class="cd-kv-v">+5.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Delivery</span><span class="cd-kv-v">Preloaded sub-2.2 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">Capsular Bag &middot; AVH</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO615X &middot; Spiral Full-Range Toric IOL</p>
-            <h2>RayOne Galaxy Toric</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO615X</span>
+              <span class="cd-class-tag">Spiral Full-Range Toric</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne Galaxy Toric</h3>
+            <span class="cd-iol-highlight">Cyl +0.75 to +4.50 D &middot; AVH Stability</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/galaxy_toric_carton.png" alt="RayOne Galaxy Toric spiral intraocular lens" width="96" height="68" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/galaxy_toric_carton.png" alt="RayOne Galaxy Toric spiral intraocular lens" width="88" height="62" />
         </div>
-        <span class="iol-badge">Cyl +0.75 to +4.50 D &middot; AVH Stability</span>
-        <p>Combines continuous spiral full-range optics with corneal astigmatism correction, Anti-Vaulting Haptic (AVH) rotational stability, and Amon-Apple 360&deg; posterior square edge.</p>
-        <div class="iol-specs">
-          SE Power: +6.0 D to +30.0 D (0.5 D steps) &middot; Cyl: +0.75 D to +4.50 D (0.75 D steps) &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; A-Constant: 118.6 (optical)
+        <p class="cd-iol-desc">Combines continuous non-diffractive spiral full-range optics with anterior toric astigmatism correction and closed-loop AVH rotational stability.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">SE Power</span><span class="cd-kv-v">+6.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Cylinder</span><span class="cd-kv-v">+0.75 to +4.50 D (0.75 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">360&deg; Square Edge</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO200E &middot; Enhanced Monofocal IOL</p>
-            <h2>RayOne EMV</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO200E</span>
+              <span class="cd-class-tag">Enhanced Monofocal</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne EMV</h3>
+            <span class="cd-iol-highlight">Up to 1.5 D Range &middot; Monofocal-Grade Night Comfort</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_emv.png" alt="RayOne EMV enhanced monofocal IOL" width="96" height="68" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_emv.png" alt="RayOne EMV enhanced monofocal IOL" width="88" height="62" />
         </div>
-        <span class="iol-badge">Up to 1.5 D Range &middot; Monofocal-Grade Night Comfort</span>
-        <p>Patented non-diffractive controlled positive spherical aberration optic designed with Prof. Graham Barrett to extend depth of focus and support seamless modest-monovision transitions.</p>
-        <div class="iol-specs">
-          Power: +10.0 D to +30.0 D (0.5 D steps) &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; Nozzle: 1.65 mm preloaded &middot; A-Constant: 118.6 (optical) / 118.0 (US)
+        <p class="cd-iol-desc">Patented non-diffractive controlled positive spherical aberration optic developed with Prof. Graham Barrett to extend depth of focus and smooth binocular monovision.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">Power Range</span><span class="cd-kv-v">+10.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Delivery</span><span class="cd-kv-v">1.65 mm Preloaded</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/rayone-emv">Asia Clinical Guide &rarr;</a>
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <a href="/rayone-emv">Asia Clinical Data &rarr;</a>
+          <a href="/#contact">Request Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO210T &middot; Enhanced Monofocal Toric IOL</p>
-            <h2>RayOne EMV Toric</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO210T</span>
+              <span class="cd-class-tag">Enhanced Monofocal Toric</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne EMV Toric</h3>
+            <span class="cd-iol-highlight">Up to 1.5 D Range &middot; Toric AVH Platform</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_emv_toric.png" alt="RayOne EMV Toric intraocular lens" width="96" height="68" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_emv_toric.png" alt="RayOne EMV Toric intraocular lens" width="88" height="62" />
         </div>
-        <span class="iol-badge">Up to 1.5 D Range &middot; Toric AVH</span>
-        <p>Pairs the non-diffractive positive spherical aberration extended-range optic with anterior toric astigmatism correction, closed-loop AVH stability, and preloaded Lock &amp; Roll delivery.</p>
-        <div class="iol-specs">
-          SE Power: +10.0 D to +30.0 D (0.5 D steps) &middot; Cyl: +0.75, +1.50, +2.25, +3.00, +3.75, +4.50 D &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; A-Constant: 118.6
+        <p class="cd-iol-desc">Pairs the non-diffractive positive spherical aberration extended-range optic with corneal astigmatism correction and preloaded Lock &amp; Roll delivery.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">SE Power</span><span class="cd-kv-v">+10.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Cylinder</span><span class="cd-kv-v">+0.75 to +4.50 D (0.75 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/rayone-emv">Asia Clinical Guide &rarr;</a>
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <a href="/rayone-emv">Asia Clinical Data &rarr;</a>
+          <a href="/#contact">Request Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO603F &middot; Diffractive Trifocal IOL</p>
-            <h2>RayOne Trifocal</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO603F</span>
+              <span class="cd-class-tag">Diffractive Trifocal</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne Trifocal</h3>
+            <span class="cd-iol-highlight">89% Retinal Light Utilization &middot; 16-Step Optic</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_trifocal.png" alt="RayOne Trifocal intraocular lens" width="96" height="68" loading="lazy" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_trifocal.png" alt="RayOne Trifocal intraocular lens" width="88" height="62" loading="lazy" />
         </div>
-        <span class="iol-badge">89% Retinal Light Utilization &middot; 16-Step</span>
-        <p>Patented 16-step diffractive trifocal optic delivering 89% light utilization to the retina for high spectacle independence across distance, intermediate, and near focal zones.</p>
-        <div class="iol-specs">
-          Power: 0.0 D to +30.0 D (0.5 D steps) &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; Delivery: 1.65 mm preloaded nozzle (sub-2.2 mm incision)
+        <p class="cd-iol-desc">Patented 16-step diffractive trifocal architecture engineered for high spectacle independence across distance, intermediate, and near focal zones.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">Power Range</span><span class="cd-kv-v">0.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Delivery</span><span class="cd-kv-v">1.65 mm Preloaded</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">Distance &middot; Int. &middot; Near</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO613T &middot; Diffractive Trifocal Toric IOL</p>
-            <h2>RayOne Trifocal Toric</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO613T</span>
+              <span class="cd-class-tag">Diffractive Trifocal Toric</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne Trifocal Toric</h3>
+            <span class="cd-iol-highlight">&lt; 1.8&deg; Mean Rotation &middot; Full-Range Toric</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_trifocal_toric.png" alt="RayOne Trifocal Toric intraocular lens" width="96" height="68" loading="lazy" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_trifocal_toric.png" alt="RayOne Trifocal Toric intraocular lens" width="88" height="62" loading="lazy" />
         </div>
-        <span class="iol-badge">&lt; 1.8&deg; Mean Rotation &middot; AVH Stability</span>
-        <p>Full-range 16-step diffractive trifocal optics paired with corneal astigmatism correction and closed-loop Anti-Vaulting Haptic (AVH) rotational stability.</p>
-        <div class="iol-specs">
-          SE Power: +6.0 D to +30.0 D (0.5 D steps) &middot; Cyl: +0.75 D to +4.50 D (0.75 D steps) &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; Sub-2.2 mm delivery
+        <p class="cd-iol-desc">Full-range 16-step diffractive trifocal optics integrated with anterior toric astigmatism correction and closed-loop AVH rotational stability.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">SE Power</span><span class="cd-kv-v">+6.0 to +30.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Cylinder</span><span class="cd-kv-v">+0.75 to +4.50 D (0.75 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Delivery</span><span class="cd-kv-v">Sub-2.2 mm Preloaded</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">Toric AVH Platform</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">RAO600C &middot; Aberration-Neutral Monofocal</p>
-            <h2>RayOne Aspheric</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">RAO600C</span>
+              <span class="cd-class-tag">Aberration-Neutral Monofocal</span>
+            </div>
+            <h3 class="cd-iol-name">RayOne Aspheric</h3>
+            <span class="cd-iol-highlight">Zero Glistenings &middot; High Contrast Sensitivity</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_aspheric.png" alt="RayOne Aspheric monofocal intraocular lens" width="96" height="68" loading="lazy" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_aspheric.png" alt="RayOne Aspheric monofocal intraocular lens" width="88" height="62" loading="lazy" />
         </div>
-        <span class="iol-badge">1.65 mm Nozzle &middot; Zero Glistenings</span>
-        <p>Aberration-neutral hydrophilic acrylic monofocal optic engineered for high contrast sensitivity, forgiving decentration tolerance, and predictable micro-incision implantation.</p>
-        <div class="iol-specs">
-          Power: &minus;10.0 to +7.0 D (1.0 D), +8.0 to +30.0 D (0.5 D), +31.0 to +34.0 D (1.0 D) &middot; Optic: 6.0 mm &middot; Length: 12.5 mm &middot; Sub-2.2 mm incision
+        <p class="cd-iol-desc">Aberration-neutral hydrophilic acrylic monofocal optic engineered for crisp distance contrast, forgiving decentration tolerance, and predictable micro-incision unfolding.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">Power Range</span><span class="cd-kv-v">&minus;10.0 to +34.0 D</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.0 mm / 12.5 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Delivery</span><span class="cd-kv-v">1.65 mm Preloaded</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optical A-Const.</span><span class="cd-kv-v">118.6 (US: 118.0)</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">0.5 D (+8 to +30 D)</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
 
-      <article class="iol-card">
-        <div class="iol-head">
+      <article class="cd-iol-card">
+        <div class="cd-iol-top">
           <div>
-            <p class="iol-sku">653L &middot; Pseudophakic Supplementary IOL</p>
-            <h2>Sulcoflex Aspheric</h2>
+            <div class="cd-iol-code-row">
+              <span class="cd-sku-tag">653L</span>
+              <span class="cd-class-tag">Supplementary Sulcus IOL</span>
+            </div>
+            <h3 class="cd-iol-name">Sulcoflex Aspheric</h3>
+            <span class="cd-iol-highlight">6.5 mm Round-Edge Optic &middot; 10&deg; Angulated</span>
           </div>
-          <img class="iol-thumb" src="/assets/img/packshots/authentic_sulcoflex.png" alt="Sulcoflex Aspheric supplementary sulcus IOL" width="96" height="68" loading="lazy" />
+          <img class="cd-iol-thumb" src="/assets/img/packshots/authentic_sulcoflex.png" alt="Sulcoflex Aspheric supplementary sulcus IOL" width="88" height="62" loading="lazy" />
         </div>
-        <span class="iol-badge">6.5 mm Sulcus Optic &middot; 14.0 mm Overall</span>
-        <p>Large 6.5 mm undulating round-edge supplementary sulcus lens with 10&deg; posterior angulated haptics designed to reduce uveal contact and provide reversible residual refractive correction.</p>
-        <div class="iol-specs">
-          Standard: &minus;5.0 to &minus;0.5 D &amp; +0.5 to +5.0 D (0.5 D steps; extended &minus;10.0 to +10.0 D) &middot; Optic: 6.5 mm &middot; Length: 14.0 mm &middot; Sub-2.4 mm incision
+        <p class="cd-iol-desc">Large 6.5 mm undulating round-edge pseudophakic sulcus lens with 10&deg; posterior angulated haptics to reduce uveal contact and enable reversible refractive enhancement.</p>
+        <div class="cd-kv-grid">
+          <div class="cd-kv"><span class="cd-kv-k">Standard Power</span><span class="cd-kv-v">&minus;5.0 to +5.0 D (0.5 D)</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Extended Range</span><span class="cd-kv-v">&minus;10.0 to +10.0 D</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Optic / Length</span><span class="cd-kv-v">6.5 mm / 14.0 mm</span></div>
+          <div class="cd-kv"><span class="cd-kv-k">Incision</span><span class="cd-kv-v">Sub-2.4 mm Sulcus</span></div>
         </div>
-        <div class="iol-links">
-          <a href="/#contact">Inquire / Order &rarr;</a>
+        <div class="cd-iol-foot">
+          <span class="cd-class-tag">Reversible Enhancement</span>
+          <a href="/#contact">Request Datasheet / Quote &rarr;</a>
         </div>
       </article>
     </section>
 
-    <section class="card">
-      <h2>Technical Comparison Matrix of IOL Products</h2>
-      <div class="table-wrap">
-        <table>
+    <section class="cd-section" id="matrix" aria-labelledby="matrix-heading">
+      <div class="cd-section-head">
+        <div>
+          <span class="cd-section-eyebrow">03 &middot; Quick Clinical Comparison</span>
+          <h2 class="cd-h2" id="matrix-heading">Optical Architecture &amp; Power Matrix</h2>
+        </div>
+        <span class="cd-section-note">Biometry Reference</span>
+      </div>
+      <div class="cd-table-wrap">
+        <table class="cd-table">
           <thead>
             <tr>
-              <th>IOL Product</th>
-              <th>Model Code</th>
+              <th>IOL Model</th>
+              <th>SKU</th>
               <th>Optic Architecture</th>
-              <th>Power &amp; Cylinder Range</th>
-              <th>Vision &amp; Night Profile</th>
+              <th>Power &amp; Cylinder Span</th>
+              <th>Visual &amp; Night Profile</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>RayOne Galaxy / Toric</td>
-              <td>RAO605G / RAO615X</td>
-              <td>Non-diffractive Spiral (6.0 mm)</td>
-              <td>+5.0/+6.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
-              <td>Continuous full range; minimised halos (0% light loss)</td>
+              <td data-label="SKU">RAO605G / RAO615X</td>
+              <td data-label="Optic Architecture">Non-diffractive Spiral (6.0 mm)</td>
+              <td data-label="Power &amp; Cylinder Span">+5.0/+6.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
+              <td data-label="Visual &amp; Night Profile">Continuous full range; minimised halos (0% light loss)</td>
             </tr>
             <tr>
               <td><a href="/rayone-emv">RayOne EMV / Toric</a></td>
-              <td>RAO200E / RAO210T</td>
-              <td>Non-diffractive Positive SA (6.0 mm)</td>
-              <td>+10.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
-              <td>Distance + up to 1.5 D intermediate; monofocal-grade night comfort</td>
+              <td data-label="SKU">RAO200E / RAO210T</td>
+              <td data-label="Optic Architecture">Non-diffractive Positive SA (6.0 mm)</td>
+              <td data-label="Power &amp; Cylinder Span">+10.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
+              <td data-label="Visual &amp; Night Profile">Distance + up to 1.5 D intermediate; monofocal-grade night comfort</td>
             </tr>
             <tr>
               <td>RayOne Trifocal / Toric</td>
-              <td>RAO603F / RAO613T</td>
-              <td>16-Step Diffractive Trifocal (6.0 mm)</td>
-              <td>0.0/+6.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
-              <td>Full distance, intermediate &amp; near (89% light utilization)</td>
+              <td data-label="SKU">RAO603F / RAO613T</td>
+              <td data-label="Optic Architecture">16-Step Diffractive Trifocal (6.0 mm)</td>
+              <td data-label="Power &amp; Cylinder Span">0.0/+6.0 to +30.0 D; Cyl +0.75&ndash;+4.50 D</td>
+              <td data-label="Visual &amp; Night Profile">Full distance, intermediate &amp; near (89% light utilization)</td>
             </tr>
             <tr>
               <td>RayOne Aspheric</td>
-              <td>RAO600C</td>
-              <td>Aberration-Neutral Monofocal (6.0 mm)</td>
-              <td>&minus;10.0 to +34.0 D</td>
-              <td>Crisp single-focus distance clarity; lowest dysphotopsia</td>
+              <td data-label="SKU">RAO600C</td>
+              <td data-label="Optic Architecture">Aberration-Neutral Monofocal (6.0 mm)</td>
+              <td data-label="Power &amp; Cylinder Span">&minus;10.0 to +34.0 D</td>
+              <td data-label="Visual &amp; Night Profile">Crisp single-focus distance clarity; lowest dysphotopsia</td>
             </tr>
             <tr>
               <td>Sulcoflex Aspheric</td>
-              <td>653L</td>
-              <td>Supplementary Sulcus (6.5 / 14.0 mm)</td>
-              <td>&minus;5.0 to +5.0 D (ext. &minus;10.0 to +10.0 D)</td>
-              <td>Reversible pseudophakic refractive enhancement</td>
+              <td data-label="SKU">653L</td>
+              <td data-label="Optic Architecture">Supplementary Sulcus (6.5 / 14.0 mm)</td>
+              <td data-label="Power &amp; Cylinder Span">&minus;5.0 to +5.0 D (ext. &minus;10.0 to +10.0 D)</td>
+              <td data-label="Visual &amp; Night Profile">Reversible pseudophakic refractive enhancement</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Complementary Cataract Surgery Solutions: Ophteis OVDs &amp; AEON&trade;</h2>
-      <p>
-        Alongside intraocular lenses, MEDIQ Pharma supplies verified ophthalmic viscosurgical devices and peri-operative ocular surface formulations across the Philippines:
+    <section class="cd-section" id="complementary" aria-labelledby="comp-heading">
+      <div class="cd-section-head">
+        <div>
+          <span class="cd-section-eyebrow">04 &middot; Peri-Operative Support</span>
+          <h2 class="cd-h2" id="comp-heading">Complementary Cataract Surgery Solutions</h2>
+        </div>
+        <span class="cd-section-note">OVDs &amp; Ocular Surface</span>
+      </div>
+      <div class="cd-duo-grid">
+        <div class="cd-duo-box">
+          <h3>Ophteis&reg; Ophthalmic Viscosurgical Devices</h3>
+          <p><strong>Adaptive Pro:</strong> Sodium hyaluronate + 4% Sorbitol free-radical scavenging antioxidant.</p>
+          <p><strong>Cohesive (1.1 mL):</strong> High-molecular-weight chamber stability and rapid aspiration.</p>
+          <p><strong>Dispersive:</strong> Persistent corneal endothelial shield during phacoemulsification.</p>
+        </div>
+        <div class="cd-duo-box">
+          <h3>AEON&trade; Peri-Operative Eye Care Drops</h3>
+          <p><strong>AEON Protect:</strong> 0.3% NaHA + SCO&trade;, phosphate-free &amp; preservative-free on the eye.</p>
+          <p><strong>AEON Protect Plus:</strong> 0.3% cross-linked NaHA for peri-operative and moderate-to-severe dry eye.</p>
+          <p><strong>AEON Repair:</strong> 0.15% NaHA + antioxidant Vitamins A &amp; E for post-surgical recovery.</p>
+        </div>
+      </div>
+      <p class="cd-notice">
+        <strong>Surgeon Clinical Notice:</strong> Estimated optical and ultrasound A-constants are starting references for qualified ophthalmic professionals. Individual surgeon personalization via optical biometry is recommended for optimal refractive predictability.
       </p>
-      <ul>
-        <li><strong>Ophteis OVDs:</strong> <em>Ophteis Adaptive Pro</em> (sodium hyaluronate + 4% Sorbitol free-radical scavenging antioxidant), <em>Ophteis Cohesive</em> (1.1 mL high-molecular-weight chamber stability and rapid aspiration), and <em>Ophteis Dispersive</em> (persistent corneal endothelial protection shield during phacoemulsification).</li>
-        <li><strong>AEON&trade; Eye Care Drops:</strong> <em>AEON Protect</em> (0.3% NaHA + SCO&trade;, phosphate-free &amp; preservative-free on the eye), <em>AEON Protect Plus</em> (0.3% cross-linked NaHA for peri-operative and moderate-to-severe dry eye), and <em>AEON Repair</em> (0.15% NaHA + antioxidant Vitamins A &amp; E for post-surgical ocular surface recovery).</li>
-      </ul>
     </section>
 
     <section class="mq-faq-section" id="faq" aria-labelledby="iol-faq-heading">
@@ -951,20 +726,21 @@
       </div>
     </section>
 
-    <div class="cta-box">
+    <div class="cd-cta">
       <div>
-        <h2 style="margin-bottom:4px;">Ordering IOL Products for Your Hospital or Eye Center?</h2>
-        <p style="margin:0;">Direct nationwide supply, lot traceability, biometry constant support, and clinical wet-labs across Luzon, Visayas, and Mindanao.</p>
+        <p class="cd-cta-eyebrow">Institutional &amp; Surgical Desk</p>
+        <h2>Ordering IOL Products for Your Hospital or Eye Center?</h2>
+        <p>Direct nationwide supply, lot traceability, biometry constant support, and clinical wet-labs across Luzon, Visayas, and Mindanao.</p>
       </div>
-      <a href="/#contact" class="btn-primary">Contact MEDIQ Commercial Desk &rarr;</a>
+      <a href="/#contact" class="cd-btn-primary">Contact MEDIQ Commercial Desk &rarr;</a>
     </div>
   </main>
 
-  <footer>
-    <div class="ft-links">
+  <footer class="cd-footer">
+    <div class="cd-ft-links">
       <a href="/">Home</a>
-      <a href="/iol-products">IOL Products</a>
-      <a href="/intraocular-lens-guide">What Is an IOL?</a>
+      <a href="/iol-products">IOL Specifications</a>
+      <a href="/intraocular-lens-guide">Clinical Guide</a>
       <a href="/rayone-emv">RayOne EMV (Asia)</a>
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms of Use</a>

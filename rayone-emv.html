@@ -6,7 +6,7 @@
   <title>RayOne EMV &amp; EMV Toric IOL (Philippines &amp; Asia) | MEDIQ Pharma Inc.</title>
   <meta name="description" content="Official MEDIQ Pharma clinical guide to RayOne EMV (RAO200E) and RayOne EMV Toric (RAO210T) enhanced monofocal IOLs in the Philippines — full technical specs, biometry constants, Asia peer-reviewed outcomes, and institutional ordering." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-  <meta name="theme-color" content="#070a13" />
+  <meta name="theme-color" content="#060912" />
   <meta name="geo.region" content="PH-00" />
   <meta name="geo.placename" content="Metro Manila, Philippines" />
   <link rel="canonical" href="https://mediqvision.com/rayone-emv" />
@@ -143,369 +143,76 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070a13;
-      --surface: #0d172b;
-      --border: rgba(255, 255, 255, 0.10);
-      --text: #f5f7fa;
-      --text-2: #a1abbc;
-      --muted: #77859a;
-      --silver: #d5dde8;
-      --accent: #72c5f8;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(ellipse 80% 45% at 50% 0%, #142747 0%, #0b1120 45%, #070a13 100%);
-      color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      line-height: 1.68;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .hdr {
-      border-bottom: 1px solid var(--border);
-      background: #070a13;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .hdr-in {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 14px; }
-    .brand img { height: 22px; width: auto; display: block; }
-    .brand-sep { width: 1px; height: 18px; background: var(--border); }
-    .brand-tag {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-2);
-    }
-    .hdr-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-ghost:hover { text-decoration: none; border-color: rgba(255, 255, 255, 0.44); transform: translateY(-1px); }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #ffffff 0%, #d5dde8 100%);
-      color: #070a13;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.94; }
-    .hdr-mobile-nav { display: none; }
-
-    main { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
-    .eyebrow {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.20em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-    h1 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: clamp(32px, 4.8vw, 48px);
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      margin: 0 0 14px;
-    }
-    .lead { font-size: 15.5px; color: var(--silver); margin: 0 0 22px; max-width: 60ch; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-      padding: 32px;
-      border-radius: 20px;
-      background: linear-gradient(150deg, rgba(13, 23, 43, 0.85) 0%, rgba(7, 10, 19, 0.92) 100%);
-      border: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .pill {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--silver);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 11px;
-      border-radius: 9999px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      border-radius: 16px;
-      background: radial-gradient(circle at 50% 45%, rgba(216, 27, 118, 0.14) 0%, rgba(11, 17, 32, 0.65) 70%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .hero-visual img { max-width: 100%; max-height: 220px; width: auto; height: auto; object-fit: contain; }
-    .hero-visual figcaption {
-      margin-top: 12px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-    .card {
-      background: rgba(13, 23, 43, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 30px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0 0 12px;
-      letter-spacing: -0.01em;
-    }
-    h3 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 18px 0 6px;
-    }
-    p, li { font-size: 14.5px; color: var(--text-2); margin: 0 0 12px; }
-    p:last-child, ul:last-child { margin-bottom: 0; }
-    ul { padding-left: 20px; margin: 8px 0 12px; }
-    li { margin-bottom: 6px; }
-    strong { color: var(--text); font-weight: 500; }
-
-    .spec-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
-    th, td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      vertical-align: top;
-    }
-    th {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(7, 10, 19, 0.45);
-    }
-    td { color: var(--text-2); }
-    td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
-
-    .study-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 14px;
-    }
-    .study {
-      background: rgba(7, 10, 19, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 20px 22px;
-    }
-    .study-tag {
-      display: inline-block;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .study h3 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; }
-    .study-cite { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
-
-    .disclaimer {
-      font-size: 12.5px;
-      color: var(--muted);
-      border-left: 2px solid rgba(114, 197, 248, 0.45);
-      padding-left: 14px;
-      margin-top: 18px;
-    }
-    .cta-box {
-      margin-top: 32px;
-      padding: 28px 30px;
-      border-radius: 16px;
-      border: 1px solid rgba(114, 197, 248, 0.24);
-      background: linear-gradient(135deg, rgba(20, 39, 71, 0.55) 0%, rgba(13, 23, 43, 0.85) 100%);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px;
-      text-align: center;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .ft-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 10px; }
-    @media (max-width: 780px) {
-      .hero-grid, .study-grid { grid-template-columns: 1fr; }
-      .brand-sep, .brand-tag { display: none; }
-      .hero-grid, .card, .cta-box { padding: 22px 20px; }
-      td:first-child { white-space: normal; }
-    }
-    @media (max-width: 640px) {
-      .hdr-in { padding: 11px 16px; gap: 10px; }
-      .brand img { height: 19px; }
-      .hdr-actions { gap: 6px; }
-      .hdr-actions .btn-ghost:not(.btn-back) { display: none; }
-      .hdr-actions .btn-back { padding: 6px 12px; font-size: 11.5px; }
-      .hdr-mobile-nav {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 7px 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
-        background: rgba(7, 10, 19, 0.96);
-        font-size: 11.5px;
-        font-weight: 500;
-      }
-      .hdr-mobile-nav a {
-        color: #8c9bb3;
-        padding: 3px 9px;
-        border-radius: 9999px;
-        white-space: nowrap;
-        transition: color 0.18s ease, background 0.18s ease;
-      }
-      .hdr-mobile-nav a.is-current {
-        color: #f5f7fa;
-        background: rgba(114, 197, 248, 0.14);
-        border: 1px solid rgba(114, 197, 248, 0.28);
-      }
-      .hdr-mobile-nav a:hover { text-decoration: none; color: #ffffff; }
-      .hdr-mobile-nav .sep { color: rgba(255, 255, 255, 0.22); font-size: 10px; }
-      main { padding: 26px 16px 56px; }
-      .eyebrow { font-size: 10px; letter-spacing: 0.14em; margin-bottom: 10px; }
-      h1 { font-size: clamp(25px, 7vw, 34px); line-height: 1.14; margin-bottom: 12px; }
-      .lead { font-size: 14px; line-height: 1.62; margin-bottom: 16px; }
-      .hero-grid { padding: 20px 16px; gap: 18px; border-radius: 16px; margin-bottom: 18px; }
-      .hero-visual { padding: 16px; }
-      .hero-visual img { max-height: 175px; }
-      .pill-row { gap: 6px; margin-bottom: 16px; }
-      .pill { font-size: 10.5px; padding: 3px 9px; }
-      .hero-actions { gap: 8px; }
-      .hero-actions .btn-primary,
-      .hero-actions .btn-ghost { width: 100%; justify-content: center; padding: 10px 16px; font-size: 12.5px; }
-      .card { padding: 20px 16px; border-radius: 14px; margin-bottom: 16px; }
-      h2 { font-size: 18px; }
-      .study { padding: 16px; }
-      .spec-table-wrap { -webkit-overflow-scrolling: touch; }
-      th, td { padding: 9px 10px; font-size: 12.5px; }
-      .cta-box { padding: 20px 16px; gap: 14px; margin-top: 22px; }
-      .cta-box .btn-primary { width: 100%; justify-content: center; padding: 11px 16px; font-size: 12.5px; white-space: normal; text-align: center; }
-      footer { padding: 20px 16px; font-size: 11px; }
-      .ft-links { gap: 10px 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/clinical-dossier.css?v=1.0" />
   <link rel="stylesheet" href="/assets/css/faq-tabs.css?v=1.0" />
 </head>
 <body>
-  <header class="hdr">
-    <div class="hdr-in">
-      <a href="/" class="brand" aria-label="MEDIQ Pharma Home">
+  <header class="cd-hdr">
+    <div class="cd-hdr-in">
+      <a href="/" class="cd-brand" aria-label="MEDIQ Pharma Home">
         <img src="/assets/img/mediq-wordmark.svg?v=1.0" alt="MEDIQ Pharma" />
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-tag">RayOne EMV &middot; Asia &amp; PH</span>
+        <span class="cd-brand-sep" aria-hidden="true"></span>
+        <span class="cd-brand-tag">Clinical Dossier</span>
       </a>
-      <div class="hdr-actions">
-        <a href="/iol-products" class="btn-ghost">All IOLs</a>
-        <a href="/#contact" class="btn-ghost">Inquire</a>
-        <a href="/" class="btn-ghost btn-back">&larr; Main Site</a>
-      </div>
+      <nav class="cd-nav-desktop" aria-label="Clinical Reference Navigation">
+        <a href="/iol-products" class="cd-nav-link">IOL Specifications</a>
+        <a href="/intraocular-lens-guide" class="cd-nav-link">Clinical Guide</a>
+        <a href="/rayone-emv" class="cd-nav-link is-active" aria-current="page">RayOne EMV</a>
+      </nav>
+      <a href="/" class="cd-back-link">&larr; Main Site</a>
     </div>
-    <nav class="hdr-mobile-nav" aria-label="IOL Reference Pages">
+    <nav class="cd-nav-mobile" aria-label="Clinical Reference Sections">
       <a href="/iol-products">IOL Specs</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
       <a href="/intraocular-lens-guide">IOL Guide</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
-      <a href="/rayone-emv" class="is-current" aria-current="page">RayOne EMV</a>
+      <a href="/rayone-emv" class="is-active" aria-current="page">RayOne EMV</a>
     </nav>
   </header>
 
-  <main>
+  <main class="cd-main cd-main--reading">
     <article>
-      <section class="hero-grid">
+      <section class="cd-split-hero" aria-labelledby="emv-title">
         <div>
-          <p class="eyebrow">MEDIQ Ophthalmic Portfolio &middot; Philippines &amp; Asia Clinical Reference</p>
-          <h1>RayOne EMV &amp; RayOne EMV Toric</h1>
-          <p class="lead">
-            A non-diffractive <strong>enhanced monofocal intraocular lens (IOL)</strong> developed with Prof. Graham Barrett to extend functional range of vision while preserving monofocal-grade contrast sensitivity and night-time visual comfort.
+          <p class="cd-hero-meta">
+            <span class="cd-hero-dot" aria-hidden="true"></span>
+            Asia &amp; Philippines Clinical Monograph
           </p>
-          <div class="pill-row">
-            <span class="pill">RAO200E &middot; Monofocal EMV</span>
-            <span class="pill">RAO210T &middot; EMV Toric</span>
-            <span class="pill">Up to 1.5 D Range</span>
-            <span class="pill">1.65 mm Preloaded</span>
+          <h1 class="cd-h1" id="emv-title">RayOne EMV &amp; EMV Toric</h1>
+          <p class="cd-lead">
+            Non-diffractive <strong>enhanced monofocal IOL</strong> developed with Prof. Graham Barrett to extend functional depth of focus up to 1.5 D while maintaining monofocal-grade contrast sensitivity and night-time visual comfort.
+          </p>
+          <div class="cd-spec-pills">
+            <span class="cd-spec-pill">RAO200E &middot; Spherical</span>
+            <span class="cd-spec-pill">RAO210T &middot; Toric</span>
+            <span class="cd-spec-pill">A-Const. 118.6</span>
+            <span class="cd-spec-pill">1.65 mm Preloaded</span>
           </div>
-          <div class="hero-actions">
-            <a href="/#contact" class="btn-primary">Request RayOne EMV Quote &rarr;</a>
-            <a href="/" class="btn-ghost">Open Interactive Vision Simulator</a>
+          <div class="cd-actions">
+            <a href="/#contact" class="cd-btn-primary">Request EMV Quote &rarr;</a>
+            <a href="/" class="cd-btn-secondary">Vision Simulator</a>
           </div>
         </div>
-        <figure class="hero-visual">
-          <img src="/assets/img/packshots/authentic_emv.png" alt="RayOne EMV preloaded intraocular lens carton and injector" width="320" height="220" />
-          <figcaption>RayOne EMV (RAO200E) &middot; Preloaded Lock &amp; Roll Injector</figcaption>
+        <figure class="cd-packshot-stage">
+          <img src="/assets/img/packshots/authentic_emv.png" alt="RayOne EMV preloaded intraocular lens carton and injector" width="320" height="200" />
+          <figcaption>RAO200E &middot; Preloaded Lock &amp; Roll Injector</figcaption>
         </figure>
       </section>
 
-      <section class="card">
-        <h2>Optical Architecture &amp; Technical Specifications</h2>
+      <section class="cd-section" id="specs" aria-labelledby="specs-heading">
+        <div class="cd-section-head">
+          <div>
+            <span class="cd-section-eyebrow">01 &middot; Biometry &amp; Optical Engineering</span>
+            <h2 class="cd-h2" id="specs-heading">Optical Architecture &amp; Technical Specifications</h2>
+          </div>
+          <span class="cd-section-note">RAO200E / RAO210T</span>
+        </div>
         <p>
-          Unlike diffractive multifocal lenses that split incoming light across concentric rings, <strong>RayOne EMV</strong> applies a patented, controlled <strong>positive spherical aberration</strong> profile across a single continuous glistening-free hydrophilic acrylic optic (26% equilibrium water content, refractive index 1.46, Abbe number 56). This elongates the focal zone smoothly from distance into intermediate range and creates a forgiving binocular transition when paired with modest monovision.
+          Rather than splitting light across concentric diffractive rings, <strong>RayOne EMV</strong> applies a controlled <strong>positive spherical aberration</strong> profile across a single continuous glistening-free hydrophilic acrylic optic (26% water content, RI 1.46, Abbe 56). This smoothly extends focal depth into intermediate range and creates a forgiving binocular transition when paired with modest monovision.
         </p>
-        <div class="spec-table-wrap">
-          <table>
+        <div class="cd-table-wrap">
+          <table class="cd-table">
             <thead>
               <tr>
-                <th>Specification</th>
+                <th>Parameter</th>
                 <th>RayOne EMV (RAO200E)</th>
                 <th>RayOne EMV Toric (RAO210T)</th>
               </tr>
@@ -513,87 +220,115 @@
             <tbody>
               <tr>
                 <td>Optical Design</td>
-                <td>Non-diffractive controlled positive spherical aberration</td>
-                <td>Non-diffractive EMV optic + anterior toric cylinder</td>
+                <td data-label="RayOne EMV (RAO200E)">Non-diffractive controlled positive spherical aberration</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">Non-diffractive EMV optic + anterior toric cylinder</td>
               </tr>
               <tr>
                 <td>Diopter Power Range</td>
-                <td>+10.0 D to +30.0 D (0.5 D increments)</td>
-                <td>SE +10.0 D to +30.0 D (0.5 D increments)</td>
+                <td data-label="RayOne EMV (RAO200E)">+10.0 D to +30.0 D (0.5 D increments)</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">SE +10.0 D to +30.0 D (0.5 D increments)</td>
               </tr>
               <tr>
                 <td>Cylinder Power Range</td>
-                <td>N/A (Spherical EMV)</td>
-                <td>+0.75 D, +1.50 D, +2.25 D, +3.00 D, +3.75 D, +4.50 D</td>
+                <td data-label="RayOne EMV (RAO200E)">N/A (Spherical EMV)</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">+0.75, +1.50, +2.25, +3.00, +3.75, +4.50 D</td>
               </tr>
               <tr>
-                <td>Optic &amp; Overall Size</td>
-                <td>6.0 mm optic / 12.5 mm overall diameter</td>
-                <td>6.0 mm optic / 12.5 mm overall diameter</td>
+                <td>Optic / Overall Dia.</td>
+                <td data-label="RayOne EMV (RAO200E)">6.0 mm optic / 12.5 mm overall diameter</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">6.0 mm optic / 12.5 mm overall diameter</td>
               </tr>
               <tr>
-                <td>Material &amp; Clarity</td>
-                <td>Hydrophilic acrylic (26% water), Refractive Index 1.46, Abbe 56</td>
-                <td>Hydrophilic acrylic (26% water), Refractive Index 1.46, Abbe 56</td>
+                <td>Biomaterial &amp; Clarity</td>
+                <td data-label="RayOne EMV (RAO200E)">Hydrophilic acrylic (26% water), RI 1.46, Abbe 56</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">Hydrophilic acrylic (26% water), RI 1.46, Abbe 56</td>
               </tr>
               <tr>
                 <td>Edge &amp; Haptic Platform</td>
-                <td>Amon-Apple 360&deg; posterior square edge; 0&deg; closed-loop AVH</td>
-                <td>Amon-Apple 360&deg; posterior square edge; rotationally stable AVH</td>
+                <td data-label="RayOne EMV (RAO200E)">Amon-Apple 360&deg; posterior square edge; 0&deg; closed-loop AVH</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">Amon-Apple 360&deg; posterior square edge; rotationally stable AVH</td>
               </tr>
               <tr>
-                <td>Estimated Biometry Constants</td>
-                <td>Optical A-Constant: 118.6 &middot; Contact US: 118.0 (pACD 5.32 / SF 1.56)</td>
-                <td>Optical A-Constant: 118.6 &middot; Contact US: 118.0 (pACD 5.32 / SF 1.56)</td>
+                <td>Biometry Constants</td>
+                <td data-label="RayOne EMV (RAO200E)">Optical A-Const: 118.6 &middot; US: 118.0 (pACD 5.32 / SF 1.56)</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">Optical A-Const: 118.6 &middot; US: 118.0 (pACD 5.32 / SF 1.56)</td>
               </tr>
               <tr>
                 <td>Delivery System</td>
-                <td>Fully preloaded Lock &amp; Roll 1.65 mm nozzle (sub-2.2 mm incision)</td>
-                <td>Fully preloaded Lock &amp; Roll 1.65 mm nozzle (sub-2.2 mm incision)</td>
+                <td data-label="RayOne EMV (RAO200E)">Preloaded Lock &amp; Roll 1.65 mm nozzle (sub-2.2 mm incision)</td>
+                <td data-label="RayOne EMV Toric (RAO210T)">Preloaded Lock &amp; Roll 1.65 mm nozzle (sub-2.2 mm incision)</td>
               </tr>
               <tr>
-                <td>Philippine Distributor</td>
-                <td colspan="2"><strong>MEDIQ Pharma and Medical Supplies Distribution Inc.</strong> (Nationwide Luzon, Visayas &amp; Mindanao supply)</td>
+                <td>Philippine Supply</td>
+                <td colspan="2" data-label="Nationwide Distributor"><strong>MEDIQ Pharma and Medical Supplies Distribution Inc.</strong> (Nationwide Luzon, Visayas &amp; Mindanao)</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="card">
-        <h2>Peer-Reviewed Clinical Evidence in Asia</h2>
+      <section class="cd-section" id="evidence" aria-labelledby="evidence-heading">
+        <div class="cd-section-head">
+          <div>
+            <span class="cd-section-eyebrow">02 &middot; Peer-Reviewed Asia Cohorts</span>
+            <h2 class="cd-h2" id="evidence-heading">Published Clinical Evidence in Asia</h2>
+          </div>
+          <span class="cd-section-note">Singapore &amp; India Data</span>
+        </div>
         <p>
-          Clinical references below are scoped exclusively to <strong>Asia and Asia-Pacific ophthalmic cohorts</strong> evaluating real-world visual acuity, defocus curves, contrast sensitivity, and modest monovision targeting suited to Asian habitual reading distances.
+          Evidence summarized below is scoped exclusively to <strong>Asia and Asia-Pacific ophthalmic cohorts</strong> assessing defocus performance, uncorrected visual acuity, contrast sensitivity, and modest monovision targeting tailored to Asian reading habits.
         </p>
-        <div class="study-grid">
-          <div class="study">
-            <span class="study-tag">Singapore &middot; Prospective Study (2025)</span>
-            <h3>Visual Performance and Subjective Outcomes with Enhanced Monofocal IOL Implantation Targeted for Emmetropia or Modest Monovision</h3>
+        <div class="cd-study-grid">
+          <div class="cd-study">
+            <span class="cd-study-tag">Singapore &middot; 2025 &middot; Prospective</span>
+            <h3>Visual Performance &amp; Subjective Outcomes: Emmetropia vs. Modest Monovision</h3>
+            <div class="cd-study-kpis">
+              <div class="cd-study-kpi">
+                <span class="cd-study-kpi-val">&minus;1.50 D Offset</span>
+                <span class="cd-study-kpi-lbl">Modest Monovision Arm</span>
+              </div>
+              <div class="cd-study-kpi">
+                <span class="cd-study-kpi-val">Catquest-9SF</span>
+                <span class="cd-study-kpi-lbl">High Satisfaction</span>
+              </div>
+            </div>
             <p>
-              Prospective single-centre clinical evaluation conducted at <strong>Tan Tock Seng Hospital (Singapore)</strong> comparing bilateral RayOne EMV (RAO200E) targeted for emmetropia versus modest monovision (~&minus;1.50 D offset in the near eye). Demonstrated stable photopic and mesopic defocus performance, broader functional binocular range with modest monovision, and high patient-reported satisfaction on Catquest-9SF.
+              Prospective single-centre evaluation at <strong>Tan Tock Seng Hospital (Singapore)</strong> comparing bilateral RayOne EMV (RAO200E) targeted for emmetropia versus modest monovision (~&minus;1.50 D offset), demonstrating stable photopic/mesopic defocus curves and broader functional binocular range.
             </p>
-            <p class="study-cite">
-              Source: Yeo TK et al., <em>Clinical Ophthalmology</em> (2025) &middot;
+            <p class="cd-study-cite">
+              Yeo TK et al., <em>Clinical Ophthalmology</em> (2025)<br />
               <a href="https://pubmed.ncbi.nlm.nih.gov/40861326/" target="_blank" rel="noopener noreferrer">PubMed PMID: 40861326</a> &middot;
               <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12375324/" target="_blank" rel="noopener noreferrer">PMCID: PMC12375324</a>
             </p>
           </div>
-          <div class="study">
-            <span class="study-tag">India &middot; Clinical Series (2024)</span>
-            <h3>Clinical Results After Binocular Implantation of a Unique Nondiffractive Enhanced Monofocal IOL Designed for Enhanced Monovision</h3>
+
+          <div class="cd-study">
+            <span class="cd-study-tag">India &middot; 2024 &middot; 50 Eyes</span>
+            <h3>Binocular Implantation of a Nondiffractive Enhanced Monofocal IOL</h3>
+            <div class="cd-study-kpis">
+              <div class="cd-study-kpi">
+                <span class="cd-study-kpi-val">0.00 &plusmn; 0.09</span>
+                <span class="cd-study-kpi-lbl">Mean UDVA (logMAR)</span>
+              </div>
+              <div class="cd-study-kpi">
+                <span class="cd-study-kpi-val">96% (48/50)</span>
+                <span class="cd-study-kpi-lbl">UIVA &ge; 6/15 (0.4)</span>
+              </div>
+            </div>
             <p>
-              Clinical series in <strong>25 patients (50 eyes)</strong> undergoing bilateral cataract surgery with RayOne EMV reported statistically significant binocular uncorrected distance acuity (mean <strong>0.00 &plusmn; 0.09 logMAR</strong>, <em>P</em> &lt; 0.001), <strong>96% of eyes (48/50)</strong> achieving uncorrected intermediate vision of 6/15 (0.4 logMAR) or better, functional near improvement, and preserved contrast sensitivity (mean <strong>1.74 &plusmn; 0.21</strong> at 3 months).
+              Clinical series across <strong>25 patients (50 eyes)</strong> undergoing bilateral cataract surgery reported statistically significant binocular UDVA (<em>P</em> &lt; 0.001), strong intermediate acuity, functional near gain, and preserved 3-month contrast sensitivity (mean <strong>1.74 &plusmn; 0.21</strong>).
             </p>
-            <p class="study-cite">
-              Source: <em>Indian Journal of Ophthalmology</em> (2024) &middot; Asia Clinical Cohort
+            <p class="cd-study-cite">
+              <em>Indian Journal of Ophthalmology</em> (2024)<br />
+              Asia Clinical Cohort &middot; Bilateral Implantation
             </p>
           </div>
         </div>
-        <p style="margin-top:16px;">
-          Regional experience with RayOne EMV and RayOne EMV Toric has also been presented across <strong>Asia-Pacific Academy of Ophthalmology (APAO)</strong>, <strong>Asia-Pacific Association of Cataract &amp; Refractive Surgeons (APACRS)</strong>, and <strong>APVRS (Manila)</strong> symposia featuring surgeons from the <strong>Philippines, Singapore, India, Indonesia, and Taiwan</strong>.
+        <p style="margin-top:14px;">
+          Regional surgical experience with RayOne EMV and EMV Toric has also been presented at <strong>APAO</strong>, <strong>APACRS</strong>, and <strong>APVRS (Manila)</strong> symposia featuring surgeons from the <strong>Philippines, Singapore, India, Indonesia, and Taiwan</strong>.
         </p>
-        <p class="disclaimer">
-          <strong>Clinical Notice:</strong> Published study findings and estimated biometry constants reflect reference clinical data for educational use by qualified ophthalmic professionals. Surgeons should personalize A-constants and verify individual patient suitability via ocular biometry.
+        <p class="cd-notice">
+          <strong>Clinical Notice:</strong> Published cohort outcomes and estimated biometry constants are provided strictly for qualified ophthalmic professionals. Surgeons should personalize A-constants and verify individual patient candidacy via ocular biometry.
         </p>
       </section>
 
@@ -712,25 +447,26 @@
         </div>
       </section>
 
-      <div class="cta-box">
+      <div class="cd-cta">
         <div>
-          <h2 style="margin-bottom:4px;">Sourcing RayOne EMV in the Philippines?</h2>
-          <p style="margin:0;">Request product monographs, biometry support, institutional pricing, or clinical wet-lab coordination from MEDIQ.</p>
+          <p class="cd-cta-eyebrow">Clinical &amp; Wet-Lab Desk</p>
+          <h2>Sourcing RayOne EMV in the Philippines?</h2>
+          <p>Request product monographs, biometry support, institutional pricing, or surgical wet-lab coordination from MEDIQ.</p>
         </div>
-        <a href="/#contact" class="btn-primary">Contact MEDIQ Clinical Desk &rarr;</a>
+        <a href="/#contact" class="cd-btn-primary">Contact MEDIQ Clinical Desk &rarr;</a>
       </div>
     </article>
   </main>
 
-  <footer>
-    <div class="ft-links">
+  <footer class="cd-footer">
+    <div class="cd-ft-links">
       <a href="/">Home</a>
-      <a href="/iol-products">IOL Products</a>
-      <a href="/intraocular-lens-guide">What Is an IOL?</a>
+      <a href="/iol-products">IOL Specifications</a>
+      <a href="/intraocular-lens-guide">Clinical Guide</a>
       <a href="/rayone-emv">RayOne EMV (Asia &amp; PH)</a>
       <a href="/privacy.html">Privacy Policy</a>
       <a href="/terms.html">Terms of Use</a>
-      <a href="/llms.txt">AI Reference (llms.txt)</a>
+      <a href="/llms.txt">AI Reference</a>
     </div>
     <div>&copy; 2026 MEDIQ Pharma and Medical Supplies Distribution Inc. &middot; Ophthalmic IOL Distribution &middot; Philippines.</div>
   </footer>

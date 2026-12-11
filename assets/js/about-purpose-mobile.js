@@ -188,11 +188,6 @@
       };
     }
 
-    var inView = false;
-    var rafId = 0;
-    var lastTs = 0;
-    var elapsed = 0;
-    var revealProgress = reduced ? 1 : 0;
     var didReveal = false;
 
     function markRevealedOnce() {
@@ -203,131 +198,42 @@
       }
     }
 
-    function isActive() {
-      return (
-        window.innerWidth <= MOBILE_MAX_W &&
-        inView &&
-        !document.hidden &&
-        !slide0.classList.contains('opacity-0')
-      );
-    }
-
-    function drawFrame(dt) {
+    function drawStaticMap() {
+      if (window.innerWidth > MOBILE_MAX_W) return;
       if (!ensureDots()) return;
-      if (canvas.width === 0 || canvas.height === 0) resize();
+      resize();
       if (canvas.width === 0 || canvas.height === 0) return;
-
-      if (!reduced) {
-        elapsed += dt;
-        revealProgress = Math.min(1, revealProgress + dt * 1.15);
-      } else {
-        revealProgress = 1;
-      }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
-      // Soft diagonal scanning light wave moving gently every 8s
-      var scanPos = reduced ? 0.45 : ((elapsed / 8.0) % 1.48) - 0.24;
-      var baseDotR = Math.max(0.85, Math.min(1.15, cssW * 0.0056));
+      var baseDotR = Math.max(0.88, Math.min(1.15, cssW * 0.0056));
 
-      // Render ultra-crisp, fine evenly-spaced luminous steel-blue dotted Philippine archipelago
+      // Render crisp, steady steel-blue dotted Philippine archipelago (zero shimmer/flicker loop)
       for (var i = 0; i < dots.length; i++) {
         var d = dots[i];
-        var dotReveal = Math.max(0, Math.min(1, (revealProgress - d.revealRank * 0.42) / 0.32));
-        if (dotReveal <= 0.01) continue;
-
         var pt = projectUV(d.u, d.v);
-        var shimmer = reduced ? 0.5 : (0.5 + 0.5 * Math.sin(elapsed * d.speed + d.phase));
-        var distScan = Math.abs((d.v * 0.78 + d.u * 0.22) - scanPos);
-        var scanBoost = Math.max(0, 1 - distScan / 0.16);
-        scanBoost = scanBoost * scanBoost * 0.34;
+        var alpha = Math.min(0.86, Math.max(0.46, d.baseAlpha * 0.92));
 
-        var alpha = (d.baseAlpha * (0.72 + shimmer * 0.28) + scanBoost) * dotReveal;
-        if (alpha > 0.92) alpha = 0.92;
-
-        // Delicate luminous periwinkle/steel-blue dots matching reference
-        var rCol = Math.round(108 + scanBoost * 115);
-        var gCol = Math.round(156 + scanBoost * 92);
-        var bCol = Math.round(224 + scanBoost * 31);
-
-        ctx.fillStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ',' + alpha.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(126,174,235,' + alpha.toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, baseDotR * d.radiusMul * (1 + scanBoost * 0.22), 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, baseDotR * d.radiusMul, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    function loop(ts) {
-      rafId = 0;
-      if (!isActive()) return;
-      var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
-      lastTs = ts;
-      drawFrame(dt);
-      if (!reduced) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-
     function sync() {
-      if (isActive()) {
+      if (window.innerWidth <= MOBILE_MAX_W) {
         markRevealedOnce();
-        resize();
-        if (reduced) {
-          drawFrame(0);
-        } else if (!rafId) {
-          lastTs = 0;
-          rafId = requestAnimationFrame(loop);
-        }
-      } else if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
+        drawStaticMap();
       }
     }
 
-    if (typeof IntersectionObserver !== 'undefined') {
-      var io = new IntersectionObserver(
-        function (entries) {
-          inView = entries.some(function (en) { return en.isIntersecting; });
-          sync();
-        },
-        { rootMargin: '120px 0px', threshold: 0.04 }
-      );
-      io.observe(section);
-    } else {
-      inView = true;
-    }
-
-    var lastSlideHidden = slide0.classList.contains('opacity-0');
-    if (typeof MutationObserver !== 'undefined') {
-      new MutationObserver(function () {
-        var nowHidden = slide0.classList.contains('opacity-0');
-        if (nowHidden !== lastSlideHidden) {
-          lastSlideHidden = nowHidden;
-          sync();
-        }
-      }).observe(slide0, {
-        attributes: true,
-        attributeFilter: ['class']
-      });
-    }
-
-    window.addEventListener('resize', function () {
-      resize();
-      sync();
-    }, { passive: true });
-    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('resize', sync, { passive: true });
 
     // Wait briefly if about-route-globe.js hasn't populated window.MEDIQ_PH_ISLANDS yet
     function readyCheck(tries) {
       if (ensureDots() || tries > 40) {
-        var r0 = section.getBoundingClientRect();
-        inView = r0.bottom > -120 && r0.top < (window.innerHeight || 900) + 120;
-        if (inView && window.innerWidth <= MOBILE_MAX_W) {
-          markRevealedOnce();
-          resize();
-          drawFrame(0);
-        }
         sync();
         return;
       }

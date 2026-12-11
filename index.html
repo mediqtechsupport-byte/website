@@ -23503,51 +23503,81 @@
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
+    /* Mobile zero-glitch stability mode: disable flickering scroll replays, drifting background layers, veil flashes, and perpetual micro-animations on phones/tablets */
     @media (max-width: 1023px) {
-      .mq-land-host.mq-land-in .ih-hero-copy > *,
-      html body .mq-zen-landing.mq-land-in .mq-zen-wrap > * {
-        animation: mqLandRiseMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
+      #mq-page-veil {
+        display: none !important;
       }
 
-      .mq-land-host.mq-land-in .mq-title-w {
-        animation: mqWordInMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--wi, 0) * 45ms) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
+      .mq-web-page-enter-next,
+      .mq-web-page-enter-prev,
+      .mediq-subpage-3d-next,
+      .mediq-subpage-3d-prev {
+        animation: none !important;
       }
 
-      html body .mq-zen-landing.mq-land-host.mq-land-in h2.mq-zen-title .mq-zen-accent.mq-title-accent,
-      .mq-land-host.mq-land-in h2 span[class*="text-[#72c5f8]"].mq-title-accent {
-        animation:
-          mqAccentShimmer 5.2s linear infinite,
-          mqWordInMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--wi, 5) * 45ms) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
-      }
-    }
-
-    @supports (-webkit-touch-callout: none) {
-      .mq-land-host.mq-land-in .ih-hero-copy > *,
-      html body .mq-zen-landing.mq-land-in .mq-zen-wrap > * {
-        animation: mqLandRiseMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
+      /* Stop hidden WebGL shader flicker & opposing glass/map drift on About Slide 0 mobile */
+      #about > div.pointer-events-none > canvas#about-waves-shader-canvas,
+      #about > div.pointer-events-none > canvas#about-smoke-canvas {
+        display: none !important;
       }
 
-      .mq-land-host.mq-land-in .mq-title-w {
-        animation: mqWordInMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--wi, 0) * 45ms) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
+      #about-mob-optical-layer .abt-mob-plate-bg,
+      #about .about-slide[data-index="0"].abt-mob-revealed #about-mob-optical-layer .abt-mob-plate-bg,
+      #about-mob-optical-layer .abt-mob-lens-wrap,
+      #about .about-slide[data-index="0"].abt-mob-revealed #about-mob-optical-layer .abt-mob-lens-wrap {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
       }
 
-      html body .mq-zen-landing.mq-land-host.mq-land-in h2.mq-zen-title .mq-zen-accent.mq-title-accent,
-      .mq-land-host.mq-land-in h2 span[class*="text-[#72c5f8]"].mq-title-accent {
-        animation:
-          mqAccentShimmer 5.2s linear infinite,
-          mqWordInMobile 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--wi, 5) * 45ms) backwards !important;
-        will-change: transform, opacity;
-        filter: none !important;
+      #about .about-slide[data-index="0"] .ih-eyebrow,
+      #about .about-slide[data-index="0"] #about-title.ih-h1,
+      #about .about-slide[data-index="0"] .ih-lede,
+      #about .about-slide[data-index="0"] .mt-8 {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      /* Disable blinking scroll-reveal opacity resets & perpetual shimmer/sheen loops across mobile landing sections */
+      html.mq-land-js .mq-land-host:not(.mq-land-in) .ih-hero-copy > *,
+      html.mq-land-js .mq-land-host:not(.mq-land-in) .mq-title-w,
+      html.mq-land-js .mq-land-host:not(.mq-land-in) .mq-title-accent,
+      html.mq-land-js .mq-zen-landing:not(.mq-land-in) .mq-zen-wrap > *,
+      html.mq-land-js #activities .deck-slide[data-slide-index="0"].mq-land-host:not(.mq-land-in) > div > *:not(.news-cf-nav-btn),
+      html.mq-land-js #contact .deck-slide[data-slide-index="0"].mq-land-host:not(.mq-land-in) #contact-panel-form {
+        opacity: 1 !important;
+      }
+
+      .mq-land-host .ih-hero-copy > *,
+      .mq-land-host .ih-hero-copy > h2 .ih-h1-line,
+      .mq-land-host .ih-hero-copy > div.border-t > div,
+      .mq-land-host .mq-title-w,
+      .mq-land-host h2 span[class*="text-[#72c5f8]"],
+      html body .mq-zen-landing .mq-zen-wrap > *,
+      html body .mq-zen-landing .mq-zen-strip > .mq-zen-strip-item,
+      html body .mq-zen-landing h2.mq-zen-title .mq-zen-accent,
+      .mq-land-host .ih-eyebrow > span[class*="h-px"],
+      .mq-land-host .ih-eyebrow > span[class*="h-0.5"],
+      .mq-zen-landing .mq-zen-rule,
+      .mq-land-host .ih-btn-pill-primary svg,
+      .mq-land-host .about-go-next svg,
+      #activities .deck-slide[data-slide-index="0"].mq-land-host > div > *:not(.news-cf-nav-btn),
+      #contact .deck-slide[data-slide-index="0"].mq-land-host #contact-panel-form,
+      #about .abt-eye-emblem,
+      .abt-scroll-cue__icon {
+        animation: none !important;
+        will-change: auto !important;
+      }
+
+      .mq-land-host .ih-btn-pill-primary::after,
+      .mq-land-host .about-go-next::after,
+      .mq-land-host .br-cta-row > button::after,
+      .mq-land-host .ih-hero-copy > div.border-t::before {
+        display: none !important;
+        animation: none !important;
       }
     }
 
@@ -23565,6 +23595,7 @@
   <script>
     (function () {
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
       var selectors = [
         '#about .about-slide[data-index="0"]',
         '#products .product-slide[data-product-index="0"]',
@@ -23619,10 +23650,6 @@
       }
 
       function init() {
-        animatedTitleIds.forEach(function (id) {
-          wrapTitleWords(document.getElementById(id));
-        });
-
         var hosts = [];
         selectors.forEach(function (sel) {
           var el = document.querySelector(sel);
@@ -23631,10 +23658,21 @@
             hosts.push(el);
           }
         });
-        if (reduced || !hosts.length || !('IntersectionObserver' in window)) {
+        if (reduced || isMobileViewport || !hosts.length || !('IntersectionObserver' in window)) {
           hosts.forEach(function (h) { h.classList.add('mq-land-in'); });
+          window.__replayLandingHost = function (sectionEl) {
+            var host = sectionEl && sectionEl.querySelector ? sectionEl.querySelector('.mq-land-host') : null;
+            if (host) host.classList.add('mq-land-in');
+          };
+          window.__revealLandingHost = function (sectionEl) {
+            var host = sectionEl && sectionEl.querySelector ? sectionEl.querySelector('.mq-land-host') : null;
+            if (host) host.classList.add('mq-land-in');
+          };
           return;
         }
+        animatedTitleIds.forEach(function (id) {
+          wrapTitleWords(document.getElementById(id));
+        });
         document.documentElement.classList.add('mq-land-js');
 
         function replay(host, force) {
@@ -23722,7 +23760,7 @@
   <script src="assets/js/motion-navbar.js?v=1.00" defer></script>
   <script src="assets/js/galaxy-delivery-3d.js?v=14.42" defer></script>
   <script src="assets/js/about-route-globe.js?v=9.07" defer></script>
-  <script src="assets/js/about-purpose-mobile.js?v=2.0" defer></script>
+  <script src="assets/js/about-purpose-mobile.js?v=2.1" defer></script>
   <script src="assets/js/aller-silhouette.js?v=11.60" defer></script>
   <script src="assets/js/brands-optical-bridge.js?v=2.05" defer></script>
   <script src="assets/js/products-showcase-3d.js?v=1.01" defer></script>
