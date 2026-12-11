@@ -8,6 +8,7 @@
     "build": "node scripts/build-pages.js",
     "build:css": "tailwindcss -i assets/css/tailwind-input.css -o assets/css/tailwind.compiled.css --minify",
     "build:cf": "node scripts/build-pages.js",
+    "indexnow": "node --use-system-ca scripts/submit-indexnow.js",
     "deploy:vercel": "npx vercel --prod"
   },
   "dependencies": {

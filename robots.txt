@@ -4,4 +4,29 @@ Disallow: /api/
 Disallow: /assets/email/
 Disallow: /scratch/
 
+# Explicitly welcome AI search & assistant crawlers on public clinical/product pages & llms.txt
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
 Sitemap: https://mediqvision.com/sitemap.xml

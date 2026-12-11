@@ -120,6 +120,9 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/') pathname = '/index.html';
+  else if (pathname === '/iol-products') pathname = '/iol-products.html';
+  else if (pathname === '/intraocular-lens-guide') pathname = '/intraocular-lens-guide.html';
+  else if (pathname === '/rayone-emv') pathname = '/rayone-emv.html';
   else if (pathname === '/privacy') pathname = '/privacy.html';
   else if (pathname === '/terms') pathname = '/terms.html';
 

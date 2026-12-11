@@ -5,6 +5,18 @@
   "outputDirectory": "dist-cf",
   "rewrites": [
     {
+      "source": "/iol-products",
+      "destination": "/iol-products.html"
+    },
+    {
+      "source": "/intraocular-lens-guide",
+      "destination": "/intraocular-lens-guide.html"
+    },
+    {
+      "source": "/rayone-emv",
+      "destination": "/rayone-emv.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
@@ -114,6 +126,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/llms(.*).txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }

@@ -11,11 +11,17 @@ const MAX_CF_FILE_BYTES = 24 * 1024 * 1024; // Safety margin below Cloudflare Pa
 // Internal previews (vision-hero.html, mediq-inquiry-email-*.html, splash.html) are excluded.
 const ROOT_PUBLIC_FILES = [
   'index.html',
+  'iol-products.html',
+  'intraocular-lens-guide.html',
+  'rayone-emv.html',
   'privacy.html',
   'terms.html',
   '404.html',
   'robots.txt',
   'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt',
+  '9f4c2a8e7b1d4056a3c9e8f12b7d4e6a.txt',
   'site.webmanifest',
   'favicon.svg',
   'favicon.ico',
