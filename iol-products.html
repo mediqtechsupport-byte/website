@@ -474,15 +474,6 @@
     td { color: var(--text-2); }
     td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
 
-    .faq-item { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .faq-item:last-of-type { border-bottom: none; padding-bottom: 0; }
-    .faq-item h3 {
-      font-family: "Instrument Sans", "Inter", sans-serif;
-      font-size: 15.5px;
-      font-weight: 600;
-      margin: 0 0 6px;
-      color: var(--text);
-    }
     .cta-box {
       margin-top: 28px;
       padding: 28px 30px;
@@ -514,6 +505,7 @@
       td:first-child { white-space: normal; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/faq-tabs.css?v=1.0" />
 </head>
 <body>
   <header class="hdr">
@@ -782,27 +774,118 @@
       </ul>
     </section>
 
-    <section class="card">
-      <h2>Frequently Asked Questions About IOL Products in the Philippines</h2>
-      <div class="faq-item">
-        <h3>What IOL products are distributed by MEDIQ Pharma in the Philippines?</h3>
-        <p>MEDIQ Pharma supplies a complete ophthalmic IOL portfolio across the Philippines: RayOne Galaxy (RAO605G), RayOne Galaxy Toric (RAO615X), RayOne EMV (RAO200E), RayOne EMV Toric (RAO210T), RayOne Trifocal (RAO603F), RayOne Trifocal Toric (RAO613T), RayOne Aspheric (RAO600C), and Sulcoflex Aspheric (653L), plus Ophteis OVDs and AEON&trade; eye care.</p>
+    <section class="mq-faq-section" id="faq" aria-labelledby="iol-faq-heading">
+      <span class="mq-faq-glow" aria-hidden="true"></span>
+      <div class="mq-faq-header">
+        <span class="mq-faq-subtitle">Frequently Asked Questions</span>
+        <h2 class="mq-faq-title" id="iol-faq-heading">IOL Products &amp; Ordering</h2>
       </div>
-      <div class="faq-item">
-        <h3>What shared optical and material specifications define the single-piece preloaded IOL platform?</h3>
-        <p>All primary single-piece capsular-bag models share glistening-free hydrophilic acrylic biomaterial (26% water content, 1.46 refractive index, Abbe number 56), a 6.0 mm optic diameter, 12.5 mm overall length, Amon-Apple 360&deg; posterior square edge, Anti-Vaulting Haptic (AVH) geometry, optical A-constant 118.6 (ultrasound 118.0), and a fully preloaded 1.65 mm Lock &amp; Roll injector for sub-2.2 mm micro-incisions.</p>
+
+      <div class="mq-faq-tabs" role="tablist" aria-label="IOL FAQ Categories">
+        <button type="button" class="mq-faq-tab is-active" id="iol-tab-portfolio" role="tab" aria-selected="true" aria-controls="iol-panel-portfolio" data-faq-tab="portfolio">
+          <span class="mq-faq-tab-label">IOL Portfolio</span>
+          <span class="mq-faq-tab-fill" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="mq-faq-tab" id="iol-tab-platform" role="tab" aria-selected="false" aria-controls="iol-panel-platform" data-faq-tab="platform" tabindex="-1">
+          <span class="mq-faq-tab-label">Platform &amp; Specs</span>
+          <span class="mq-faq-tab-fill" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="mq-faq-tab" id="iol-tab-ordering" role="tab" aria-selected="false" aria-controls="iol-panel-ordering" data-faq-tab="ordering" tabindex="-1">
+          <span class="mq-faq-tab-label">Hospitals &amp; Ordering</span>
+          <span class="mq-faq-tab-fill" aria-hidden="true"></span>
+        </button>
       </div>
-      <div class="faq-item">
-        <h3>Which IOL delivers full-range vision without diffractive rings?</h3>
-        <p><strong>RayOne Galaxy (RAO605G)</strong> and <strong>RayOne Galaxy Toric (RAO615X)</strong> use a non-diffractive spiral optic designed for continuous distance-to-near vision with 0% transmitted light loss and minimised night halos.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Which IOL products correct corneal astigmatism during cataract surgery?</h3>
-        <p>MEDIQ supplies <strong>RayOne Galaxy Toric (RAO615X)</strong>, <strong>RayOne EMV Toric (RAO210T)</strong>, and <strong>RayOne Trifocal Toric (RAO613T)</strong>, offering cylinder powers from +0.75 D to +4.50 D in 0.75 D increments with AVH rotational stability.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How can Philippine hospitals and eye clinics order IOL products from MEDIQ Pharma?</h3>
-        <p>Submit an order or technical specification inquiry at <a href="/#contact">mediqvision.com/#contact</a>, email <a href="mailto:mediqtechsupport@gmail.com">mediqtechsupport@gmail.com</a>, or call/message <a href="tel:+639457954365">+63 945 795 4365</a> (Mobile / Viber).</p>
+
+      <div class="mq-faq-panels">
+        <div class="mq-faq-panel" id="iol-panel-portfolio" role="tabpanel" aria-labelledby="iol-tab-portfolio" data-faq-panel="portfolio">
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-1">
+              <h3 class="mq-faq-q">What IOL products are distributed by MEDIQ Pharma in the Philippines?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-1">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">MEDIQ Pharma supplies a complete ophthalmic IOL portfolio across the Philippines: <strong>RayOne Galaxy (RAO605G)</strong>, <strong>RayOne Galaxy Toric (RAO615X)</strong>, <strong>RayOne EMV (RAO200E)</strong>, <strong>RayOne EMV Toric (RAO210T)</strong>, <strong>RayOne Trifocal (RAO603F)</strong>, <strong>RayOne Trifocal Toric (RAO613T)</strong>, <strong>RayOne Aspheric (RAO600C)</strong>, and <strong>Sulcoflex Aspheric (653L)</strong>, plus Ophteis OVDs and AEON&trade; eye care.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-2">
+              <h3 class="mq-faq-q">Which IOL delivers full-range vision without diffractive rings?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-2">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer"><strong>RayOne Galaxy (RAO605G)</strong> and <strong>RayOne Galaxy Toric (RAO615X)</strong> use a non-diffractive spiral optic designed for continuous distance-to-near vision with 0% transmitted light loss and minimised night halos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-3">
+              <h3 class="mq-faq-q">Which IOL products correct corneal astigmatism during cataract surgery?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-3">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">MEDIQ supplies <strong>RayOne Galaxy Toric (RAO615X)</strong>, <strong>RayOne EMV Toric (RAO210T)</strong>, and <strong>RayOne Trifocal Toric (RAO613T)</strong>, offering cylinder powers from +0.75 D to +4.50 D in 0.75 D increments with Anti-Vaulting Haptic (AVH) rotational stability.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mq-faq-panel" id="iol-panel-platform" role="tabpanel" aria-labelledby="iol-tab-platform" data-faq-panel="platform" hidden>
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-4">
+              <h3 class="mq-faq-q">What shared optical and material specifications define the single-piece preloaded IOL platform?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-4">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">All primary single-piece capsular-bag models share glistening-free hydrophilic acrylic biomaterial (26% equilibrium water content, 1.46 refractive index, Abbe number 56), a 6.0 mm optic diameter, 12.5 mm overall length, Amon-Apple 360&deg; posterior square edge for PCO protection, Anti-Vaulting Haptic (AVH) geometry, optical A-constant 118.6 (ultrasound 118.0), and a fully preloaded 1.65 mm Lock &amp; Roll injector for sub-2.2 mm micro-incisions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-5">
+              <h3 class="mq-faq-q">What complementary OVDs and peri-operative eye care products does MEDIQ supply?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-5">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">Alongside our IOL portfolio, MEDIQ distributes <strong>Ophteis OVDs</strong> (Adaptive Pro with 4% Sorbitol antioxidant, Cohesive 1.1 mL, and Dispersive corneal endothelial shield) and <strong>AEON&trade; Eye Care Drops</strong> (Protect, Protect Plus cross-linked NaHA, and Repair with Vitamins A &amp; E).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mq-faq-panel" id="iol-panel-ordering" role="tabpanel" aria-labelledby="iol-tab-ordering" data-faq-panel="ordering" hidden>
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-6">
+              <h3 class="mq-faq-q">How can Philippine hospitals and eye clinics order IOL products from MEDIQ Pharma?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-6">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">Submit an order or technical specification inquiry at <a href="/#contact">mediqvision.com/#contact</a>, email <a href="mailto:mediqtechsupport@gmail.com">mediqtechsupport@gmail.com</a>, or call/message <a href="tel:+639457954365">+63 945 795 4365</a> (Mobile / Viber).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mq-faq-item">
+            <button type="button" class="mq-faq-trigger" aria-expanded="false" aria-controls="iol-ans-7">
+              <h3 class="mq-faq-q">Does MEDIQ provide nationwide hospital delivery, biometry constants, and clinical wet-labs?</h3>
+              <span class="mq-faq-plus" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            </button>
+            <div class="mq-faq-body-wrap" id="iol-ans-7">
+              <div class="mq-faq-body-inner">
+                <p class="mq-faq-answer">Yes. From our Metro Manila hub, MEDIQ Pharma coordinates direct institutional supply, lot traceability, optical/ultrasound biometry constant guidance, and hands-on preloaded injector wet-labs for ophthalmic teams across Luzon, Visayas, and Mindanao.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -827,5 +910,6 @@
     </div>
     <div>&copy; 2026 MEDIQ Pharma and Medical Supplies Distribution Inc. &middot; Ophthalmic IOL Distribution &middot; Philippines.</div>
   </footer>
+  <script src="/assets/js/faq-tabs.js?v=1.0" defer></script>
 </body>
 </html>

@@ -1,0 +1,298 @@
+/* ============================================================================
+ * MEDIQ Animated FAQ Tabs & Accordion Component
+ * Adapted from 21st.dev faq-tabs.tsx into zero-dependency static HTML/CSS/JS
+ * matching MEDIQ's matte dark-navy ophthalmic palette.
+ * ============================================================================ */
+
+.mq-faq-section {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 26px 34px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: rgba(11, 17, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.mq-faq-glow {
+  position: absolute;
+  top: -210px;
+  left: 50%;
+  width: min(560px, 110vw);
+  height: 320px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(114, 197, 248, 0.14) 0%, rgba(213, 221, 232, 0.05) 45%, transparent 72%);
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mq-faq-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.mq-faq-subtitle {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #72c5f8 0%, #d5dde8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mq-faq-title {
+  margin: 0;
+  font-family: "Instrument Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #f5f7fa;
+}
+
+/* Animated Category Tabs (Bottom-to-Top Sliding Fill Pill) */
+.mq-faq-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.mq-faq-tab {
+  position: relative;
+  overflow: hidden;
+  appearance: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(7, 10, 19, 0.48);
+  padding: 8px 15px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a1abbc;
+  cursor: pointer;
+  transition: color 360ms ease, border-color 360ms ease;
+}
+
+.mq-faq-tab:hover {
+  color: #f5f7fa;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.mq-faq-tab:focus-visible {
+  outline: 2px solid #72c5f8;
+  outline-offset: 2px;
+}
+
+.mq-faq-tab-label {
+  position: relative;
+  z-index: 2;
+}
+
+.mq-faq-tab-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #d5dde8 100%);
+  transform: translateY(104%);
+  transition: transform 420ms cubic-bezier(0.32, 0.96, 0.44, 1);
+  pointer-events: none;
+}
+
+.mq-faq-tab.is-active {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #070a13;
+  font-weight: 600;
+}
+
+.mq-faq-tab.is-active .mq-faq-tab-fill {
+  transform: translateY(0%);
+}
+
+/* Panels & Staggered Enter Transition */
+.mq-faq-panels {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.mq-faq-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: mqFaqPanelEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mq-faq-panel[hidden] {
+  display: none;
+}
+
+@keyframes mqFaqPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Individual Accordion Cards (Rotating Plus -> Close + Smooth Grid Height Expand) */
+.mq-faq-item {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(13, 23, 43, 0.68);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.mq-faq-item:hover {
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.mq-faq-item.is-open {
+  background: rgba(20, 39, 71, 0.56);
+  border-color: rgba(114, 197, 248, 0.30);
+}
+
+.mq-faq-trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.mq-faq-trigger:focus-visible {
+  outline: 2px solid #72c5f8;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.mq-faq-q {
+  margin: 0;
+  font-family: "Instrument Sans", "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #cbd5e1;
+  transition: color 200ms ease;
+}
+
+.mq-faq-trigger:hover .mq-faq-q,
+.mq-faq-item.is-open .mq-faq-q {
+  color: #ffffff;
+}
+
+.mq-faq-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #77859a;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.mq-faq-trigger:hover .mq-faq-plus,
+.mq-faq-item.is-open .mq-faq-plus {
+  color: #ffffff;
+}
+
+.mq-faq-item.is-open .mq-faq-plus {
+  transform: rotate(45deg);
+}
+
+.mq-faq-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease-in-out;
+}
+
+.mq-faq-item.is-open .mq-faq-body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.mq-faq-body-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mq-faq-answer {
+  margin: 0;
+  padding: 0 18px 18px;
+  font-size: 14.2px;
+  line-height: 1.68;
+  color: #a1abbc;
+}
+
+.mq-faq-answer strong {
+  color: #f5f7fa;
+  font-weight: 500;
+}
+
+.mq-faq-answer a {
+  color: #72c5f8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .mq-faq-section {
+    padding: 28px 16px 24px;
+  }
+  .mq-faq-tabs {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .mq-faq-tab {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .mq-faq-trigger {
+    padding: 14px 14px;
+  }
+  .mq-faq-q {
+    font-size: 14.5px;
+  }
+  .mq-faq-answer {
+    padding: 0 14px 16px;
+    font-size: 13.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-faq-tab-fill,
+  .mq-faq-panel,
+  .mq-faq-plus,
+  .mq-faq-body-wrap {
+    transition: none !important;
+    animation: none !important;
+  }
+}
