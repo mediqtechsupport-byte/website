@@ -22,6 +22,7 @@ const ROOT_PUBLIC_FILES = [
   'llms.txt',
   'llms-full.txt',
   '9f4c2a8e7b1d4056a3c9e8f12b7d4e6a.txt',
+  'googlef3f554b969fba3f8.html',
   'site.webmanifest',
   'favicon.svg',
   'favicon.ico',
