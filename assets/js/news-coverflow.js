@@ -8,81 +8,87 @@
 
   var ITEMS = [
     {
-      id: 'rayner-portfolio',
+      id: 'pao-2026-congress',
+      category: 'education',
+      tag: 'CONGRESS HIGHLIGHTS \u00b7 OCT 2026',
+      titleLine1: 'PAO 2026 Annual Congress',
+      titleLine2: 'Vision Beyond Boundaries',
+      desc: 'MEDIQ exhibition participation, Lunch Symposium, and Peer-to-Peer scientific sessions featuring RayOne Galaxy and RayOne EMV.',
+      img: 'assets/img/news-card-2-apvrs-manila.jpg',
+      alt: 'PAO 2026 Annual Congress MEDIQ ophthalmic exhibition',
+      objPos: 'center 38%',
+      ctaText: 'View Official Post',
+      url: 'https://www.facebook.com/reel/1860893325103157/',
+      inquiry: 'Education',
+    },
+    {
+      id: 'pao-2026-galaxy-symposium',
       category: 'launches',
-      tag: '#ProductLaunches',
-      titleLine1: 'RAYNER PORTFOLIO',
-      titleLine2: '\u2013 PHILIPPINE UPDATES',
-      desc: 'Authorized RayOne EMV & Galaxy spiral optic IOL communications in the Philippines.',
-      img: 'assets/img/news-card-1-rayner-portfolio.jpg?v=2.2',
-      alt: 'Rayner RayOne Closed-Loop AVH Intraocular Lens Showcase',
+      tag: 'LUNCH SYMPOSIUM \u00b7 SEP 30, 2026',
+      titleLine1: 'RayOne Galaxy Symposium',
+      titleLine2: 'A New Dimension of Vision',
+      desc: 'Clinical outcomes symposium at SMX Convention Center with Dr. Victor Caparas, Prof. Justin Sherwin, and Dr. Keshia Duyongco-Lenon.',
+      img: 'assets/img/news-spiral-optic-showcase.jpg?v=2.1',
+      alt: 'RayOne Galaxy spiral optic intraocular lens showcase',
+      objPos: 'center 30%',
+      ctaText: 'View Symposium Post',
+      url: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02gWtsrLkpU6U2g7BvgP5aGLAB4TNxTjUZfH54RrQxRc3aoTid1BskDub2iRG58gZfl&id=61550980490409',
+      inquiry: 'Education',
+    },
+    {
+      id: 'pao-2026-peer-to-peer',
+      category: 'education',
+      tag: 'SCIENTIFIC DIALOGUE \u00b7 OCT 2026',
+      titleLine1: 'Peer-to-Peer Clinical Sessions',
+      titleLine2: 'PAO 2026 Scientific Discussions',
+      desc: 'Clinical podcast discussions featuring Dr. Jay Vicencio, Dr. Ches Heredia, Dr. Katherine Francia, and Philippine ophthalmic specialists.',
+      img: 'assets/img/news-card-4-clinical-orientation.jpg',
+      alt: 'Ophthalmic specialist peer-to-peer clinical discussion',
+      objPos: 'center 32%',
+      ctaText: 'View Official Post',
+      url: 'https://www.facebook.com/reel/1860893325103157/',
+      inquiry: 'Education',
+    },
+    {
+      id: 'apvrs-pao-2025',
+      category: 'education',
+      tag: 'JOINT CONGRESS \u00b7 DEC 2025',
+      titleLine1: 'APVRS & PAO 2025 Manila',
+      titleLine2: 'Ophthalmic Congress Highlights',
+      desc: 'Official MEDIQ Pharma Philippines exhibition and clinical engagement during the joint APVRS and PAO Congress in Manila.',
+      img: 'assets/img/news-card-5-national-network.jpg',
+      alt: 'APVRS PAO 2025 Manila ophthalmic congress highlights',
       objPos: 'center 35%',
-      ctaText: 'Read More',
+      ctaText: 'View on Facebook',
+      url: 'https://www.facebook.com/share/1TFbDLgNAE/',
+      inquiry: 'Education',
+    },
+    {
+      id: 'aos-2023-congress',
+      category: 'education',
+      tag: 'REGIONAL CONGRESS \u00b7 OCT 2023',
+      titleLine1: '6th AOS Congress Manila',
+      titleLine2: 'SMX Convention Center',
+      desc: 'MEDIQ Pharma and Rayner ophthalmic exhibition highlights recorded at SMX Convention Center, Manila, October 18\u201320, 2023.',
+      img: 'assets/img/news-card-6-mediq-rayner-alignment.jpg',
+      alt: '6th AOS Congress SMX Convention Center Manila highlights',
+      objPos: 'center 28%',
+      ctaText: 'View Official Reel',
+      url: 'https://www.facebook.com/reel/900513781676888/',
       inquiry: 'Marketing/Partnership',
     },
     {
-      id: 'apvrs-manila',
-      category: 'education',
-      tag: '#ProfEd',
-      titleLine1: 'APVRS 2025 MANILA',
-      titleLine2: '\u2013 OPHTHALMIC CONGRESS',
-      desc: 'Ophthalmic symposia & surgical booth engagement at SMX Convention Center.',
-      img: 'assets/img/news-card-2-apvrs-manila.jpg',
-      alt: 'Ophthalmic congress exhibition pavilion and surgical symposia',
-      objPos: 'center 38%',
-      ctaText: 'Read More',
-      inquiry: 'Education',
-    },
-    {
-      id: 'spiral-optic',
-      category: 'launches',
-      tag: '#SpiralOptic',
-      titleLine1: 'SPIRAL OPTIC TECH',
-      titleLine2: '\u2013 INTRAOCULAR SYSTEMS',
-      desc: 'Multichannel introductions of principal-approved intraocular optical systems.',
-      img: 'assets/img/news-spiral-optic-showcase.jpg?v=2.1',
-      alt: 'Rayner RayOne Galaxy closed-loop AVH spiral optic intraocular lens showcase',
-      objPos: 'center 30%',
-      ctaText: 'Read More',
-      inquiry: 'Institutional Supply',
-    },
-    {
-      id: 'clinical-orientation',
-      category: 'education',
-      tag: '#ClinicalOR',
-      titleLine1: 'CLINICAL ORIENTATION',
-      titleLine2: '\u2013 WET-LAB & OR BRIEFINGS',
-      desc: 'Structured wet-lab workshops and operating-room technical briefings for surgical teams.',
-      img: 'assets/img/news-card-4-clinical-orientation.jpg',
-      alt: 'Ophthalmic surgeons at dual binocular wet-lab microscope',
-      objPos: 'center 32%',
-      ctaText: 'Read More',
-      inquiry: 'Education',
-    },
-    {
-      id: 'institutional-collaboration',
+      id: 'mediq-pharma-fb',
       category: 'company',
-      tag: '#Institutional',
-      titleLine1: 'NATIONAL NETWORK',
-      titleLine2: '\u2013 HOSPITAL COLLABORATION',
-      desc: 'Connecting Philippine eye centers and hospital surgical departments nationwide.',
-      img: 'assets/img/news-card-5-national-network.jpg',
-      alt: 'Modern Philippine hospital and eye center network skyline',
+      tag: 'OFFICIAL CHANNEL \u00b7 PHILIPPINES',
+      titleLine1: 'MEDIQ Pharma Philippines',
+      titleLine2: 'Exclusive Rayner IOL Distributor',
+      desc: 'Official announcements, congress highlights, and authorized updates from the exclusive importer and distributor of Rayner IOL Ltd. (UK).',
+      img: 'assets/img/news-card-1-rayner-portfolio.jpg?v=2.2',
+      alt: 'Rayner RayOne Closed-Loop AVH Intraocular Lens Showcase',
       objPos: 'center 35%',
-      ctaText: 'Read More',
-      inquiry: 'Institutional Supply',
-    },
-    {
-      id: 'mediq-partnerships',
-      category: 'company',
-      tag: '#Partnerships',
-      titleLine1: 'MEDIQ & RAYNER UK',
-      titleLine2: '\u2013 2026 ALIGNMENT',
-      desc: '2026 organizational growth and exclusive Rayner UK principal alignment.',
-      img: 'assets/img/news-card-6-mediq-rayner-alignment.jpg',
-      alt: 'MEDIQ Philippines and Rayner UK executive alignment',
-      objPos: 'center 28%',
-      ctaText: 'Read More',
+      ctaText: 'Visit Official Page',
+      url: 'https://www.facebook.com/share/1TFbDLgNAE/',
       inquiry: 'Marketing/Partnership',
     },
   ];
@@ -271,13 +277,15 @@
       tagSpan.textContent = item.tag;
       tagSpan.style.cssText = [
         'display:inline-block',
-        'font-size:0.78rem',
-        'font-weight:600',
-        'letter-spacing:0.06em',
-        'color:rgba(255,255,255,0.96)',
+        'font-family:"IBM Plex Mono",ui-monospace,monospace',
+        'font-size:0.65rem',
+        'font-weight:500',
+        'letter-spacing:0.14em',
+        'text-transform:uppercase',
+        'color:rgba(243,240,234,0.92)',
         'background:rgba(8,12,22,0.88)',
         'border:1px solid rgba(255,255,255,0.24)',
-        'padding:4px 10px',
+        'padding:5px 12px',
         'border-radius:9999px',
         'box-shadow:0 4px 14px rgba(0,0,0,0.45)',
         'text-shadow:0 1px 3px rgba(0,0,0,0.85)',
@@ -286,73 +294,84 @@
       overlay.appendChild(tagRow);
 
       var body = document.createElement('div');
-      body.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:auto;padding-bottom:4px;';
+      body.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto;padding:0 6px 4px;';
 
       var h3 = document.createElement('h3');
       h3.textContent = item.titleLine1;
       h3.style.cssText = [
-        'font-size:clamp(1.38rem, 1.8vw, 1.88rem)',
-        'font-weight:900',
-        'text-transform:uppercase',
-        'letter-spacing:0.04em',
+        'font-family:"Instrument Sans","Inter",sans-serif',
+        'font-size:clamp(1.28rem, 1.62vw, 1.66rem)',
+        'font-weight:600',
+        'text-transform:none',
+        'letter-spacing:-0.02em',
         'color:#ffffff',
         'margin:0',
-        'line-height:1.1',
-        'text-shadow:0 3px 12px rgba(0,0,0,0.95)',
+        'line-height:1.16',
+        'text-wrap:balance',
+        'text-shadow:0 2px 10px rgba(0,0,0,0.85)',
       ].join(';');
       body.appendChild(h3);
 
       var sub = document.createElement('span');
       sub.textContent = item.titleLine2;
       sub.style.cssText = [
-        'font-size:clamp(0.92rem, 1.12vw, 1.18rem)',
-        'font-weight:700',
+        'font-family:"IBM Plex Mono",ui-monospace,monospace',
+        'font-size:clamp(0.68rem, 0.78vw, 0.78rem)',
+        'font-weight:500',
         'text-transform:uppercase',
-        'letter-spacing:0.06em',
-        'color:#f3f0ea',
-        'line-height:1.2',
-        'text-shadow:0 3px 10px rgba(0,0,0,0.9)',
+        'letter-spacing:0.16em',
+        'color:#d8c3a2',
+        'line-height:1.3',
+        'text-shadow:0 2px 8px rgba(0,0,0,0.85)',
       ].join(';');
       body.appendChild(sub);
 
       var bar = document.createElement('div');
       bar.style.cssText = [
-        'width:38px',
-        'height:2px',
-        'background-color:#c5a880',
+        'width:32px',
+        'height:1px',
+        'background-color:rgba(197,168,128,0.75)',
         'border-radius:2px',
-        'margin:6px auto 5px',
-        'box-shadow:0 0 8px rgba(197,168,128,0.7)',
+        'margin:6px auto 6px',
       ].join(';');
       body.appendChild(bar);
 
       var desc = document.createElement('p');
       desc.textContent = item.desc;
       desc.style.cssText = [
-        'font-size:0.88rem',
+        'font-family:"Inter",system-ui,sans-serif',
+        'font-size:0.84rem',
+        'font-weight:400',
         'font-style:normal',
-        'color:rgba(255,255,255,0.9)',
-        'max-width:310px',
-        'margin:0 0 12px',
-        'line-height:1.35',
-        'text-shadow:0 2px 8px rgba(0,0,0,0.9)',
+        'color:rgba(236,242,248,0.88)',
+        'max-width:320px',
+        'margin:0 0 14px',
+        'line-height:1.5',
+        'text-wrap:balance',
+        'text-shadow:0 2px 8px rgba(0,0,0,0.85)',
       ].join(';');
       body.appendChild(desc);
 
       var cta = document.createElement('a');
-      cta.href = '#contact';
-      cta.setAttribute('data-select-inquiry', item.inquiry);
+      if (item.url) {
+        cta.href = item.url;
+        cta.target = '_blank';
+        cta.rel = 'noopener noreferrer';
+      } else {
+        cta.href = '#contact';
+        cta.setAttribute('data-select-inquiry', item.inquiry);
+      }
       cta.style.cssText = [
         'display:inline-flex',
         'align-items:center',
         'gap:7px',
-        'padding:9px 22px',
+        'padding:9px 20px',
         'border-radius:9999px',
         'background:linear-gradient(135deg, #c5a880 0%, #a48256 100%)',
         'color:#110d0c',
-        'font-size:0.76rem',
-        'font-weight:800',
-        'letter-spacing:0.14em',
+        'font-size:0.72rem',
+        'font-weight:600',
+        'letter-spacing:0.12em',
         'text-transform:uppercase',
         'text-decoration:none',
         'box-shadow:0 4px 14px rgba(0,0,0,0.4), 0 0 15px rgba(197,168,128,0.3)',
@@ -365,7 +384,7 @@
       cta.insertAdjacentHTML('beforeend', '<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>');
       cta.addEventListener('click', function (ev) {
         ev.stopPropagation();
-        if (window.navigateToSection) {
+        if (!item.url && window.navigateToSection) {
           ev.preventDefault();
           window.navigateToSection('#contact');
         }

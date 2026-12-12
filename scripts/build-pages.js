@@ -13,6 +13,7 @@ const ROOT_PUBLIC_FILES = [
   'index.html',
   'iol-products.html',
   'intraocular-lens-guide.html',
+  'rayone-galaxy.html',
   'rayone-emv.html',
   'privacy.html',
   'terms.html',

@@ -451,14 +451,14 @@
       id: 'galaxy',
       num: '01 / 05',
       title: 'RayOne Galaxy & Galaxy Toric',
-      category: 'Non-Diffractive Full Range',
+      category: 'Spiral Extended Depth of Focus',
       badge: "World's First Spiral IOL",
-      model: 'RAO605G · RAO615X · CE Certified',
+      model: 'RAO605G · RAO615X · Preloaded',
       image: 'assets/rayner/galaxy.webp',
       modelType: 'galaxy',
-      desc: 'Continuous non-diffractive spiral optic transmitting 100% of available light with 0% loss of transmitted light. Engineered to deliver a smooth, continuous full range of vision with minimised dysphotopsia.',
+      desc: 'Continuous spiral extended depth of focus optic with 0% loss of transmitted light. Engineered to deliver a smooth, continuous full range of vision with minimised dysphotopsia.',
       specs: [
-        { label: 'Optic Design', val: 'Non-Diffractive Spiral' },
+        { label: 'Optic Design', val: 'Spiral Extended Depth of Focus' },
         { label: 'Light Transmission', val: '0% Loss of Transmitted Light' },
         { label: 'Delivery Platform', val: 'Lock & Roll 1.65 mm (~2.2 mm Incision)' },
         { label: 'Dysphotopsia', val: 'Minimised Dysphotopsia' }
@@ -475,10 +475,10 @@
       title: 'RayOne EMV & EMV Toric',
       category: 'Extended Depth of Focus',
       badge: 'Controlled Spherical Aberration',
-      model: 'RAO200E · RAO210T · CE Certified',
+      model: 'RAO200E · RAO210T · Preloaded',
       image: 'assets/rayner/emv.webp',
       modelType: 'emv',
-      desc: 'Co-developed with Prof. Graham Barrett. Utilizes controlled positive spherical aberration to smoothly extend depth of focus up to 1.5 D (monocular) with monofocal-level contrast sensitivity and minimised dysphotopsia.',
+      desc: 'Co-developed with Prof. Graham Barrett. Utilizes controlled positive spherical aberration to smoothly extend depth of focus up to 1.5 D at emmetropia with monofocal-level contrast sensitivity and minimised dysphotopsia.',
       specs: [
         { label: 'Optic Design', val: 'Barrett Aberration Profile' },
         { label: 'Focal Depth', val: 'Up to 1.5 D Range of Vision' },
@@ -498,12 +498,12 @@
       title: 'RayOne Trifocal & Trifocal Toric',
       category: 'Diffractive Micro-Incision',
       badge: 'Patented 16-Step Design',
-      model: 'RAO603F · RAO613T · CE Certified',
+      model: 'RAO603F · RAO613Z · Preloaded',
       image: 'assets/rayner/trifocal.jpg',
       modelType: 'trifocal',
-      desc: 'Patented 16-step diffractive profile transmits 89% of available light to the retina with only 11% light loss (split 52% distance, 22% intermediate at +1.75 D, and 26% near at +3.50 D) through a 1.65 mm nozzle.',
+      desc: 'Patented 16-step diffractive profile transmits 89% of light to the retina (3.0 mm pupil) with 11% light loss (split 52% distance, 22% intermediate at +1.75 D, and 26% near at +3.50 D) through a 1.65 mm nozzle.',
       specs: [
-        { label: 'Optic Design', val: '16-Step Diffractive (89% Light)' },
+        { label: 'Optic Design', val: '16-Step Diffractive (89% Light, 3.0 mm)' },
         { label: 'Light Split', val: '52% Dist / 22% Int / 26% Near' },
         { label: 'Delivery Platform', val: '1.65 mm Nozzle (~2.2 mm Incision)' },
         { label: 'Near Addition', val: '+3.50 D Near · +1.75 D Int' }
@@ -526,7 +526,7 @@
       desc: 'Aberration-neutral monofocal IOL platform available in glistening-free Rayacryl hydrophilic acrylic (Abbe number 56) and hydrophobic acrylic, delivered preloaded via the Lock & Roll 1.65 mm nozzle.',
       specs: [
         { label: 'Material', val: 'Hydrophilic (Rayacryl) & Hydrophobic' },
-        { label: 'Abbe Number', val: '56 (Low Chromatic Aberration)' },
+        { label: 'Abbe Number', val: '56 (Rayacryl hydrophilic)' },
         { label: 'Delivery Platform', val: 'Lock & Roll Preloaded' },
         { label: 'Incision Size', val: '1.65 mm Nozzle (~2.2 mm Incision)' }
       ],
@@ -540,20 +540,20 @@
       id: 'aeon',
       num: '05 / 05',
       title: 'AEON Ophthalmic Solutions',
-      category: 'Preservative-Free Ocular Surface',
-      badge: 'Preservative-Free · Phosphate-Free',
+      category: 'Phosphate-Free Ocular Surface',
+      badge: 'Phosphate-Free · Preservative-Free on the Eye',
       model: 'AEON Protect · Protect Plus · Repair',
       image: 'assets/rayner/aeon.jpg',
       modelType: 'aeon',
-      desc: 'Phosphate-free and preservative-free eye drop formulations engineered for dry eye management and pre- and post-operative ocular surface recovery (0.3% NaHA, Cross-Linked 0.3% NaHA, Vitamins A & E, and NaCl 5%).',
+      desc: 'Phosphate-free eye drop formulations (preservative-free on the eye) for dry eye management and pre- and post-operative ocular surface recovery (0.3% NaHA, cross-linked 0.3% NaHA, 0.15% NaHA with Vitamins A & E, and NaCl 5%). Available upon inquiry, subject to authorization.',
       specs: [
-        { label: 'Formulation', val: '0.3% NaHA / Cross-Linked HA / Vit A & E' },
+        { label: 'Formulation', val: '0.3% & 0.15% NaHA / Cross-Linked HA / Vit A & E' },
         { label: 'Preservative', val: 'Phosphate & Preservative Free on Eye' },
         { label: 'Packaging', val: '10 mL Multi-Dose Bottle' },
         { label: 'Clinical Phase', val: 'Pre- & Post-Operative Care' }
       ],
       actions: {
-        inquiryTopic: 'AEON Preservative-Free Drops',
+        inquiryTopic: 'AEON Eye Drops (Upon Inquiry)',
         brochureIndex: 0
       }
     }
@@ -588,7 +588,7 @@
     aeon: {
       image: 'assets/rayner/aeon.jpg',
       badge: "Preservative-Free Ocular Care",
-      pill1: "0.3% NaHA & Cross-Linked HA",
+      pill1: "Sodium Hyaluronate & Cross-Linked HA",
       pill2: "Phosphate-Free Multi-Dose 10 mL",
       captionLeft: "AEON Ophthalmic Tear Protection Drops",
       captionRight: "Before & After Eye Surgery Support"
@@ -1103,21 +1103,21 @@
       bandW: '60',
       title: 'Distance Focus (Infinity · 0.00 D):',
       emv: 'EMV: 1.00 Decimal (20/20)',
-      comp: 'Eyhance: 1.00 Decimal (20/20)'
+      comp: 'Standard Monofocal: 1.00 Decimal (20/20)'
     },
     inter: {
       bandX: '340',
       bandW: '75',
       title: 'Intermediate Range (~66 cm · -1.50 D):',
       emv: 'EMV: 0.88 Decimal (20/23)',
-      comp: 'Eyhance: 0.62 Decimal (20/32)'
+      comp: 'Standard Monofocal: 0.62 Decimal (20/32)'
     },
     near: {
       bandX: '430',
       bandW: '65',
       title: 'Functional Near Vision (~40 cm · -2.50 D):',
       emv: 'EMV: 0.65 Decimal (20/30)',
-      comp: 'Eyhance: 0.28 Decimal (20/70)'
+      comp: 'Standard Monofocal: 0.28 Decimal (20/70)'
     }
   };
 
@@ -2584,10 +2584,10 @@
               vsimZoneHalos.textContent = 'Functional · Glasses Recommended for Fine Print';
               vsimZoneHalos.className = 'mt-0.5 block font-semibold text-amber-300';
             } else if (activeLens === 'trifocal') {
-              vsimZoneHalos.textContent = 'Glasses-Free Sharp Reading (0px)';
+              vsimZoneHalos.textContent = 'Sharp Simulated Near Focus';
               vsimZoneHalos.className = 'mt-0.5 block font-semibold text-emerald-300';
             } else if (activeLens === 'galaxy') {
-              vsimZoneHalos.textContent = 'Glasses-Free Sharp Reading · 100% Contrast';
+              vsimZoneHalos.textContent = 'Sharp Simulated Near Focus · High Contrast';
               vsimZoneHalos.className = 'mt-0.5 block font-semibold text-emerald-300';
             } else {
               vsimZoneHalos.textContent = activeCondition.includes('astig') ? 'Blurry + Astigmatic Double Text' : 'Blurry / Hazy Near Reading';
@@ -2602,7 +2602,7 @@
               vsimZoneHalos.textContent = 'Constricted Pupil (Minimal Daytime Halos)';
               vsimZoneHalos.className = 'mt-0.5 block font-semibold text-sky';
             } else if (activeLens === 'galaxy') {
-              vsimZoneHalos.textContent = '100% Crisp Daylight Contrast · Zero Halos';
+              vsimZoneHalos.textContent = 'High Daylight Contrast · Minimised Halos';
               vsimZoneHalos.className = 'mt-0.5 block font-semibold text-emerald-300';
             } else {
               vsimZoneHalos.textContent = activeCondition.includes('cataract') ? 'Sunlight Forward Scatter & Glare' : 'Daytime Astigmatic Ghosting';
@@ -3171,10 +3171,10 @@
         // Real-time Reading Material / Text Detected on Live Camera!
         if (activeLens === 'galaxy') {
           vsimDistanceDot.className = 'size-2 rounded-full bg-emerald-400';
-          vsimDistanceTxt.textContent = `📖 Reading Text (~${estCm} cm) · In Focus · 100% Contrast (Glasses-Free)`;
+          vsimDistanceTxt.textContent = `📖 Reading Text (~${estCm} cm) · Simulated Near Focus · High Contrast`;
         } else if (activeLens === 'trifocal') {
           vsimDistanceDot.className = 'size-2 rounded-full bg-emerald-400';
-          vsimDistanceTxt.textContent = `📖 Reading Text (~${estCm} cm) · In Focus (Glasses-Free)`;
+          vsimDistanceTxt.textContent = `📖 Reading Text (~${estCm} cm) · Simulated Near Focus`;
         } else if (activeLens === 'emv') {
           vsimDistanceDot.className = 'size-2 rounded-full bg-amber-400';
           vsimDistanceTxt.textContent = `📖 Reading Text (~${estCm} cm) · Soft Near Focus (Light Readers for Fine Print)`;
@@ -4483,14 +4483,14 @@
         currentModelGroup = buildRayOneIOLMesh(THREE, envMap, 'galaxy', 0xeaf4ff);
         currentModelGroup.rotation.z = Math.PI * 0.5; // Natural horizontal anatomical orientation
         currentRayBundle = createRayBundle(0x3aa0db, 'galaxy');
-        if (modeLabel) modeLabel.textContent = 'RayOne Galaxy · AI Non-Diffractive Optic';
-        if (paramLabel) paramLabel.textContent = 'Zero Light Loss · Continuous Focal Bridge · RI 1.46';
+        if (modeLabel) modeLabel.textContent = 'RayOne Galaxy · Spiral Extended Depth of Focus';
+        if (paramLabel) paramLabel.textContent = '0% Loss of Transmitted Light · Continuous Full Range · RI 1.46';
       } else if (mode === 'emv') {
         currentModelGroup = buildRayOneIOLMesh(THREE, envMap, 'emv', 0xffeef7);
         currentModelGroup.rotation.z = Math.PI * 0.5; // Natural horizontal anatomical orientation
         currentRayBundle = createRayBundle(0xff3b9a, 'emv');
-        if (modeLabel) modeLabel.textContent = 'RayOne EMV · Positive Spherical Aberration (+0.20 µm)';
-        if (paramLabel) paramLabel.textContent = 'Extended Depth of Focus: +1.5 D · Dysphotopsia: 0.0%';
+        if (modeLabel) modeLabel.textContent = 'RayOne EMV · Controlled Positive Spherical Aberration';
+        if (paramLabel) paramLabel.textContent = 'Up to 1.5 D Extended Depth of Focus · Minimised Dysphotopsia';
       } else {
         currentModelGroup = new THREE.Group();
         const iol = buildRayOneIOLMesh(THREE, envMap, 'trifocal', 0xeaf5ff);
@@ -4513,7 +4513,7 @@
 
         currentRayBundle = createRayBundle(0xe8562a, 'avh');
         if (modeLabel) modeLabel.textContent = 'RayOne Delivery · Patented Lock & Roll™ System';
-        if (paramLabel) paramLabel.textContent = 'Nozzle: 1.65 mm · Sub-Incision: 2.2 mm · Toric Rotation: 1.83°';
+        if (paramLabel) paramLabel.textContent = 'Nozzle: 1.65 mm · Sub-2.2 mm Incision · Mean Toric Rotation: 1.83° (3–6 mo)';
       }
 
       stageGroup.add(currentModelGroup);
@@ -8961,7 +8961,7 @@ function initIOLScrollStageController() {
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3aa0db">Galaxy</span>',
       sub: "World's First Spiral IOL • Continuous Full Range",
-      desc: 'Unique non-diffractive spiral optic engineered for a smooth, continuous visual range from distance to near with minimised dysphotopsia and 0% loss of transmitted light.'
+      desc: 'Unique spiral extended depth of focus optic engineered for a smooth, continuous visual range from distance to near with minimised dysphotopsia and 0% loss of transmitted light.'
     },
     {
       img: 'assets/img/packshots/galaxy_toric_carton.png?v=2',
@@ -8981,7 +8981,7 @@ function initIOLScrollStageController() {
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#e11d74">EMV</span>',
       sub: 'Co-developed with Prof. Graham Barrett',
-      desc: 'Extended depth of focus IOL providing seamless intermediate and functional near vision without dysphotopsia.'
+      desc: 'Extended depth of focus IOL delivering up to 1.5 D depth of focus at emmetropia with minimised dysphotopsia.'
     },
     {
       img: 'assets/img/packshots/authentic_emv_toric.png?v=366.00',
@@ -9000,17 +9000,17 @@ function initIOLScrollStageController() {
       accent: '#3ca6bf',
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3ca6bf">Trifocal</span>',
-      sub: 'Halved diffractive rings for maximum light transmission',
-      desc: 'Patented 16-ring design delivers crystal clarity at distance, intermediate, and near with 89% light transmitted to retina.'
+      sub: '16 diffractive rings · 89% light to retina (3.0 mm pupil)',
+      desc: 'Patented 16-step diffractive design transmitting 89% of light to the retina (3.0 mm pupil) across distance, intermediate, and near vision.'
     },
     {
       img: 'assets/img/packshots/authentic_trifocal_toric.png?v=366.00',
       lensImg: 'assets/img/packshots/lens_trifocal_toric.png?v=2.0',
-      lensCaption: 'RAO613T • TRIFOCAL TORIC AXIS IOL',
+      lensCaption: 'RAO613Z • TRIFOCAL TORIC AXIS IOL',
       accent: '#3b82f6',
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#3b82f6">Trifocal Toric</span>',
-      sub: 'True spectacle independence across all distances with astigmatism correction',
+      sub: 'Full-range distance, intermediate & near optics with astigmatism correction',
       desc: 'Seamless trifocal diffractive optics engineered directly onto Rayner rotatably stable anti-vaulting closed-loop toric haptics.'
     },
     {
@@ -9021,7 +9021,7 @@ function initIOLScrollStageController() {
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#7c286c">Aspheric</span>',
       sub: 'Aberration-neutral monofocal precision',
-      desc: 'Zero spherical aberration design provides pristine contrast sensitivity regardless of corneal shape or previous refractive surgery.'
+      desc: 'Aberration-neutral aspheric optic designed for high contrast sensitivity and predictable distance vision.'
     },
     {
       img: 'assets/img/packshots/authentic_sulcoflex.png?v=366.00',
@@ -10116,7 +10116,7 @@ function initProductsDeckController() {
       accent: '#4894b2',
       eyebrow: 'COHESIVE OVD \u00b7 1.1ML SYRINGE',
       title: 'Ophteis\u00ae Cohesive',
-      desc: 'High molecular weight sodium hyaluronate viscoelastic solution providing superior anterior chamber depth maintenance, controlled capsulorhexis, and rapid bolus removal.',
+      desc: 'High molecular weight sodium hyaluronate viscoelastic solution providing high-molecular-weight anterior chamber depth maintenance, controlled capsulorhexis, and rapid bolus removal.',
       frontImg: 'assets/img/packshots/box_front_ophteis_cohesive.png?v=380.0',
       topImg: 'assets/img/packshots/box_top_ophteis_cohesive.png?v=380.0',
       rightImg: 'assets/img/packshots/box_right_ophteis_cohesive.png?v=380.0',
@@ -10127,7 +10127,7 @@ function initProductsDeckController() {
       accent: '#efa13a',
       eyebrow: 'DISPERSIVE OVD \u00b7 ENDOTHELIAL SHIELD',
       title: 'Ophteis\u00ae Dispersive',
-      desc: 'Adheres tenaciously to corneal endothelial cells throughout phacoemulsification, shielding delicate intraocular tissues from ultrasonic trauma and fluid turbulence.',
+      desc: 'Coats and protects corneal endothelial cells throughout phacoemulsification, shielding delicate intraocular tissues from ultrasonic trauma and fluid turbulence.',
       frontImg: 'assets/img/packshots/box_front_ophteis_dispersive.png?v=380.0',
       topImg: 'assets/img/packshots/box_top_ophteis_dispersive.png?v=380.0',
       rightImg: 'assets/img/packshots/box_right_ophteis_dispersive.png?v=380.0',

@@ -36,6 +36,16 @@ function loadLocalEnv() {
 }
 loadLocalEnv();
 
+const NON_ASIA_CONTINENTS = /^(AF|AN|EU|NA|OC|SA)$/;
+const CRAWLER_UA_RE = /([Gg]ooglebot|Google-InspectionTool|GoogleOther|AdsBot-Google|APIs-Google|Mediapartners-Google|[Bb]ingbot|msnbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|OAI-SearchBot|ChatGPT-User|GPTBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Amazonbot|Meta-ExternalAgent|facebookexternalhit|Facebot|LinkedInBot|Twitterbot|WhatsApp|Viber|Slackbot|TelegramBot)/;
+const LOCAL_REGION_MAP = {
+  US: 'NA', USA: 'NA', CA: 'NA', MX: 'NA', NA: 'NA',
+  UK: 'EU', GB: 'EU', EU: 'EU', FR: 'EU', DE: 'EU',
+  AU: 'OC', NZ: 'OC', OC: 'OC',
+  BR: 'SA', SA: 'SA', ZA: 'AF', AF: 'AF', AN: 'AN',
+  PH: 'AS', SG: 'AS', MY: 'AS', JP: 'AS', KR: 'AS', IN: 'AS', AS: 'AS', ASIA: 'AS',
+};
+
 const inquiryHandler = require(path.join(ROOT, 'api', 'inquiry.js'));
 const securityConfigHandler = require(path.join(ROOT, 'api', 'security-config.js'));
 
@@ -119,9 +129,32 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (pathname === '/' || pathname === '/index.html') {
+    let continent = String(req.headers['x-vercel-ip-continent'] || '').trim().toUpperCase();
+    if (!continent && req.url && req.url.includes('?')) {
+      try {
+        const qs = new URL(req.url, 'http://127.0.0.1').searchParams;
+        const testRegion = String(qs.get('test_region') || '').trim().toUpperCase();
+        if (testRegion) {
+          continent = LOCAL_REGION_MAP[testRegion] || testRegion;
+        }
+      } catch (_) {}
+    }
+    const ua = String(req.headers['user-agent'] || '');
+    if (NON_ASIA_CONTINENTS.test(continent) && !CRAWLER_UA_RE.test(ua)) {
+      res.writeHead(307, {
+        Location: '/rayone-emv',
+        'Cache-Control': 'no-store, max-age=0',
+      });
+      res.end();
+      return;
+    }
+  }
+
   if (pathname === '/') pathname = '/index.html';
   else if (pathname === '/iol-products') pathname = '/iol-products.html';
   else if (pathname === '/intraocular-lens-guide') pathname = '/intraocular-lens-guide.html';
+  else if (pathname === '/rayone-galaxy') pathname = '/rayone-galaxy.html';
   else if (pathname === '/rayone-emv') pathname = '/rayone-emv.html';
   else if (pathname === '/privacy') pathname = '/privacy.html';
   else if (pathname === '/terms') pathname = '/terms.html';

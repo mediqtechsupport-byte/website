@@ -551,9 +551,9 @@
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 28px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CE', 0, -4);
-    ctx.font = 'bold 18px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
-    ctx.fillText('2797', 0, 20);
+    ctx.fillText('RAYONE', 0, -4);
+    ctx.font = 'bold 14px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText('PRELOADED', 0, 20);
     ctx.restore();
 
     // F. Part Number PP0000004 along top cyan seal band (horizontal, x ~ 620, y ~ 45)
@@ -1082,7 +1082,7 @@
      Pixel-perfect reproduction of official Rayner RayOne Galaxy packaging:
      - Top: Clean white cardstock, bold geometric GALAXY logo, concentric spiral optic loops, specs chips
      - Front: GALAXY brand, recessed clinical Rx label window with barcode, Rayner logo & "PULL HERE ◄" tab
-     - Back: Multilingual medical indications, CE 0088, STERILE EO, IFU book & Raypro outcome mark
+     - Back: Multilingual medical indications, STERILE STEAM, IFU book & Raypro outcome mark
      - Flap: Top blue outcomes banner, spec table (+21.50 D, LOT, REF, EXP), tuck tab
      - Left: Closed end panel with vertical GALAXY & Rayner marks
      -------------------------------------------------------------------------- */
@@ -1219,13 +1219,13 @@
     ctx.font = '500 13px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('10 Dominion Way, Worthing, West Sussex, BN14 8AQ, United Kingdom · rayner.com', 60, 345);
-    ctx.fillText('EC|REP: Rayner Surgical GmbH, Freiburg, Germany', 60, 375);
+    ctx.fillText('Illustrative 3D Demonstration · Consult Official Product IFU', 60, 375);
 
     ctx.font = 'bold 14px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#38bdf8';
-    ctx.fillText('CE 0088   STERILE EO   15°C — 30°C   DO NOT REUSE ②   CONSULT IFU [i]', 60, 420);
+    ctx.fillText('STERILE STEAM   SINGLE USE ②   CONSULT OFFICIAL IFU [i]', 60, 420);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('REF RAO800G · LOT 847291 · DIOPTER +21.5 D', 60, 455);
+    ctx.fillText('REF RAO605G · ILLUSTRATIVE SAMPLE · DIOPTER +21.5 D', 60, 455);
 
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.ClampToEdgeWrapping;
@@ -1298,14 +1298,14 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = 'bold 12px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('CE 0088', 52, 26);
-    ctx.fillText('STERILE  EO', 145, 26);
+    ctx.fillText('RAYONE', 52, 26);
+    ctx.fillText('STERILE STEAM', 135, 26);
     ctx.font = '500 12px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
-    ctx.fillText('15°C — 30°C', 260, 26);
-    ctx.fillText('DO NOT REUSE  ②', 380, 26);
-    ctx.fillText('CONSULT IFU  [i]', 540, 26);
+    ctx.fillText('HYDROPHILIC', 265, 26);
+    ctx.fillText('SINGLE USE  ②', 390, 26);
+    ctx.fillText('CONSULT IFU  [i]', 530, 26);
     ctx.font = 'bold 12px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
-    ctx.fillText('REF RAO800G · LOT 847291', 750, 26);
+    ctx.fillText('REF RAO605G · ILLUSTRATIVE', 735, 26);
 
     // Bold GALAXY Logo (Geometric Modern Typography)
     ctx.fillStyle = '#0f172a';
@@ -1321,7 +1321,7 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = '500 13px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('Fully Preloaded Injector System · 0% Light Loss AI Optic', 54, 196);
+    ctx.fillText('Fully Preloaded Injector System · 0% Transmitted Light Loss', 54, 196);
 
     // Specification Badges (+21.5 D Diopter Chip)
     ctx.fillStyle = '#0f172a';
@@ -1458,7 +1458,7 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = 'bold 13px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#0f172a';
-    ctx.fillText('RayOne® Galaxy · Model RAO800G', 326, 42);
+    ctx.fillText('RayOne® Galaxy · Model RAO605G', 326, 42);
 
     ctx.font = '500 12px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#334155';
@@ -1466,7 +1466,7 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = '500 11px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('LOT 847291  ·  EXP 2028-12-31  ·  STERILE EO', 326, 84);
+    ctx.fillText('ILLUSTRATIVE 3D DEMO  ·  STERILE STEAM  ·  CONSULT IFU', 326, 84);
 
     // Mini barcode
     ctx.fillStyle = '#0f172a';
@@ -1554,10 +1554,10 @@ function createCartonGalaxyTopTexture() {
     ctx.fillText('10 Dominion Way, Worthing, BN14 8AQ, UK', 705, 52);
     ctx.font = 'bold 11px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#0f172a';
-    ctx.fillText('CE 0088  ·  STERILE EO  ·  15-30°C', 705, 78);
+    ctx.fillText('STERILE STEAM  ·  SINGLE USE  ·  CONSULT IFU', 705, 78);
     ctx.font = '500 10px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('EC|REP: Rayner Surgical GmbH, Freiburg, DE', 705, 102);
+    ctx.fillText('Illustrative 3D Demonstration Packaging', 705, 102);
     ctx.font = 'bold 9px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#0284c7';
     ctx.fillText('3 YEARS FREE PATIENT OUTCOMES DATA: RAYPRO.COM', 705, 128);
@@ -1601,8 +1601,8 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = '500 11px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#475569';
-    ctx.fillText('REF RAO800G', 22, 82);
-    ctx.fillText('LOT 847291', 22, 98);
+    ctx.fillText('REF RAO605G', 22, 82);
+    ctx.fillText('ILLUSTRATIVE', 22, 98);
 
     ctx.font = 'bold 13px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#0284c7';
@@ -1610,7 +1610,7 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = '500 10px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('EXP 2028-12-31  ·  STERILE EO', 22, 138);
+    ctx.fillText('STERILE STEAM  ·  CONSULT IFU', 22, 138);
 
     // Rayner Logo on flap
     ctx.fillStyle = '#0f172a';
@@ -1677,7 +1677,7 @@ function createCartonGalaxyTopTexture() {
 
     ctx.font = '500 10px "Instrument Sans", "Inter", ui-sans-serif, system-ui, sans-serif';
     ctx.fillStyle = '#64748b';
-    ctx.fillText('CE 0088 · LOT 847291', 260, 100);
+    ctx.fillText('REF RAO605G · ILLUSTRATIVE', 250, 100);
 
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.ClampToEdgeWrapping;
@@ -4038,8 +4038,8 @@ function createCartonGalaxyTopTexture() {
       9: {
         shortName: 'Human Eye Implantation',
         title: 'Stage 09 · 3D Human Eye Implantation & I/A Cleanup',
-        desc: 'Stop depressing the plunger when the IOL exits the nozzle. Insert the 45° beveled nozzle tip through the 2.2 mm clear corneal incision. The RayOne® Galaxy AI spiral optic unfurls smoothly inside the capsular bag with 0% light loss. Discard injector. Following implantation, irrigate/aspirate to eliminate any OVD residues from the eye, especially behind the IOL.',
-        status: 'EYE IMPLANTATION COMPLETE · 0% LIGHT LOSS',
+        desc: 'Stop depressing the plunger when the IOL exits the nozzle. Insert the 45° beveled nozzle tip through the 2.2 mm clear corneal incision. The RayOne® Galaxy AI spiral optic unfurls smoothly inside the capsular bag with 0% loss of transmitted light. Discard injector. Following implantation, irrigate/aspirate to thoroughly remove OVD residues from the eye, especially behind the IOL.',
+        status: 'EYE IMPLANTATION COMPLETE · SPIRAL OPTIC',
         m1: '2.2 mm Incision', m1Label: 'Clear Corneal',
         m2: 'Planar AVH', m2Label: 'Bag Fixation',
         m3: 'I/A Clean', m3Label: 'OVD Clearance'

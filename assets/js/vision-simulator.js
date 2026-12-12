@@ -480,7 +480,7 @@
       label: 'RayOne EMV',
       toricLabel: 'RayOne EMV Toric',
       rangeTag: 'Extended Depth of Focus',
-      category: 'Extended Depth of Focus • 1.5 D Range',
+      category: 'Extended Depth of Focus • Up to 1.5 D',
       contactValue: 'RayOne EMV — Extended Depth of Focus IOL',
       blur: { dist: 0, mid: 1.25, near: 5.0 },
       dashShelfBlur: 2.6,
@@ -513,16 +513,16 @@
       label: 'RayOne Galaxy',
       toricLabel: 'RayOne Galaxy Toric',
       rangeTag: 'Full Range of Focus',
-      category: 'Spiral Full-Range IOL • 0% Light Loss',
+      category: 'Spiral Full-Range IOL • 0% Transmitted Light Loss',
       contactValue: 'RayOne Galaxy — Spiral Full-Range IOL',
       toricContactValue: 'Galaxy Toric — Spiral Astigmatic IOL',
       blur: { dist: 0, mid: 0, near: 0 },
       contrast: 1.04,
       saturate: 1.03,
       haloType: 'spiral-minimal',
-      haloLabel: 'Minimized (Spiral 0% light loss)',
-      scores: { dist: 'Crisp', mid: 'Seamless', near: 'Crisp', night: 'Minimal Halo' },
-      summary: 'AI-designed non-diffractive spiral optic providing continuous full range of focus from distance to near with deep contrast and minimized night halos.'
+      haloLabel: 'Minimized (Spiral 0% transmitted light loss)',
+      scores: { dist: 'Crisp', mid: 'Seamless', near: 'Functional', night: 'Minimal Halo' },
+      summary: 'AI-designed spiral extended depth of focus optic providing continuous full range of focus from distance to near with deep contrast and minimized night halos.'
     }
   };
 
