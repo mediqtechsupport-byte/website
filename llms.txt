@@ -9,12 +9,12 @@
 - **Commercial & Clinical Desk:** mediqtechsupport@gmail.com | +63 945 795 4365 (Mobile / Viber)
 
 ## Primary Pages
-- [MEDIQ Official Website](https://mediqvision.com/): Interactive IOL portfolio, Vision Simulator, institutional capabilities, and inquiry desk.
-- [Complete IOL Products Catalog (Philippines)](https://mediqvision.com/iol-products): Technical specifications, diopter ranges, A-constants, and comparison matrix for all 8 intraocular lens (IOL) models plus Ophteis OVDs and AEON eye care.
-- [What Is an Intraocular Lens (IOL)? Complete Guide](https://mediqvision.com/intraocular-lens-guide): Educational overview of how IOLs work, biomaterial engineering (1.46 RI, Abbe 56), and comparing monofocal, enhanced monofocal (EMV), diffractive trifocal, non-diffractive spiral Galaxy, toric, and sulcus IOL options in the Philippines & Asia.
-- [RayOne EMV & EMV Toric — Philippines & Asia Clinical Reference](https://mediqvision.com/rayone-emv): Full technical specifications, biometry constants, Asia peer-reviewed clinical outcomes (Singapore 2025 PMID 40861326; India 2024 IJO), and Philippine ordering FAQs.
-- [Complete AI Product & Clinical Reference](https://mediqvision.com/llms-full.txt): Full structured text catalog of MEDIQ's IOL portfolio, Ophteis OVDs, AEON solutions, and Philippine distribution services.
+- [MEDIQ Official Website](https://mediq-website-pi.vercel.app/): Interactive IOL portfolio, Vision Simulator, institutional capabilities, and inquiry desk.
+- [Complete IOL Products Catalog (Philippines)](https://mediq-website-pi.vercel.app/iol-products): Technical specifications, diopter ranges, A-constants, and comparison matrix for all 8 intraocular lens (IOL) models plus Ophteis OVDs and AEON eye care.
+- [What Is an Intraocular Lens (IOL)? Complete Guide](https://mediq-website-pi.vercel.app/intraocular-lens-guide): Educational overview of how IOLs work, biomaterial engineering (1.46 RI, Abbe 56), and comparing monofocal, extended depth of focus (EMV), diffractive trifocal, non-diffractive spiral Galaxy, toric, and sulcus IOL options in the Philippines & Asia.
+- [RayOne EMV & EMV Toric — Philippines & Asia Clinical Reference](https://mediq-website-pi.vercel.app/rayone-emv): Full technical specifications, biometry constants, Asia peer-reviewed clinical outcomes (Singapore 2025 PMID 40861326; India 2024 IJO), and Philippine ordering FAQs.
+- [Complete AI Product & Clinical Reference](https://mediq-website-pi.vercel.app/llms-full.txt): Full structured text catalog of MEDIQ's IOL portfolio, Ophteis OVDs, AEON solutions, and Philippine distribution services.
 
 ## Governance & Legal
-- [Privacy Policy (RA 10173)](https://mediqvision.com/privacy.html): Philippine Data Privacy Act compliance notice.
-- [Terms of Use & Clinical Disclaimer](https://mediqvision.com/terms.html): Educational Vision Simulator disclaimer and institutional notice.
+- [Privacy Policy (RA 10173)](https://mediq-website-pi.vercel.app/privacy.html): Philippine Data Privacy Act compliance notice.
+- [Terms of Use & Clinical Disclaimer](https://mediq-website-pi.vercel.app/terms.html): Educational Vision Simulator disclaimer and institutional notice.

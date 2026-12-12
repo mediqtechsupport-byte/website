@@ -1,9 +1,9 @@
 # MEDIQ Pharma and Medical Supplies Distribution Inc. — Complete IOL Product & Clinical Reference (Philippines & Asia)
 
-Canonical URL: https://mediqvision.com/
-IOL Products Catalog: https://mediqvision.com/iol-products
-Intraocular Lens (IOL) Guide: https://mediqvision.com/intraocular-lens-guide
-RayOne EMV Clinical Guide: https://mediqvision.com/rayone-emv
+Canonical URL: https://mediq-website-pi.vercel.app/
+IOL Products Catalog: https://mediq-website-pi.vercel.app/iol-products
+Intraocular Lens (IOL) Guide: https://mediq-website-pi.vercel.app/intraocular-lens-guide
+RayOne EMV Clinical Guide: https://mediq-website-pi.vercel.app/rayone-emv
 Region Served: Philippines (Luzon, Visayas, Mindanao) & Asia-Pacific Clinical Network
 Headquarters: Marikina – Pasig, Metro Manila, Philippines
 Contact Email: mediqtechsupport@gmail.com
@@ -32,21 +32,21 @@ Shared engineering across primary single-piece capsular-bag models (RAO605G, RAO
 ## 3. Featured Product: RayOne EMV (RAO200E) & RayOne EMV Toric (RAO210T)
 
 ### Optical Principle & Specs
-- **Category:** Non-diffractive Enhanced Monofocal / Extended Depth-of-Focus Intraocular Lens (IOL)
+- **Category:** Extended Depth of Focus Intraocular Lens (IOL)
 - **Co-Designer:** Developed with Prof. Graham Barrett
-- **Mechanism:** Controlled positive spherical aberration across a 6.0 mm continuous hydrophilic acrylic surface — extends depth of focus without diffractive ring light-splitting.
-- **Range of Focus:** Up to **1.5 D** extended range at emmetropia; broader continuous binocular range from distance to near when paired with surgeon-selected modest monovision (commonly ~-1.50 D offset in the near eye in Asian cohorts).
+- **Mechanism:** Controlled positive spherical aberration across a 6.0 mm continuous hydrophilic acrylic surface — delivers extended depth of focus without diffractive ring light-splitting.
+- **Range of Focus:** Up to **1.5 D** extended depth of focus at emmetropia; broader continuous binocular range from distance to near when paired with surgeon-selected modest monovision (commonly ~-1.50 D offset in the near eye in Asian cohorts).
 - **Power Range:** +10.0 D to +30.0 D (0.5 D increments).
 - **Toric Variant (RAO210T):** SE +10.0 D to +30.0 D (0.5 D increments); Cylinder +0.75 D, +1.50 D, +2.25 D, +3.00 D, +3.75 D, +4.50 D with AVH rotational stability.
 - **Night Vision & Contrast:** Monofocal-comparable contrast sensitivity and low dysphotopsia.
 
 ### Asia-Scoped Clinical Evidence (Peer-Reviewed & APAC Symposia)
 1. **Singapore — Tan Tock Seng Hospital (2025)**
-   - Study: Yeo TK et al., *Visual Performance and Subjective Outcomes with Enhanced Monofocal Intraocular Lens Implantation Targeted for Emmetropia or Modest Monovision*, Clinical Ophthalmology (2025).
+   - Study: Yeo TK et al., *Clinical Ophthalmology* (2025) — Prospective visual performance and subjective outcomes with bilateral extended depth of focus IOL implantation targeted for emmetropia or modest monovision.
    - Reference: PubMed PMID 40861326 | PMCID PMC12375324 (https://pubmed.ncbi.nlm.nih.gov/40861326/)
    - Summary: Prospective single-centre evaluation of bilateral RayOne EMV (RAO200E) in an Asian cohort comparing bilateral emmetropia vs. modest monovision (-1.50 D near eye target) under photopic and mesopic conditions; showed expanded binocular defocus range with modest monovision and high Catquest-9SF patient satisfaction.
 2. **India — Indian Journal of Ophthalmology (2024)**
-   - Study: *Clinical results after binocular implantation of a unique nondiffractive enhanced monofocal intraocular lens designed for enhanced monovision to increase the depth of focus* (25 patients / 50 eyes).
+   - Study: *Indian Journal of Ophthalmology* (2024) — Clinical results after binocular implantation of an extended depth of focus intraocular lens (25 patients / 50 eyes).
    - Summary: Demonstrated statistically significant binocular UDVA improvement (mean 0.00 ± 0.09 logMAR, P < 0.001), 96% of eyes (48/50) achieving UIVA of 6/15 (0.4 logMAR) or better, improved functional near vision, and preserved contrast sensitivity (mean 1.74 ± 0.21 at 3 months).
 3. **Asia-Pacific Ophthalmology Congresses**
    - Regional surgeon discussions and outcomes presented across **APAO**, **APACRS**, and **APVRS (Manila)** involving specialists from the Philippines, Singapore, India, Indonesia, and Taiwan.
@@ -60,7 +60,7 @@ Shared engineering across primary single-piece capsular-bag models (RAO605G, RAO
 ### Intraocular Lenses (IOLs)
 - **RayOne Galaxy (RAO605G):** Non-diffractive spiral full-range IOL with 0% transmitted light loss and minimized night halos (+5.0 D to +30.0 D in 0.5 D steps, 6.0 mm optic, 12.5 mm length, sub-2.2 mm preloaded delivery).
 - **RayOne Galaxy Toric (RAO615X):** Spiral full-range toric IOL (SE +6.0 D to +30.0 D; Cyl +0.75 D to +4.50 D in 0.75 D steps, AVH rotational stability).
-- **RayOne EMV (RAO200E) & RayOne EMV Toric (RAO210T):** Non-diffractive positive spherical aberration enhanced monofocal IOL (up to 1.5 D range, +10.0 D to +30.0 D; Toric Cyl +0.75 D to +4.50 D).
+- **RayOne EMV (RAO200E) & RayOne EMV Toric (RAO210T):** Extended depth of focus IOL with controlled positive spherical aberration (up to 1.5 D extended depth of focus, +10.0 D to +30.0 D; Toric Cyl +0.75 D to +4.50 D).
 - **RayOne Trifocal (RAO603F) & Trifocal Toric (RAO613T):** 16-step diffractive trifocal IOL (89% retinal light utilization; 0.0 D to +30.0 D spherical; Toric SE +6.0 D to +30.0 D, Cyl +0.75 D to +4.50 D, < 1.8° mean AVH rotation).
 - **RayOne Aspheric (RAO600C):** Aberration-neutral glistening-free hydrophilic acrylic monofocal IOL (-10.0 D to +7.0 D in 1.0 D steps, +8.0 D to +30.0 D in 0.5 D steps, +31.0 D to +34.0 D in 1.0 D steps; 1.65 mm preloaded nozzle).
 - **Sulcoflex Aspheric (653L):** Pseudophakic supplementary sulcus IOL (-5.0 D to +5.0 D standard, -10.0 D to +10.0 D extended; 6.5 mm undulating round-edge optic, 14.0 mm overall length, 10° posterior angulated haptics, sub-2.4 mm incision).
@@ -72,7 +72,7 @@ Shared engineering across primary single-piece capsular-bag models (RAO605G, RAO
 ---
 
 ## 5. Ordering, Clinical Briefings & Partnership Inquiries (Philippines)
-- **Web Inquiry Form:** https://mediqvision.com/#contact
+- **Web Inquiry Form:** https://mediq-website-pi.vercel.app/#contact
 - **Email:** mediqtechsupport@gmail.com
 - **Mobile / Viber:** +63 945 795 4365
 - **Services Provided:** Institutional lens procurement, hospital consignment & lot-traceable logistics, surgeon wet-lab orientation, and regulatory-compliant medical technology partnerships in the Philippines.

@@ -473,7 +473,7 @@
       id: 'emv',
       num: '02 / 05',
       title: 'RayOne EMV & EMV Toric',
-      category: 'Enhanced Monovision (EDOF)',
+      category: 'Extended Depth of Focus',
       badge: 'Controlled Spherical Aberration',
       model: 'RAO200E · RAO210T · CE Certified',
       image: 'assets/rayner/emv.webp',
@@ -572,9 +572,9 @@
     emv: {
       image: 'assets/rayner/emv.webp',
       badge: "Barrett Aberration Profile",
-      pill1: "Up to 1.5 D Extended Range",
+      pill1: "Up to 1.5 D Extended Depth of Focus",
       pill2: "Natural Binocular Transition",
-      captionLeft: "RayOne EMV & EMV Toric · Enhanced Monovision",
+      captionLeft: "RayOne EMV & EMV Toric · Extended Depth of Focus",
       captionRight: "Co-developed with Prof. Graham Barrett"
     },
     toric: {
@@ -2268,13 +2268,13 @@
         toricName: 'RayOne EMV Toric',
         panelTitle: () =>
           isAstigCondition()
-            ? 'RayOne EMV Toric (Increased Range of Focus)'
-            : 'RayOne EMV (Increased Range of Focus)',
+            ? 'RayOne EMV Toric (Extended Depth of Focus)'
+            : 'RayOne EMV (Extended Depth of Focus)',
         cardTitle: () => (isAstigCondition() ? 'RayOne EMV Toric' : 'RayOne EMV'),
         cardDesc: () =>
           isAstigCondition()
-            ? 'An increased range of focus toric IOL that offers high quality distance vision and functional intermediate vision without glasses, as well as astigmatism correction.'
-            : 'An increased range of focus IOL that offers high quality distance vision and functional intermediate vision without glasses.',
+            ? 'An extended depth of focus toric IOL that offers high quality distance vision and functional intermediate vision without glasses, as well as astigmatism correction.'
+            : 'An extended depth of focus IOL that offers high quality distance vision and functional intermediate vision without glasses.',
         // Distance (road & cars ahead) is 100% CLEAR (0px)
         farBlur: 0,
         // In Night Driving: Intermediate (dashboard) is 100% CLEAR (0px); lower steering wheel (35cm) has gentle soft near blur (5.5px)
@@ -3189,7 +3189,7 @@
       if (activeLens === 'emv') {
         if (approachBlur <= 0.5) {
           vsimDistanceDot.className = 'size-2 rounded-full bg-emerald-400';
-          vsimDistanceTxt.textContent = `${modePrefix}: ~${estCm} cm (Intermediate In Focus — RayOne EMV EDoF)`;
+          vsimDistanceTxt.textContent = `${modePrefix}: ~${estCm} cm (Intermediate In Focus — RayOne EMV Extended Depth of Focus)`;
         } else {
           vsimDistanceDot.className = 'size-2 rounded-full bg-amber-400';
           vsimDistanceTxt.textContent = `${modePrefix}: ~${estCm} cm (Soft Near Focus · Light Readers for Fine Print)`;
@@ -8976,12 +8976,12 @@ function initIOLScrollStageController() {
     {
       img: 'assets/img/packshots/authentic_emv.png?v=366.00',
       lensImg: 'assets/img/packshots/lens_emv.png?v=2.0',
-      lensCaption: 'RAO200E • ENHANCED MONOVISION IOL',
+      lensCaption: 'RAO200E • EXTENDED DEPTH OF FOCUS IOL',
       accent: '#e11d74',
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#e11d74">EMV</span>',
       sub: 'Co-developed with Prof. Graham Barrett',
-      desc: 'Non-diffractive extended depth of field IOL providing seamless intermediate and functional near vision without dysphotopsia.'
+      desc: 'Extended depth of focus IOL providing seamless intermediate and functional near vision without dysphotopsia.'
     },
     {
       img: 'assets/img/packshots/authentic_emv_toric.png?v=366.00',
@@ -8991,7 +8991,7 @@ function initIOLScrollStageController() {
       hasInjector: true,
       titleHtml: 'RayOne <span style="color:#eb5a28">EMV Toric</span>',
       sub: 'Extended Depth of Focus • Precision Astigmatism Correction',
-      desc: 'Combines patented positive spherical aberration EDOF optics with rotatably stable closed-loop toric haptics.'
+      desc: 'Combines patented positive spherical aberration extended depth of focus optics with rotatably stable closed-loop toric haptics.'
     },
     {
       img: 'assets/img/packshots/authentic_trifocal.png?v=366.00',
@@ -14034,6 +14034,21 @@ if (document.readyState === 'loading') {
       if (sc) sc.scrollTo({ top: maxSc, behavior: 'smooth' });
     }
   });
+
+  // Re-align active locked subpage host cleanly on desktop viewport resize so attached sub-navbars never drift
+  let subpageResizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth < 1024 || !document.documentElement.classList.contains('mediq-subpage-locked')) return;
+    if (subpageResizeRaf) return;
+    subpageResizeRaf = requestAnimationFrame(() => {
+      subpageResizeRaf = 0;
+      const activeHost = document.querySelector('section.page-snap-section.mediq-subpage-active-host');
+      if (!activeHost || Math.abs(activeHost.getBoundingClientRect().top) <= 1) return;
+      document.documentElement.classList.remove('mediq-subpage-locked');
+      window.scrollTo({ top: activeHost.offsetTop, left: 0, behavior: 'instant' });
+      document.documentElement.classList.add('mediq-subpage-locked');
+    });
+  }, { passive: true });
 })();
 
 /* ========================================================================= */

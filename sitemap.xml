@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mediqvision.com/</loc>
+    <loc>https://mediq-website-pi.vercel.app/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/iol-products</loc>
+    <loc>https://mediq-website-pi.vercel.app/iol-products</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/intraocular-lens-guide</loc>
+    <loc>https://mediq-website-pi.vercel.app/intraocular-lens-guide</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/rayone-emv</loc>
+    <loc>https://mediq-website-pi.vercel.app/rayone-emv</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/llms.txt</loc>
+    <loc>https://mediq-website-pi.vercel.app/llms.txt</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/privacy.html</loc>
+    <loc>https://mediq-website-pi.vercel.app/privacy.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://mediqvision.com/terms.html</loc>
+    <loc>https://mediq-website-pi.vercel.app/terms.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

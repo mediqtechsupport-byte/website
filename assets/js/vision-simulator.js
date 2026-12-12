@@ -479,9 +479,9 @@
       id: 'emv',
       label: 'RayOne EMV',
       toricLabel: 'RayOne EMV Toric',
-      rangeTag: 'Increased Range of Focus',
-      category: 'Non-Diffractive EDoF • 1.5 D Extended Range',
-      contactValue: 'RayOne EMV — Enhanced Monovision IOL',
+      rangeTag: 'Extended Depth of Focus',
+      category: 'Extended Depth of Focus • 1.5 D Range',
+      contactValue: 'RayOne EMV — Extended Depth of Focus IOL',
       blur: { dist: 0, mid: 1.25, near: 5.0 },
       dashShelfBlur: 2.6,
       contrast: 1.02,
@@ -489,7 +489,7 @@
       haloType: 'edof-low',
       haloLabel: 'Low (Monofocal-like night comfort)',
       scores: { dist: 'Crisp', mid: 'Sharp', near: 'Functional', night: 'Low Halo' },
-      summary: 'An increased range of focus IOL delivering high-quality distance vision and functional intermediate vision with monofocal-grade night comfort.'
+      summary: 'An extended depth of focus IOL delivering high-quality distance vision and functional intermediate vision with monofocal-grade night comfort.'
     },
     trifocal: {
       id: 'trifocal',
